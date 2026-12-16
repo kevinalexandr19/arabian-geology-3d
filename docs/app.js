@@ -925,6 +925,9 @@ document.getElementById('cap-next').onclick = () => step(1);
 document.getElementById('cap-home').onclick = goHome;
 // Any user drag, zoom, rotate or tilt stops the tour (programmatic flyTo has no originalEvent).
 map.on('movestart', (e) => { if (e.originalEvent) stopTour(); });
+// The first single notch of a mouse wheel is the exception: MapLibre 5.6 attaches the wheel event only once it
+// knows the wheel type, so that zoom's movestart has no originalEvent. The wheel itself stops the tour too.
+map.getCanvasContainer().addEventListener('wheel', stopTour, { passive: true });
 
 // ---- Intro card (first view) ----
 const intro = document.getElementById('intro');
