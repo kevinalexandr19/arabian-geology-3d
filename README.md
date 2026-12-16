@@ -8,7 +8,9 @@ Arabia 3D is an interactive 3D map of the generalized bedrock geology of the Ara
 
 ## Features
 
-- **3D terrain** with hillshade and a vertical-exaggeration slider (0–5×).
+- **3D terrain with scale-aware vertical exaggeration.** Relief is tiny next to regional distances: with the whole peninsula on screen, 3,000 m is about one pixel at true scale. So by default the exaggeration follows the zoom, as on a raised-relief map: 16× for the whole peninsula, 5.7× at zoom 8 (a mountain range), 1.5× from zoom 11.5 inwards. A slider (0–20×) sets a fixed factor instead. The factor in force is always shown beside the scale bar.
+- **Relief shading from four lights** (multidirectional hillshade), so an escarpment is shaded whichever way it faces. Strength and light direction are adjustable. **Sky and distance haze** give depth to oblique views.
+- **2D / 3D and Orbit buttons** on the map: look straight down, tilt, or turn slowly around the centre of the view (one turn per minute).
 - **Geology in eight classes** (Precambrian basement to Neogene-Quaternary surficial deposits), with adjustable opacity. Each class can be switched on or off in the legend.
 - **Elevation statistics window.** **Elevation statistics** in the side panel opens a window with box plots of the terrain beneath each class and selected features (harrats, Yemen traps, eolian sand, sabkha), a table of values and short observations on the geology–relief correlation.
 - **Guided tour** of eleven stops (the Arabian Shield, the Hijaz–Asir escarpment, Harrat Rahat and Khaybar, the Arabian Platform, the Tuwaiq escarpment, the Rub' al Khali, Highway 10 (the world's longest straight road, 240 km, Guinness World Records), the Hajar Mountains, the Yemen highlands, Dhofar, the UAE sabkhas and Musandam). Each stop has a camera preset, a two-sentence caption, flags on key summits, area labels, outlines of the featured units and, where relevant, a traced escarpment. The two overview stops (Shield, Platform) fade every other class. **◀ Prev / Next ▶** in the caption step through the stops by hand.
@@ -25,10 +27,10 @@ Arabia 3D is an interactive 3D map of the generalized bedrock geology of the Ara
 
 ## How to use it
 
-- **Move:** drag to pan, scroll or pinch to zoom. **Tilt and rotate:** right-drag on desktop, two-finger drag on a phone.
+- **Move:** drag to pan, scroll or pinch to zoom. **Tilt and rotate:** right-drag on desktop, two-finger drag on a phone, or use the **2D / 3D** and **Orbit** buttons under the zoom controls. Any drag or zoom stops the orbit.
 - **Tour:** press **Take the tour** on the intro card, or open **Explore → Tour** in the side panel and pick a stop. Each stop shows a landscape photo with its caption; **◀ Prev / Next ▶** in the caption move one stop at a time. Any drag or zoom stops the automatic tour; **Home** returns to the whole peninsula.
 - **Legend:** switch classes on and off, or use **All on / All off**. On a phone, the **Legend** button opens the panel.
-- **Display:** the vertical exaggeration and geology opacity sliders. Lower the opacity to read the hillshade through the colours.
+- **Display:** vertical exaggeration (**Auto** follows the zoom; moving the slider sets a fixed factor), relief shading, light direction and geology opacity. Turn the light to bring out escarpments that face another way; lower the opacity to read the shading through the colours. The chip beside the scale bar shows the exaggeration in force and opens this section.
 - **Elevation statistics** and **Stratigraphic column:** the two icon buttons at the top of the side panel open these windows.
 - **Explore:** pick a tour stop, geoheritage site, geopark, capital or volcano to fly there.
 - **Profile:** the button under the zoom controls; click a start and an end point. **↺ New line** starts again, **×** or Esc closes the tool.
@@ -109,7 +111,9 @@ Checks and figures (the Playwright scripts need the site served on port 8000, as
 |---|---|
 | `python notebooks/contacts_before_after.py` | before/after maps of the contact adjustment → `notebooks/contacts/*.png` |
 | `python notebooks/make_preview.py` | renders the 1200×630 link-preview card → `docs/preview.png` |
-| `python notebooks/ui_check.py` | interface check, desktop and phone → `notebooks/ui_*.png`, prints console errors |
+| `python notebooks/ui_check.py` | interface check, desktop and phone: loading message, cursor readout against the terrain tile, legend toggles, the three windows (statistics against `elev_stats.json`), overlay toggles, popup, Explore cards, tour and profile tool → PASS/FAIL lines and `notebooks/ui_*.png` |
+| `python notebooks/view3d_check.py` | 3D-view check: exaggeration against zoom, Display sliders, 2D / 3D, Orbit, flags on the terrain, popups against point-in-polygon and the profile tool on the exaggerated terrain → PASS/FAIL lines and `notebooks/view3d_*.png` |
+| `python notebooks/view3d_before_after.py` | the same three views on an earlier commit (served on port 8001, see the script) and on the current site → `notebooks/view3d_before_after.png` |
 | `python notebooks/m4_screenshots.py` | one screenshot per tour stop → `notebooks/m4_*.png` |
 | `python notebooks/live_check.py` | the same kind of check against the live Pages URL → `notebooks/m5_*.png` |
 
@@ -127,7 +131,7 @@ scripts/       01_download.py … 06_places.py, contacts.py, geology_classes.csv
 data/raw/      geo2bg shapefile and filtered OSM road extracts in osm/ (committed); Natural Earth zips (gitignored)
 data/interim/  clipped and intermediate layers (gitignored)
 data/geology_polygons.csv   one row per polygon: pid, unit, labels, area, location
-notebooks/     previews, checks and diagnostics (m2_preview, ui_check, m4_screenshots, live_check,
+notebooks/     previews, checks and diagnostics (m2_preview, ui_check, view3d_check, view3d_before_after, m4_screenshots, live_check,
                make_preview, alignment_check, front_offsets, contacts_before_after) and their PNGs
 ```
 
@@ -194,7 +198,12 @@ The OSM data are Geofabrik extracts (`gcc-states`, `yemen`, 2026-11-03) filtered
 - **Tour stops** are the `STOPS` array in `docs/app.js`: a `camera` preset (or `bounds` fitted to the screen, for the overview stops), caption and `marks` (`marks.dim` fades every class not listed). Flags sit on the z7 DEM maxima near each summit (heights are the commonly quoted values). Flags and area labels are DOM markers, so terrain never hides them. The dashed escarpment traces for Asir and Tuwaiq were derived from the z7 Terrarium mosaic (steepest eastward rise over ~5–7 km every 0.25° of latitude) and are approximate at the ~1–5 km level. The tour waits ~4.5 s after each 3.5 s flight.
 - **Explore cards** reuse the tour caption (`showPlace` in `docs/app.js`). Geoheritage cameras (zoom, pitch, bearing) are columns in `scripts/geoheritage.csv`; volcanic fields open at zoom 8, single edifices at 10.5.
 - **Elevation profile:** 400 samples on a straight lon/lat line, elevations decoded from Terrarium tiles at a zoom that suits the line length (z12 below 25 km down to z7 above 800 km), geology by point-in-polygon on `geology.geojson`. The chart's vertical exaggeration is computed from its own axes.
-- **Sea-floor shading** is a MapLibre `color-relief` layer on a third Terrarium source, transparent above 0 m.
+- **Vertical exaggeration** (`autoExag` in `docs/app.js`): in Auto, E(z) = 1.5 × 2^(0.55 × (11.5 − z)) limited to 1.5–16, where z is the map zoom. That is ×1.46 per zoom level outwards, reaching 16× at zoom 5.29. The terrain is created once with `setTerrain`; later changes set `map.terrain.exaggeration`, which MapLibre reads as a shader uniform and in its elevation queries, so zooming rebuilds nothing. The sea floor is displaced by the same factor. The cursor readout, the profile tool and the statistics use true metres and do not depend on it. One long uninterrupted zoom-in from the regional view down to zoom 11–12 over high ground ends less zoomed in than the wheel asked for (0.75 and 0.92 of a zoom level in two test runs; none with the earlier fixed 1.5×): MapLibre holds the camera's ground level fixed while a gesture lasts, and in Auto the exaggerated ground sinks below it as the factor falls. Scrolling again continues normally.
+- **Relief shading:** `hillshade-method: multidirectional` with four lights at −90°, −45°, 0° and +45° from the main azimuth (default 315°, from the north-west) and an altitude of 30°, so flat ground stays unshaded. The light is fixed to the map (`hillshade-illumination-anchor: map`), not to the screen: under 3D terrain MapLibre caches the shaded tiles, so a screen-anchored light does not follow a rotation and tiles drawn at different bearings end up lit differently. Strength is 0.7 up to zoom 8 and falls to 0.38 at zoom 12 (`SHADE_STOPS`).
+- **Sky and haze:** the `sky` block of the style, in neutral colours so the geology colours stay true. MapLibre draws the haze on the terrain from 60° of pitch.
+- **Orbit:** chained 120° linear `easeTo` legs at 6°/s. Any gesture, tour stop or Home ends it.
+- **Flags on the terrain:** MapLibre re-seats DOM markers on the terrain only when the camera moves or a `terrain` event arrives. Finer terrain tiles that load after a flight move the ground under the flags (the exaggeration multiplies the shift), which left a flag beside its summit until the next movement. The viewer therefore fires MapLibre's `terrain` event once the map has gone idle after terrain tiles arrived. Not earlier: fired while tiles are still loading, every marker re-reads the depth buffer on each frame until the map has loaded.
+- **Sea-floor shading** is a MapLibre `color-relief` layer on a third Terrarium source, transparent above 0 m. Its toggle switches the layer's opacity, not its visibility: in MapLibre 5.6 a layout change on a layer fed by a `raster-dem` source reloads the source and leaves its tiles in the `reloading` state, after which `map.loaded()` never returns true again.
 - **Stratigraphic column:** the `STRAT` array in `docs/app.js` (units, ages, thickness, lithology, resistance 1–3); edit it there.
 - **Cursor readout:** elevation is decoded from the Terrarium tile under the cursor (z7–z12, depending on zoom), so it is in true metres whatever the exaggeration.
 - **Icon:** `docs/favicon.svg` is the peninsula outline filled with concentric bands in the Level 1 colours; `favicon-32.png` and `apple-touch-icon.png` are rendered from it.
