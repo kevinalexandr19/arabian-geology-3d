@@ -14,6 +14,23 @@ const PB_ATTR = 'Plate boundaries: <a href="https://doi.org/10.1029/2001GC000252
 
 const DEFAULT_EXAG = 1.5;
 const DEFAULT_OPACITY = 0.75;
+
+// ---- 3D view settings ----
+// Scale-aware vertical exaggeration. Relief is tiny next to regional distances (with the whole peninsula on
+// screen, 3,000 m is about one pixel), so in Auto mode the factor grows as the map zooms out, as on a
+// raised-relief map: 1.5x from zoom 11.5 inwards, x1.46 per zoom level outwards, capped at 16x (zoom <= 5.3).
+const EXAG_FAR = 16, EXAG_Z0 = 11.5, EXAG_RATE = 0.55;
+const autoExag = (z) => Math.min(EXAG_FAR, Math.max(DEFAULT_EXAG, DEFAULT_EXAG * 2 ** (EXAG_RATE * (EXAG_Z0 - z))));
+// Relief shading: four lights fanned over 135 degrees (multidirectional hillshade), so a scarp is shaded
+// whichever way it faces. The angle is the azimuth of the main light, clockwise from north (315 = north-west).
+// The light is fixed to the map, not to the screen: under 3D terrain MapLibre caches the shaded tiles, so a
+// screen-anchored light does not follow a rotation and tiles drawn at different bearings end up lit differently.
+const DEFAULT_LIGHT = 315;
+const lightFan = (d) => [-90, -45, 0, 45].map((o) => (((d + o) % 360) + 360) % 360);
+// Shading strength by zoom, times the Display slider (k, 1 = default): full strength in regional views; lighter
+// close in, where the 3D surface itself carries the relief and DEM noise would show.
+const SHADE_STOPS = [[5, 0.7], [8, 0.7], [10, 0.52], [12, 0.38]];
+const shadeExpr = (k) => ['interpolate', ['linear'], ['zoom'], ...SHADE_STOPS.flatMap(([z, v]) => [z, Math.min(1, v * k)])];
 const PENINSULA = [[34.4, 12.4], [60.0, 32.2]];
 
 const FONT = ['Noto Sans Regular'];
@@ -36,6 +53,12 @@ const HOME_PADDING = () => (isPhone() ? { top: 60, bottom: 170, left: 10, right:
 const style = {
   version: 8,
   glyphs: 'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',
+  // Sky above the horizon and haze over distant terrain (MapLibre draws the haze from 60 degrees of pitch):
+  // depth cues for oblique views. Neutral colours, so the geology colours stay true.
+  sky: {
+    'sky-color': '#a9cbe8', 'horizon-color': '#f2f5f7', 'fog-color': '#e6ebef',
+    'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.55, 'atmosphere-blend': 0,
+  },
   sources: {
     // Two sources on the same tiles: MapLibre recommends separate sources for terrain and hillshade.
     'dem-terrain': demSource(),
@@ -68,10 +91,13 @@ const style = {
     {
       id: 'hillshade', type: 'hillshade', source: 'dem-hillshade',
       paint: {
-        'hillshade-exaggeration': 0.55,
-        'hillshade-shadow-color': 'rgba(20, 20, 30, 0.55)',
-        'hillshade-highlight-color': 'rgba(255, 255, 255, 0.25)',
-        'hillshade-accent-color': 'rgba(0, 0, 0, 0.15)',
+        'hillshade-method': 'multidirectional',
+        'hillshade-illumination-anchor': 'map',
+        'hillshade-illumination-direction': lightFan(DEFAULT_LIGHT),
+        'hillshade-illumination-altitude': 30,   // sin 30 = 0.5: flat ground stays unshaded
+        'hillshade-exaggeration': shadeExpr(1),
+        'hillshade-shadow-color': 'rgba(18, 18, 40, 0.65)',
+        'hillshade-highlight-color': 'rgba(255, 255, 255, 0.3)',
       },
     },
     {
@@ -273,6 +299,26 @@ const map = new maplibregl.Map({
 });
 
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+// Vertical exaggeration in force (it changes with zoom in Auto mode), on the same line as the scale bar: added
+// before it, so it comes after it in the DOM and floats to its left. Click: Display section.
+map.addControl({
+  onAdd() {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.id = 've-chip';
+    b.className = 'maplibregl-ctrl ve-chip';
+    b.title = 'Vertical exaggeration of the 3D terrain (set in Display)';
+    b.onclick = () => {
+      const sec = document.querySelector('details.controls');
+      sec.open = true;
+      document.body.classList.add('panel-visible');
+      sec.scrollIntoView({ block: 'nearest' });
+    };
+    this.el = b;
+    return b;
+  },
+  onRemove() { this.el.remove(); },
+}, 'bottom-right');
 map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-right');
 map.addControl(new maplibregl.AttributionControl({
   compact: true,
@@ -280,7 +326,7 @@ map.addControl(new maplibregl.AttributionControl({
 }), 'bottom-right');
 
 map.on('load', () => {
-  map.setTerrain({ source: 'dem-terrain', exaggeration: DEFAULT_EXAG });
+  applyExag();   // switches the 3D terrain on (see Display: vertical exaggeration)
   // The compact attribution opens expanded; start it collapsed (the (i) button opens it).
   document.querySelector('.maplibregl-ctrl-attrib.maplibregl-compact-show')?.classList.remove('maplibregl-compact-show');
 });
@@ -437,13 +483,75 @@ document.querySelectorAll('.win-backdrop').forEach((w) => {
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeWins(); });
 
-// ---- Sliders ----
+// ---- Display: vertical exaggeration (auto by zoom, or manual) ----
 const exag = document.getElementById('exag');
-exag.addEventListener('input', () => {
-  const v = parseFloat(exag.value);
-  document.getElementById('exag-val').textContent = `${v.toFixed(1)}×`;
-  map.setTerrain({ source: 'dem-terrain', exaggeration: v });
+const exagAuto = document.getElementById('exag-auto');
+const view3d = { auto: true, manual: DEFAULT_EXAG };
+const fmtX = (v) => `${v >= 9.95 ? Math.round(v) : v.toFixed(1)}×`;
+function showExag(v) {
+  document.getElementById('exag-val').textContent = view3d.auto ? `auto · ${fmtX(v)}` : fmtX(v);
+  if (view3d.auto) exag.value = v;   // in Auto the slider follows the zoom
+  const chip = document.getElementById('ve-chip');
+  if (chip) chip.textContent = `Vertical ${fmtX(v)}`;
+}
+// The terrain is built once, with setTerrain. After that the factor is changed on the live terrain object: there
+// it is a shader uniform and a multiplier in MapLibre's elevation queries, so it can follow the zoom frame by
+// frame. setTerrain on every change would build a new terrain and a new pool of render textures each time, and
+// would reset the ground level that MapLibre holds fixed during a gesture (seen as jumps).
+function applyExag() {
+  if (!map.getSource('dem-terrain')) return;   // style not loaded yet
+  const v = view3d.auto ? autoExag(map.getZoom()) : view3d.manual;
+  const t = map.terrain;
+  if (!t || typeof t.exaggeration !== 'number') {
+    map.setTerrain({ source: 'dem-terrain', exaggeration: v });
+  } else if (Math.abs(v - t.exaggeration) > 0.003 * Math.max(v, 1)) {
+    t.exaggeration = v;
+    if (t.options) t.options.exaggeration = v;   // what map.getTerrain() reports
+    // At rest, tell MapLibre and the markers that the terrain changed (depth buffer, flag positions).
+    if (map.isMoving()) map.triggerRepaint(); else map.fire('terrain');
+  }
+  showExag(map.terrain?.exaggeration ?? v);
+}
+exag.addEventListener('input', () => {   // moving the slider takes over from Auto
+  view3d.auto = false; exagAuto.checked = false;
+  view3d.manual = parseFloat(exag.value);
+  applyExag();
 });
+exagAuto.addEventListener('change', () => {
+  view3d.auto = exagAuto.checked;
+  if (!view3d.auto) view3d.manual = +(map.terrain?.exaggeration ?? DEFAULT_EXAG).toFixed(1);   // keep what is on screen
+  applyExag();
+});
+map.on('zoom', () => { if (view3d.auto) applyExag(); });
+map.on('moveend', applyExag);
+// MapLibre seats markers (tour flags and labels, profile pins) on the terrain only when the camera moves or a
+// 'terrain' event arrives. Finer terrain tiles that load after a flight move the ground under them (the
+// exaggeration multiplies the shift), so flags were left beside their summits until the next movement. Fire the
+// event once the map has gone idle. Not earlier: fired while tiles are still loading, every marker re-reads the
+// depth buffer on each frame until the map has loaded (slow where WebGL runs in software).
+let terrainStale = false;
+map.on('sourcedata', (e) => { if (e.sourceId === 'dem-terrain' && e.tile) terrainStale = true; });
+map.on('idle', () => {
+  if (!terrainStale || !map.terrain) return;
+  terrainStale = false;
+  map.fire('terrain');
+});
+
+// ---- Display: relief shading strength and light direction ----
+const shade = document.getElementById('shade');
+const light = document.getElementById('light');
+const LIGHT_FROM = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+function applyRelief() {
+  const k = parseFloat(shade.value), d = parseFloat(light.value);
+  document.getElementById('shade-val').textContent = `${Math.round(k * 100)}%`;
+  document.getElementById('light-val').textContent = `from ${LIGHT_FROM[Math.round(d / 45) % 8]}`;
+  if (!map.getLayer('hillshade')) return;
+  map.setPaintProperty('hillshade', 'hillshade-exaggeration', shadeExpr(k));
+  map.setPaintProperty('hillshade', 'hillshade-illumination-direction', lightFan(d));
+}
+shade.addEventListener('input', applyRelief);
+light.addEventListener('input', applyRelief);
+
 const opacity = document.getElementById('opacity');
 let dimKeep = null;   // tour overview stops: L1 classes kept at full opacity, the rest faded
 function setFillOpacity() {
@@ -1005,15 +1113,86 @@ function plateTip(p, lngLat) {
 // ---- Overlay toggles ----
 const OVERLAY_LAYERS = {
   sites: ['sites', 'sites-label'], volcs: ['volcs', 'volcs-label'],
-  plates: ['plates', 'plates-conv', 'plates-casing'], sea: ['sea-depth'],
+  plates: ['plates', 'plates-conv', 'plates-casing'],
 };
 document.querySelectorAll('.toggles input[data-layer]').forEach((cb) => {
   cb.addEventListener('change', () => {
+    // Sea floor: switched with its opacity. A layout change on a layer fed by a raster-dem source reloads the
+    // source, and MapLibre 5.6 then leaves its tiles in the 'reloading' state (map.loaded() never true again).
+    if (cb.dataset.layer === 'sea') {
+      if (map.getLayer('sea-depth')) map.setPaintProperty('sea-depth', 'color-relief-opacity', cb.checked ? 1 : 0);
+      return;
+    }
     for (const l of OVERLAY_LAYERS[cb.dataset.layer]) {
       if (map.getLayer(l)) map.setLayoutProperty(l, 'visibility', cb.checked ? 'visible' : 'none');
     }
   });
 });
+
+// ---- View buttons: tilt (2D / 3D) and orbit ----
+// Orbit turns the camera slowly around the map centre: motion parallax is the strongest cue for relief.
+// It runs as chained linear easeTo legs and stops on any other camera movement (gesture, tour stop, Home).
+const ORBIT_DEG_S = 6;   // one turn per minute
+const orbit = { on: false, self: false, until: 0 };
+class ViewControl {
+  onAdd() {
+    const d = document.createElement('div');
+    d.className = 'maplibregl-ctrl maplibregl-ctrl-group view-ctrl';
+    d.innerHTML =
+      '<button type="button" id="tilt-btn" title="Tilt the view (3D) or look straight down (2D)" aria-label="Switch between 2D and 3D view">2D</button>' +
+      '<button type="button" id="orbit-btn" title="Orbit around the centre of the view" aria-label="Orbit around the centre of the view" aria-pressed="false">' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M21 3v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<span>Orbit</span></button>';
+    this.el = d;
+    return d;
+  }
+  onRemove() { this.el.remove(); }
+}
+map.addControl(new ViewControl(), 'top-right');
+const tiltBtn = document.getElementById('tilt-btn');
+const orbitBtn = document.getElementById('orbit-btn');
+
+function orbitLeg(first) {
+  const tilt = first && map.getPitch() < 40;   // a flat view shows no parallax: tilt it on the first leg
+  const deg = tilt ? 6 : 120, ms = deg / ORBIT_DEG_S * 1000;
+  orbit.until = performance.now() + ms;
+  orbit.self = true;
+  map.easeTo({ bearing: map.getBearing() + deg, ...(tilt ? { pitch: 55 } : {}), duration: ms, easing: (t) => t, essential: true });
+  orbit.self = false;
+}
+function setOrbit(on) {
+  orbit.on = on;
+  orbitBtn.classList.toggle('on', on);
+  orbitBtn.setAttribute('aria-pressed', String(on));
+}
+function startOrbit() {
+  stopTour();
+  setOrbit(true);
+  orbitLeg(true);
+}
+function stopOrbit() {
+  if (!orbit.on) return;
+  setOrbit(false);
+  map.stop();
+}
+orbitBtn.onclick = () => (orbit.on ? stopOrbit() : startOrbit());
+map.on('movestart', () => { if (orbit.on && !orbit.self) setOrbit(false); });   // another movement took over
+map.on('moveend', () => {
+  if (!orbit.on || orbit.self) return;   // orbit.self: our own easeTo ending the animation it replaces
+  if (performance.now() < orbit.until - 80) { setOrbit(false); return; }   // the leg was interrupted
+  orbitLeg(false);
+});
+
+const showTilt = () => { tiltBtn.textContent = map.getPitch() < 5 ? '3D' : '2D'; };
+tiltBtn.onclick = () => {
+  stopTour();
+  if (orbit.on) stopOrbit();
+  map.easeTo({ pitch: map.getPitch() < 5 ? 60 : 0, duration: 800, essential: true });
+};
+map.on('pitchend', showTilt);
+map.on('moveend', showTilt);
+map.once('load', showTilt);
 
 // ---- Elevation profile tool ----
 // A map button opens a non-modal window at the bottom; click two points to draw a line. The profile is sampled

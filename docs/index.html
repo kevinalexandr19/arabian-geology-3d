@@ -88,10 +88,16 @@
 
     <details class="sec controls">
       <summary>Display</summary>
-      <label for="exag">Vertical exaggeration <output id="exag-val">1.5×</output></label>
-      <input id="exag" type="range" min="0" max="5" step="0.1" value="1.5">
+      <label for="exag">Vertical exaggeration <output id="exag-val">auto</output></label>
+      <input id="exag" type="range" min="0" max="20" step="0.1" value="1.5">
+      <label class="check"><input id="exag-auto" type="checkbox" checked>Auto: more exaggeration when zoomed out</label>
+      <label for="shade">Relief shading <output id="shade-val">100%</output></label>
+      <input id="shade" type="range" min="0" max="1.4" step="0.05" value="1">
+      <label for="light">Light <output id="light-val">from north-west</output></label>
+      <input id="light" type="range" min="0" max="355" step="5" value="315">
       <label for="opacity">Geology opacity <output id="opacity-val">0.75</output></label>
       <input id="opacity" type="range" min="0" max="1" step="0.05" value="0.75">
+      <p class="hint">Relief is small next to regional distances, so Auto raises the vertical exaggeration as you zoom out: 16× for the whole peninsula, 1.5× close in. The factor in force is shown beside the scale bar. Turn the light to bring out escarpments that face another way.</p>
     </details>
 
     <details class="sec key">
@@ -106,7 +112,7 @@
       </div>
       <p class="plate-key"><span class="item"><span class="sw-pl spreading"></span>Spreading / rift</span><span class="item"><span class="sw-pl transform"></span>Transform</span><span class="item"><span class="sw-pl convergent"></span>Convergent</span></p>
       <div class="depth-key"><span class="depth-bar"></span><span class="depth-lab"><span>0</span><span>1,000</span><span>3,000</span><span>5,000 m</span></span></div>
-      <p class="hint">Click a polygon for unit details, or a plate boundary for its relative velocity. Right-drag (or two-finger drag) to tilt and rotate.</p>
+      <p class="hint">Click a polygon for unit details, or a plate boundary for its relative velocity. Right-drag (or two-finger drag) to tilt and rotate; the 2D / 3D and Orbit buttons on the map do it for you.</p>
     </details>
 
     <button type="button" class="launch" data-open="about-win">
@@ -228,7 +234,7 @@
         </ul>
         <p class="disclaimer">Generalized 1:2,000,000-scale map for teaching and outreach; not for site-specific use.</p>
       </div>
-      <footer class="about-foot made">Made with <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> · Last updated <time datetime="2026-11-05">5 November 2026</time></footer>
+      <footer class="about-foot made">Made with <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> · Last updated <time datetime="2026-12-16">16 December 2026</time></footer>
     </section>
   </div>
 
