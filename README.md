@@ -111,7 +111,7 @@ Checks and figures (the Playwright scripts need the site served on port 8000, as
 |---|---|
 | `python notebooks/contacts_before_after.py` | before/after maps of the contact adjustment → `notebooks/contacts/*.png` |
 | `python notebooks/make_preview.py` | renders the 1200×630 link-preview card → `docs/preview.png` |
-| `python notebooks/ui_check.py` | interface check, desktop and phone → `notebooks/ui_*.png`, prints console errors |
+| `python notebooks/ui_check.py` | interface check, desktop and phone: loading message, cursor readout against the terrain tile, legend toggles, the three windows (statistics against `elev_stats.json`), overlay toggles, popup, Explore cards, tour and profile tool → PASS/FAIL lines and `notebooks/ui_*.png` |
 | `python notebooks/view3d_check.py` | 3D-view check: exaggeration against zoom, Display sliders, 2D / 3D, Orbit, flags on the terrain, popups against point-in-polygon and the profile tool on the exaggerated terrain → PASS/FAIL lines and `notebooks/view3d_*.png` |
 | `python notebooks/view3d_before_after.py` | the same three views on an earlier commit (served on port 8001, see the script) and on the current site → `notebooks/view3d_before_after.png` |
 | `python notebooks/m4_screenshots.py` | one screenshot per tour stop → `notebooks/m4_*.png` |

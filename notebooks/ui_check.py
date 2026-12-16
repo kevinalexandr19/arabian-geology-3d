@@ -1,10 +1,31 @@
-"""UI check: first view (intro + loading), collapsible panel, tap-to-show stats, cursor readout, phone.
+"""Interface check, desktop (1400 x 900) and phone (390 x 844).
 
 Serve the site first:  python -m http.server -d docs 8000
 Then:                  python notebooks/ui_check.py
-Writes notebooks/ui_*.png and prints console errors.
+Prints one PASS/FAIL line per check, with the measured values, writes the screenshots listed below to notebooks/
+and exits with status 1 if a check failed. With software rendering the run takes six to eight minutes (every
+frame of the terrain takes more than a second). The 3D view itself (exaggeration, shading, Orbit, popups against point-in-polygon) is
+checked by view3d_check.py.
+
+Checked: loading message, intro card, sources and attribution, cursor readout against the terrain tile (at 16x
+and at 1.5x), legend toggles, the three windows (elevation statistics against data/elev_stats.json, stratigraphic
+column, about), overlay toggles, popup, Explore lists and cards, tour (start, automatic advance, stop,
+Prev / Next, bookmarks, Home), profile tool, and the same interface at phone width.
+
+Expected values that do not come from the viewer are written out here: the eight Level 1 classes and colours
+(CLAUDE.md), the Terrarium decoding (TERRARIUM), the profile sampling zoom and two published elevations.
+
+Screenshots: ui_loading, ui_first_view, ui_panel_open, ui_stats_window, ui_strat_column, ui_about_window,
+ui_overlays_home, ui_tour_shield, ui_tour_platform, ui_explore_volcano, ui_profile_asir, ui_phone_first_view,
+ui_phone_panel, ui_phone_about, ui_phone_tour_prevnext, ui_phone_profile_hajar.
 """
 
+import json
+import math
+import re
+import sys
+import time
+from datetime import datetime
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -13,7 +34,33 @@ URL = "http://localhost:8000/"
 OUT = Path(__file__).resolve().parent
 CHROMIUM = "/opt/pw-browsers/chromium" if Path("/opt/pw-browsers/chromium").is_file() else None
 ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
-errors = []
+errors, results, not_idle = [], [], []
+
+# Level 1 classes and colours as decided by the owner (CLAUDE.md), in legend order.
+CLASSES = [
+    ("Precambrian basement (Arabian Shield)", "#E8456B"),
+    ("Paleozoic", "#9DBF95"),
+    ("Triassic", "#8B3A9A"),
+    ("Jurassic", "#2BA6C9"),
+    ("Cretaceous", "#6DBE45"),
+    ("Paleogene-Neogene sedimentary", "#EE8E4A"),
+    ("Cenozoic volcanics", "#D9B400"),
+    ("Neogene-Quaternary surficial deposits", "#F5EFAA"),
+]
+VOLCANICS = "Cenozoic volcanics"
+# Level 2 features drawn in the second chart of the statistics window (keys of elev_stats.json).
+L2_KEYS = ["Yemen traps (Oligocene-Miocene)", "Harrats (Oligocene-Quaternary)", "Alluvium and gravel", "Eolian sand",
+           "Neogene-Quaternary gravels", "Sabkha"]
+# Published elevations (m) and tolerance: the tiles are about 30 m data, so a summit reads low.
+REFERENCE = [("Jabal Shams", 57.2629, 23.2370, 3009, 75), ("Riyadh", 46.7, 24.65, 600, 50)]
+ATTRIBUTION = ["Natural Earth", "USGS OFR 97-470B", "OpenStreetMap contributors", "Mapzen Terrain Tiles",
+               "Smithsonian Global Volcanism Program", "Bird (2003)"]
+CREDITS = ["USGS Open-File Report 97-470-B", "AWS Terrain Tiles", "OpenStreetMap contributors", "ODbL", "Natural Earth",
+           "Smithsonian Global Volcanism Program", "PB2002", "MapLibre GL JS"]
+TERRARIUM_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
+OVERLAYS = {"sites": ["sites", "sites-label"], "volcs": ["volcs", "volcs-label"], "plates": ["plates", "plates-conv", "plates-casing"]}
+READOUT = re.compile(r"^(\d{1,2}\.\d{4})° [NS], (\d{1,3}\.\d{4})° [EW] · (−?[\d,]+) m$")
+PROFILE_INFO = re.compile(r"^([\d,.]+) km · (−?[\d,]+) to (−?[\d,]+) m · vertical exaggeration ≈ [\d,.]+×$")
 
 
 def watch(page):
@@ -21,80 +68,722 @@ def watch(page):
     page.on("pageerror", lambda e: errors.append(str(e)))
 
 
-def idle(page):
-    page.wait_for_function("map.isSourceLoaded('geology') && map.areTilesLoaded() && !map.isMoving()",
-                           timeout=180_000, polling=500)
-    page.wait_for_timeout(1500)
+def check(name, ok, **info):
+    results.append((name, bool(ok)))
+    print("PASS" if ok else "FAIL", name, json.dumps(info, ensure_ascii=False), flush=True)
+
+
+def run(name, part, *args):
+    """A part that raises (timeout, missing element) counts as one failed check; the parts after it still run."""
+    try:
+        part(*args)
+    except Exception as e:  # noqa: BLE001
+        check(f"{name}: ran to the end", False, error=str(e).strip().splitlines()[0][:300])
+
+
+def near(a, b, tol):
+    return abs(a - b) <= tol
+
+
+def num(s):
+    """'1,234' or '−12' (the viewer prints a real minus sign) -> int."""
+    return int(s.replace(",", "").replace("−", "-"))
+
+
+def rgb(colour):
+    h = colour.lstrip("#")
+    return "rgb({}, {}, {})".format(*(int(h[i:i + 2], 16) for i in (0, 2, 4)))
+
+
+def js_round(v):
+    return math.floor(v + 0.5)
+
+
+def km_between(a, b):
+    r = math.pi / 180
+    h = math.sin((b[1] - a[1]) * r / 2) ** 2 + math.cos(a[1] * r) * math.cos(b[1] * r) * math.sin((b[0] - a[0]) * r / 2) ** 2
+    return 12742 * math.asin(math.sqrt(h))
+
+
+def profile_zoom(km):
+    """Tile zoom the profile tool samples at, by line length (README, Elevation profile)."""
+    return 12 if km < 25 else 11 if km < 60 else 10 if km < 150 else 9 if km < 350 else 8 if km < 800 else 7
+
+
+# Idle = camera still and no tile still loading (three polls in a row), then MapLibre's own 'idle' event.
+# mapIdle is false if that event does not come within a minute (map.loaded() stuck).
+IDLE = """(limit) => new Promise((res) => {
+  const t0 = performance.now();
+  const busy = () => Object.values(map.style.sourceCaches).some((sc) => Object.values(sc._tiles).some((t) => t.state === 'loading'));
+  const done = (mapIdle) => res({ ms: Math.round(performance.now() - t0), mapIdle });
+  let quiet = 0;
+  const poll = () => {
+    quiet = (!map.isMoving() && !busy()) ? quiet + 1 : 0;
+    if (performance.now() - t0 > limit) return done(false);
+    if (quiet < 3) return setTimeout(poll, 200);
+    const giveUp = setTimeout(() => done(false), 60000);
+    map.once('idle', () => { clearTimeout(giveUp); done(true); });
+    map.triggerRepaint();
+  };
+  poll();
+})"""
+
+# Elevation of a point decoded here from its Terrarium tile: the readout and the profile are checked against the
+# tile, not against the viewer's own function.
+TERRARIUM = """async ([lng, lat, z, url]) => {
+  const n = 2 ** z, s = Math.sin(lat * Math.PI / 180);
+  const fx = (lng + 180) / 360 * n, fy = (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n;
+  const x = Math.floor(fx), y = Math.floor(fy);
+  const img = await createImageBitmap(await (await fetch(url.replace('{z}', z).replace('{x}', x).replace('{y}', y))).blob());
+  const g = new OffscreenCanvas(img.width, img.height).getContext('2d');
+  g.drawImage(img, 0, 0);
+  const d = g.getImageData(Math.min(img.width - 1, Math.floor((fx - x) * img.width)), Math.min(img.height - 1, Math.floor((fy - y) * img.height)), 1, 1).data;
+  return d[0] * 256 + d[1] + d[2] / 256 - 32768;
+}"""
+
+# The point under the last pointer event, from the map's own event.
+HOOK = """() => {
+  if (window.__hook) return;
+  window.__hook = true;
+  const rec = (e) => { window.__ll = e.lngLat.toArray(); };
+  map.on('mousemove', rec);
+  map.on('click', rec);
+}"""
+# The readout on screen belongs to that event (coordinates to four decimals) and has its elevation.
+SETTLED = """() => {
+  const ll = window.__ll, t = document.getElementById('readout').textContent, f = (v) => Math.abs(v).toFixed(4);
+  return !!ll && / m$/.test(t) && t.startsWith(f(ll[1]) + '°') && t.includes(', ' + f(ll[0]) + '°');
+}"""
+
+STYLE = """() => { const s = map.getStyle(); return {
+  sources: Object.fromEntries(Object.entries(s.sources).map(([k, v]) => [k, v.type === 'geojson' ? (typeof v.data === 'string' ? v.data : 'inline') : `${v.type}:${(v.tiles || [v.url]).join(',')}`])),
+  layerTypes: [...new Set(s.layers.map((l) => l.type))].sort(),
+  attribution: document.querySelector('.maplibregl-ctrl-attrib').textContent }; }"""
+
+LEGEND = """() => ({
+  items: [...document.querySelectorAll('#legend li')].map((li) => [li.dataset.cls, getComputedStyle(li.querySelector('.swatch')).backgroundColor, li.querySelector('input').checked, li.classList.contains('off')]),
+  filter: map.getFilter('geology-fill')[2][1] })"""
+RENDERED = """() => { const n = {}; for (const f of map.queryRenderedFeatures({ layers: ['geology-fill'] })) n[f.properties.level1_class] = (n[f.properties.level1_class] || 0) + 1; return n; }"""
+
+WIN = """(id) => { const w = document.getElementById(id), x = w.querySelector('.win'), b = x.getBoundingClientRect(); return {
+  open: !w.hidden, focusOnClose: document.activeElement === w.querySelector('.win-close'), opener: document.activeElement?.dataset?.open ?? null,
+  inView: !w.hidden && b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight, fitsWidth: x.scrollWidth <= x.clientWidth + 1,
+  panelShown: document.body.classList.contains('panel-visible') }; }"""
+STATS = """() => ({
+  table: [...document.querySelectorAll('#stats-table tbody tr')].map((tr) => [...tr.cells].map((c) => c.textContent.trim())),
+  l1: [...document.querySelectorAll('#stats-chart .srow:not(.saxis)')].map((r) => ({ name: r.querySelector('.slabel').textContent.trim(), med: r.querySelector('.smed').textContent,
+    medLeft: parseFloat(r.querySelector('.med').style.left), boxLeft: parseFloat(r.querySelector('.box').style.left), boxWidth: parseFloat(r.querySelector('.box').style.width) })),
+  l2: [...document.querySelectorAll('#stats-chart-l2 .srow:not(.saxis)')].map((r) => r.querySelector('.smed').textContent),
+  ticks: [...document.querySelectorAll('#stats-chart .sticks span')].map((s) => [s.textContent, parseFloat(s.style.left)]),
+  notes: document.querySelectorAll('#stats-notes li').length })"""
+STRAT = """() => { const svg = document.querySelector('#strat-col svg.strat-svg'); return {
+  svg: !!svg, periods: svg ? [...new Set([...svg.querySelectorAll(':scope > rect')].map((r) => getComputedStyle(r).fill))] : [],
+  units: svg ? svg.querySelectorAll('text.un').length : 0, key: document.querySelectorAll('#strat-col .strat-key span').length,
+  volcanics: getComputedStyle(document.querySelector('#strat-col .strat-vol i')).backgroundColor }; }"""
+ABOUT = """() => { const w = document.getElementById('about-win'), t = w.querySelector('time'); return {
+  text: w.textContent, doi: !!w.querySelector('a[href="https://doi.org/10.3133/ofr97470B"]'), osm: !!w.querySelector('a[href="https://www.openstreetmap.org/copyright"]'),
+  date: t ? [t.getAttribute('datetime'), t.textContent] : null }; }"""
+
+SHOWN = """() => ({ sites: map.queryRenderedFeatures({ layers: ['sites'] }).length, volcs: map.queryRenderedFeatures({ layers: ['volcs'] }).length,
+  plates: map.queryRenderedFeatures({ layers: ['plates', 'plates-conv'] }).length })"""
+VISIBILITY = "(ids) => ids.map((l) => map.getLayoutProperty(l, 'visibility') ?? 'visible')"
+
+# A point well inside one polygon, on the bare map canvas, nearest the middle of the map, with the polygon's
+# attributes from the GeoJSON (the popup must show them).
+INSIDE = """async () => {
+  const idx = await loadGeoIndex(), r = document.getElementById('map').getBoundingClientRect(), b = map.getBounds(), out = [];
+  const cards = [...visibleLayers(PLACE_LAYERS), ...visibleLayers(CITY_LAYERS), ...visibleLayers(['plates', 'plates-conv'])];
+  for (let i = 0; i < 10; i++) for (let j = 0; j < 8; j++) {
+    const lon = b.getWest() + (b.getEast() - b.getWest()) * (i + 0.5) / 10, lat = b.getSouth() + (b.getNorth() - b.getSouth()) * (j + 0.5) / 8;
+    const g = geologyAt(idx, lon, lat);
+    if (!g) continue;
+    const p = map.project([lon, lat]), el = document.elementFromPoint(r.left + p.x, r.top + p.y);
+    if (!el || !el.classList.contains('maplibregl-canvas')) continue;
+    if (map.queryRenderedFeatures([[p.x - 9, p.y - 9], [p.x + 9, p.y + 9]], { layers: cards }).length) continue;
+    const here = map.queryRenderedFeatures([[p.x - 4, p.y - 4], [p.x + 4, p.y + 4]], { layers: ['geology-fill'] });
+    if (!here.length || here.some((f) => f.properties.pid !== g.pid)) continue;
+    out.push({ x: r.left + p.x, y: r.top + p.y, d: Math.hypot(p.x - r.width / 2, p.y - r.height / 2), p: g });
+  }
+  return out.sort((a, b) => a.d - b.d)[0] ?? null;
+}"""
+POPUP = """() => { const p = document.querySelector('.maplibregl-popup:not(.road-tip) .pop'); if (!p) return null;
+  const a = p.querySelector('.src a'); return { cls: p.querySelector('h3').textContent, swatch: getComputedStyle(p.querySelector('h3 .swatch')).backgroundColor,
+    rows: Object.fromEntries([...p.querySelectorAll('tr')].map((tr) => [tr.cells[0].textContent, tr.cells[1].textContent])),
+    link: a ? [a.textContent, a.href] : null, src: p.querySelector('.src').textContent }; }"""
+POPUPS = "document.querySelectorAll('.maplibregl-popup:not(.road-tip)').length"
+# A volcano symbol on the bare map canvas with no geoheritage site within the click box.
+SYMBOL = """() => { const r = document.getElementById('map').getBoundingClientRect();
+  for (const f of map.queryRenderedFeatures({ layers: ['volcs'] })) {
+    const p = map.project(f.geometry.coordinates), x = r.left + p.x, y = r.top + p.y, el = document.elementFromPoint(x, y);
+    if (el && el.classList.contains('maplibregl-canvas') && !map.queryRenderedFeatures([[p.x - 8, p.y - 8], [p.x + 8, p.y + 8]], { layers: ['sites'] }).length) return { name: f.properties.name, x, y };
+  }
+  return null; }"""
+
+# Tour stops as defined in the viewer: the interface is checked against these definitions.
+STOPS = """() => STOPS.map((s) => ({ title: s.title, pitch: s.pitch ?? s.camera.pitch, bearing: s.bearing ?? s.camera.bearing,
+  areas: ((s.marks || {}).areas || []).map((a) => a[0]).sort(), lines: ((s.marks || {}).lines || []).length, dim: (s.marks || {}).dim || [] }))"""
+TOUR = """() => { const c = document.getElementById('caption'), g = (id) => document.getElementById(id), img = c.querySelector('.cap-photo img'), b = c.getBoundingClientRect(); return {
+  intro: !g('intro').hidden, caption: !c.hidden, kind: c.dataset.kind ?? null, place: c.classList.contains('place'), kicker: c.querySelector('.cap-kicker').textContent,
+  title: c.querySelector('h3').textContent, text: c.querySelector('.cap-body').textContent, count: g('cap-count').textContent,
+  prevOff: g('cap-prev').disabled, nextOff: g('cap-next').disabled, navShown: getComputedStyle(g('cap-prev')).display !== 'none',
+  playOff: g('tour-play').disabled, stopOff: g('tour-stop').disabled, capStop: !g('cap-stop').hidden,
+  bookmark: [...document.querySelectorAll('#bookmarks button')].map((e, i) => (e.classList.contains('active') ? i : -1)).filter((i) => i >= 0),
+  listed: [...document.querySelectorAll('.placelist button.active')].map((e) => e.dataset.name),
+  labels: [...document.querySelectorAll('.area-label')].map((e) => e.textContent).sort(), lines: (map.getSource('tour').serialize().data.features || []).length,
+  drawn: map.queryRenderedFeatures({ layers: ['tour-line'] }).length, dim: JSON.stringify(map.getPaintProperty('geology-fill', 'fill-opacity')),
+  photo: !!img && img.complete && img.naturalWidth > 0, credit: c.querySelector('.cap-photo figcaption')?.textContent ?? '',
+  outline: map.getLayoutProperty('focus-line', 'visibility') === 'visible' ? map.getFilter('focus-line') : null, outlined: map.queryRenderedFeatures({ layers: ['focus-line'] }).length,
+  inView: !c.hidden && b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight, pageWidth: [document.documentElement.scrollWidth, innerWidth],
+  pitch: map.getPitch(), bearing: map.getBearing() }; }"""
+PHOTO_LOADED = "(() => { const i = document.querySelector('#caption .cap-photo img'); return !i || (i.complete && i.naturalWidth > 0); })()"
+
+# Vertices of the outlined polygons: how many are on screen, and how many lie under the card.
+FIELD = """async (pids) => { const idx = await loadGeoIndex(), r = document.getElementById('map').getBoundingClientRect(), c = document.getElementById('caption').getBoundingClientRect();
+  let vertices = 0, onScreen = 0, underCard = 0;
+  for (const f of idx) if (pids.includes(f.p.pid)) for (const pl of f.polys) for (const v of pl[0]) { const p = map.project(v), x = p.x + r.left, y = p.y + r.top; vertices++;
+    if (p.x >= 0 && p.y >= 0 && p.x <= r.width && p.y <= r.height) onScreen++;
+    if (x >= c.left && x <= c.right && y >= c.top && y <= c.bottom) underCard++; }
+  return { vertices, onScreen, underCard }; }"""
+
+# Screen position of a point; free = on the bare map canvas; road = a road within the tooltip's reach.
+XY = """(ll) => { const r = document.getElementById('map').getBoundingClientRect(), p = map.project(ll), x = r.left + p.x, y = r.top + p.y, el = document.elementFromPoint(x, y);
+  return { x, y, free: !!el && el.classList.contains('maplibregl-canvas'),
+    road: map.queryRenderedFeatures([[p.x - 6, p.y - 6], [p.x + 6, p.y + 6]], { layers: ROAD_LAYERS.filter((l) => map.getLayer(l)) }).length > 0 }; }"""
+PROFILE = """() => { const hs = (prof.data || []).map((d) => d.h), svg = document.querySelector('#prof-chart svg'), el = document.getElementById('profile'), b = el.getBoundingClientRect(); return {
+  on: prof.on, shown: !el.hidden, button: document.querySelector('.profile-ctrl button').classList.contains('on'), pts: prof.pts, n: hs.length,
+  min: hs.length ? Math.min(...hs) : null, max: hs.length ? Math.max(...hs) : null, samples: hs.length ? [0, Math.floor(hs.length / 2), hs.length - 1].map((i) => [prof.data[i].x, prof.data[i].y, prof.data[i].h]) : [],
+  info: document.getElementById('prof-info').textContent, hint: document.getElementById('prof-hint').hidden ? '' : document.getElementById('prof-hint').textContent,
+  pins: [...document.querySelectorAll('.prof-pin')].map((e) => e.textContent), chart: !!svg, chartWidth: svg ? Math.round(svg.getBoundingClientRect().width) : 0,
+  legend: [...document.querySelectorAll('#prof-legend span')].map((s) => s.textContent.trim()), newLine: !document.getElementById('prof-new').hidden,
+  cross: svg ? svg.querySelector('.hover').getAttribute('visibility') : null, dot: document.querySelectorAll('.prof-hover').length,
+  popups: document.querySelectorAll('.maplibregl-popup:not(.road-tip)').length,
+  inView: !el.hidden && b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight, width: innerWidth }; }"""
+
+
+def idle(page, what, limit=150_000, settle=1200):
+    r = page.evaluate(IDLE, limit)
+    if not r["mapIdle"]:
+        not_idle.append(what)
+    page.wait_for_timeout(settle)
+
+
+def still(page):
+    page.wait_for_function("!map.isMoving()", timeout=120_000, polling=200)
+    page.wait_for_timeout(500)
+
+
+def shot(page, name, target=None):
+    """Screenshot of the page (or of one element), with CSS animations run to their end (windows fade in)."""
+    (target or page).screenshot(path=OUT / f"{name}.png", animations="disabled")
+
+
+def settle(page, condition, timeout=30_000):
+    """Give the page time to react: a gesture takes effect on the next rendered frame, which is slow in software
+    rendering. The check that follows reports the state either way."""
+    try:
+        page.wait_for_function(condition, timeout=timeout, polling=100)
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def at_rest(page, selector):
+    """Wait until the CSS transition or animation of an element has run to its end (panel sheet, window)."""
+    page.wait_for_function("(s) => { const e = document.querySelector(s); return !e || e.getAnimations().length === 0; }", arg=selector, timeout=30_000, polling=100)
+
+
+def park(page):
+    """Mouse off the map, so no road tooltip or readout is in a screenshot."""
+    page.mouse.move(8, 892)
+
+
+def spot(page, lon, lat):
+    """A clickable point at or beside (lon, lat), off the roads if possible (a road under the pointer pops up its tooltip)."""
+    near_by = [page.evaluate(XY, [lon + dx, lat + dy]) for dx, dy in ((0, 0), (0.05, 0.05), (-0.05, -0.05), (0.05, -0.05), (-0.05, 0.05))]
+    free = [q for q in near_by if q["free"]]
+    return next((q for q in free if not q["road"]), free[0] if free else near_by[0])
+
+
+def tile_m(page, lon, lat, z):
+    return page.evaluate(TERRARIUM, [lon, lat, z, TERRARIUM_URL])
+
+
+def readout(page, act):
+    """Do a pointer action on the map. Returns the point under it, the readout text and its metres, and the elevation
+    decoded here from the tile at the zoom the readout samples (two levels finer than the view, z7 to z12)."""
+    page.evaluate(HOOK)
+    page.evaluate("() => { window.__ll = null; document.getElementById('readout').textContent = ''; }")
+    act()
+    page.wait_for_function(SETTLED, timeout=60_000, polling=200)
+    r = page.evaluate("({ ll: window.__ll, text: document.getElementById('readout').textContent, zoom: map.getZoom(), E: map.terrain.exaggeration })")
+    m = READOUT.match(r["text"])
+    r["m"] = num(m.group(3)) if m else None
+    r["tile_m"] = js_round(tile_m(page, *r["ll"], max(7, min(12, math.floor(r["zoom"]) + 2))))
+    return r
+
+
+def load(page, what):
+    """Open the site; screenshot the loading message; wait for the first view. Returns whether the message was seen."""
+    page.goto(URL, wait_until="domcontentloaded")
+    page.wait_for_function("typeof map !== 'undefined'", timeout=60_000)
+    seen = page.locator("#loading").is_visible()
+    if what == "first view":
+        shot(page, "ui_loading")
+    page.wait_for_function("map.loaded()", timeout=240_000, polling=500)
+    idle(page, what)
+    return seen
+
+
+def window_state(page, win):
+    at_rest(page, f"#{win} .win")
+    return page.evaluate(WIN, win)
+
+
+# ---------------------------------------------------------------- desktop
+def first_view(page):
+    seen = load(page, "first view")
+    r = page.evaluate("({ loading: !document.getElementById('loading').hidden, intro: !document.getElementById('intro').hidden, caption: !document.getElementById('caption').hidden })")
+    check("loading message while the geology loads, gone at the first view; intro card shown",
+          seen and not r["loading"] and r["intro"] and not r["caption"], seen_while_loading=seen, **r)
+
+    s = page.evaluate(STYLE)
+    dem = "raster-dem:" + TERRARIUM_URL
+    own = all(v == "inline" or v == dem or re.fullmatch(r"data/[\w-]+\.geojson", v) for v in s["sources"].values())
+    check("no basemap: the sources are the site's GeoJSON files and the Terrarium DEM, and no raster layer is drawn",
+          own and "raster" not in s["layerTypes"], sources=s["sources"], layer_types=s["layerTypes"])
+    check("attribution names every data source", all(a in s["attribution"] for a in ATTRIBUTION),
+          missing=[a for a in ATTRIBUTION if a not in s["attribution"]], attribution=s["attribution"])
+
+    # Cursor readout: coordinates and true metres of the ground point under the cursor.
+    box = page.locator("#map").bounding_box()
+    for fx, fy in [(0.53, 0.5), (0.5, 0.56), (0.58, 0.44)]:
+        x, y = box["x"] + box["width"] * fx, box["y"] + box["height"] * fy
+        a = readout(page, lambda: (page.mouse.move(x + 25, y + 25), page.mouse.move(x, y)))
+        if not page.locator(".road-tip").count():
+            break
+    check("cursor readout shows the tile elevation of the point under the cursor (Auto, 16x)",
+          a["m"] is not None and a["m"] == a["tile_m"] and near(a["E"], 16, 0.01), readout=a["text"], tile_m=a["tile_m"], E=a["E"])
+    shot(page, "ui_first_view")
+
+    # The same pixel at a fixed 1.5x: another ground point is under the cursor, and the readout is its tile value.
+    page.locator("details.controls > summary").click()
+    page.locator("#exag").fill("1.5")
+    idle(page, "fixed 1.5x")
+    b = readout(page, lambda: (page.mouse.move(x + 25, y + 25), page.mouse.move(x, y)))
+    check("readout is still the tile elevation at a fixed 1.5x (independent of the exaggeration)",
+          b["m"] is not None and b["m"] == b["tile_m"] and near(b["E"], 1.5, 1e-6), readout=b["text"], tile_m=b["tile_m"], E=b["E"],
+          ground_point_moved_km=round(km_between(a["ll"], b["ll"]), 2))
+    page.locator("#exag-auto").check()
+    page.locator("details.controls > summary").click()
+    park(page)
+
+    got = []
+    for name, lon, lat, ref, tol in REFERENCE:
+        v = page.evaluate("([x, y]) => elevationAt(x, y, 12)", [lon, lat])
+        got.append({"place": name, "viewer_m": round(v, 1), "tile_m": round(tile_m(page, lon, lat, 12), 1), "published_m": ref, "tolerance_m": tol})
+    check("elevationAt returns the tile value, close to the published elevation",
+          all(near(g["viewer_m"], g["tile_m"], 0.1) and near(g["viewer_m"], g["published_m"], g["tolerance_m"]) for g in got), points=got)
+    idle(page, "Auto again")
+
+
+def legend(page):
+    names = [n for n, _ in CLASSES]
+    s, n0 = page.evaluate(LEGEND), page.evaluate(RENDERED)
+    check("legend lists the eight Level 1 classes in the owner's colours, all on and all drawn",
+          [i[:2] for i in s["items"]] == [[n, rgb(c)] for n, c in CLASSES] and all(i[2] and not i[3] for i in s["items"]) and sorted(n0) == sorted(names),
+          classes=len(s["items"]), polygons_drawn=n0)
+    page.locator("#legend li input").first.uncheck()
+    idle(page, "one class off")
+    s, n1 = page.evaluate(LEGEND), page.evaluate(RENDERED)
+    check("switching a class off removes it from the map and greys its legend entry",
+          names[0] not in n1 and len(n1) == 7 and s["items"][0][2:] == [False, True] and sorted(s["filter"]) == sorted(names[1:]),
+          off=names[0], classes_drawn=len(n1), first_item=s["items"][0][2:])
+    page.locator("#all-off").click()
+    idle(page, "all classes off")
+    s, n2 = page.evaluate(LEGEND), page.evaluate(RENDERED)
+    all_off = not n2 and not any(i[2] for i in s["items"]) and s["filter"] == []
+    page.locator("#all-on").click()
+    idle(page, "all classes on")
+    s, n3 = page.evaluate(LEGEND), page.evaluate(RENDERED)
+    check("'All off' empties the map and 'All on' brings the eight classes back",
+          all_off and sorted(n3) == sorted(names) and all(i[2] and not i[3] for i in s["items"]), drawn_all_off=len(n2), polygons_drawn=n3)
+
+    page.evaluate("document.querySelectorAll('details.sec').forEach((d) => { d.dataset.was = d.open; d.open = true; })")
+    shot(page, "ui_panel_open", page.locator(".panel"))
+    page.evaluate("document.querySelectorAll('details.sec').forEach((d) => { d.open = d.dataset.was === 'true'; delete d.dataset.was; })")
+    page.evaluate("document.querySelector('.panel').scrollTop = 0")
+
+
+def windows(page):
+    # Elevation statistics: every number on screen against data/elev_stats.json.
+    page.locator('[data-open="stats-win"]').click()
+    w, t = window_state(page, "stats-win"), page.evaluate(STATS)
+    e = page.evaluate("async () => (await fetch('data/elev_stats.json')).json()")
+    L1, L2 = e["level1"], e["level2"]
+    want = [[L1[n][k] for k in ("min", "p10", "median", "p90", "max", "n_px")] for n, _ in CLASSES]
+    table = [[num(c) for c in row[1:]] for row in t["table"]]
+    named = len(t["table"]) == 8 and all(n.startswith(row[0]) for (n, _), row in zip(CLASSES, t["table"]))
+    check("statistics window opens with the keyboard focus on its close button; table = elev_stats.json",
+          w["open"] and w["focusOnClose"] and w["inView"] and named and table == want, cells=sum(len(r) for r in table),
+          mismatches=[r[0] for r, a, b in zip(t["table"], table, want) if a != b])
+    per_pct = 3000 / next(left for text, left in t["ticks"] if text.startswith("3,000"))     # metres per 1 % of the axis
+    full = {r["name"]: n for r in t["l1"] for n, _ in CLASSES if n.startswith(r["name"])}
+    off = []
+    for r in t["l1"]:
+        st = L1[full[r["name"]]]
+        got = [num(r["med"]), r["medLeft"] * per_pct, r["boxLeft"] * per_pct, (r["boxLeft"] + r["boxWidth"]) * per_pct]
+        if not (got[0] == st["median"] and near(got[1], st["median"], 2) and near(got[2], max(st["p10"], 0), 2) and near(got[3], st["p90"], 2)):
+            off.append({r["name"]: [round(g) for g in got]})
+    medians = [num(r["med"]) for r in t["l1"]]
+    l2 = sorted((L2[k]["median"] for k in L2_KEYS), reverse=True)
+    check("box plots: median tick and 10th-90th percentile box sit at the JSON values on the axis; rows by falling median",
+          len(t["l1"]) == 8 and not off and medians == sorted(medians, reverse=True) and [num(v) for v in t["l2"]] == l2 and t["notes"] >= 3,
+          classes=len(t["l1"]), off=off, medians=medians, level2_medians=[num(v) for v in t["l2"]], observations=t["notes"])
+    shot(page, "ui_stats_window")
+    page.keyboard.press("Escape")
+    w = window_state(page, "stats-win")
+    check("Esc closes the window and returns the focus to its button", not w["open"] and w["opener"] == "stats-win", **w)
+
+    # Stratigraphic column: drawn in the legend's colours.
+    page.locator('[data-open="strat-win"]').click()
+    w, s = window_state(page, "strat-win"), page.evaluate(STRAT)
+    check("stratigraphic column window: column drawn in the Level 1 colours, with its key",
+          w["open"] and w["inView"] and s["svg"] and sorted(s["periods"]) == sorted(rgb(c) for n, c in CLASSES if n != VOLCANICS)
+          and s["volcanics"] == rgb(dict(CLASSES)[VOLCANICS]) and s["units"] >= 20 and s["key"] == 7, period_colours=len(s["periods"]), units=s["units"], key=s["key"])
+    shot(page, "ui_strat_column", page.locator("#strat-win .win"))
+    page.locator("#strat-win .win-close").click()
+    closed = not window_state(page, "strat-win")["open"]
+
+    # About: credits and licences, and the date written twice by hand.
+    page.locator('[data-open="about-win"]').click()
+    w, a = window_state(page, "about-win"), page.evaluate(ABOUT)
+    same_day = bool(a["date"]) and datetime.strptime(a["date"][1], "%d %B %Y").date().isoformat() == a["date"][0]
+    check("About window: credits for every source, DOI and OpenStreetMap links, 'Last updated' date consistent",
+          w["open"] and w["inView"] and all(c in a["text"] for c in CREDITS) and a["doi"] and a["osm"] and same_day,
+          missing=[c for c in CREDITS if c not in a["text"]], last_updated=a["date"])
+    shot(page, "ui_about_window")
+    page.mouse.click(12, 12)      # on the backdrop, outside the window
+    check("windows also close with their × button and with a click outside", closed and not window_state(page, "about-win")["open"])
+
+
+def overlays(page):
+    page.locator("details.explore > summary").click()      # Explore folded, so Geology and Overlays fit in one screenshot
+    page.locator("details.key > summary").click()
+    boxes = {k: page.locator(f'input[data-layer="{k}"]') for k in [*OVERLAYS, "sea"]}
+    n_on = page.evaluate(SHOWN)
+    for b in boxes.values():
+        b.uncheck()
+    idle(page, "overlays off")
+    off = {k: page.evaluate(VISIBILITY, v) for k, v in OVERLAYS.items()}
+    sea_off, n_off = page.evaluate("map.getPaintProperty('sea-depth', 'color-relief-opacity')"), page.evaluate(SHOWN)
+    for b in boxes.values():
+        b.check()
+    idle(page, "overlays on")
+    on = {k: page.evaluate(VISIBILITY, v) for k, v in OVERLAYS.items()}
+    sea_on, n_back = page.evaluate("map.getPaintProperty('sea-depth', 'color-relief-opacity')"), page.evaluate(SHOWN)
+    check("overlay toggles switch geoheritage sites, volcanoes, plate boundaries and sea-floor shading off and on",
+          all(n_on.values()) and not any(n_off.values()) and n_back == n_on and sea_off == 0 and sea_on == 1
+          and all(set(v) == {"none"} for v in off.values()) and all(set(v) == {"visible"} for v in on.values()),
+          drawn_on=n_on, drawn_off=n_off, sea_opacity=[sea_off, sea_on])
+    page.locator("#intro .intro-close").click()
+    park(page)
+    settle(page, "document.getElementById('intro').hidden")
+    check("× hides the intro card", page.locator("#intro").is_hidden())
+    shot(page, "ui_overlays_home")
+    page.locator("details.key > summary").click()
+    page.locator("details.explore > summary").click()
+    page.evaluate("document.querySelector('.panel').scrollTop = 0")
+
+    # Popup of a polygon: the attributes of that polygon in the GeoJSON, unit description and source.
+    q = page.evaluate(INSIDE)
+    page.mouse.click(q["x"], q["y"])
+    page.wait_for_function(POPUPS + " === 1", timeout=30_000)
+    p, g = page.evaluate(POPUP), q["p"]
+    rows = p["rows"]
+    check("popup shows pid, Level 1 class, Level 2 label if any, GLG unit, age, lithology and the source with its DOI",
+          rows.get("pid") == g["pid"] and p["cls"] == g["level1_class"] and p["swatch"] == rgb(dict(CLASSES)[g["level1_class"]])
+          and rows.get("GLG", "").startswith(g["GLG"] + " — ") and len(rows["GLG"]) > len(g["GLG"]) + 5 and len(rows.get("Age", "")) > 3 and len(rows.get("Lithology", "")) > 3
+          and rows.get("L2 label") == (g.get("level2_label") or None) and p["link"] == ["USGS OFR 97-470B (geo2bg)", "https://doi.org/10.3133/ofr97470B"]
+          and "doi:10.3133/ofr97470B" in p["src"], heading=p["cls"], rows=rows)
+    page.locator(".maplibregl-popup:not(.road-tip) .maplibregl-popup-close-button").click()
+
+    # A volcano symbol on the map opens its card; Home brings the first view back.
+    v = page.evaluate(SYMBOL)
+    page.mouse.click(v["x"], v["y"])
+    page.wait_for_function("!document.getElementById('caption').hidden", timeout=30_000)
+    s = page.evaluate(TOUR)
+    check("a click on a volcano symbol opens its card, not a geology popup",
+          s["kind"] == "volc" and s["title"] == v["name"] and s["kicker"] == "Holocene volcano" and not s["intro"] and page.evaluate(POPUPS) == 0,
+          volcano=v["name"], card=s["title"], kicker=s["kicker"])
+    page.locator("#cap-home").click()
+    park(page)
+    s = page.evaluate(TOUR)
+    still(page)
+    check("Home closes the card and shows the intro card again", not s["caption"] and s["intro"] and not s["listed"], caption=s["caption"], intro=s["intro"])
+
+
+def tour(page):
+    stops = page.evaluate(STOPS)
+    n = len(stops)
+
+    def title(i):
+        return f"{i + 1}. {stops[i]['title']}"
+
+    def marks(s, i):
+        d = stops[i]["dim"]
+        return (s["labels"] == stops[i]["areas"] and s["lines"] == stops[i]["lines"] and (s["drawn"] > 0) == (stops[i]["lines"] > 0)
+                and (('"case"' in s["dim"] and all(c in s["dim"] for c in d)) if d else '"case"' not in s["dim"]))
+
+    t0 = time.time()
+    page.locator("#intro-tour").click()
+    s = page.evaluate(TOUR)
+    check("'Take the tour' starts at stop 1: caption with Stop, panel buttons switched, intro hidden",
+          not s["intro"] and s["caption"] and s["kicker"] == "Tour" and s["title"] == title(0) and s["count"] == f"1 / {n}" and s["prevOff"] and not s["nextOff"]
+          and s["navShown"] and s["playOff"] and not s["stopOff"] and s["capStop"] and s["bookmark"] == [0], title=s["title"], count=s["count"], stops=n)
+    page.wait_for_function("document.getElementById('cap-count').textContent.startsWith('2 /')", timeout=90_000, polling=100)
+    seconds = time.time() - t0
+    s = page.evaluate(TOUR)
+    check("the tour moves on to stop 2 by itself (3.5 s flight + 4.5 s pause)",
+          s["title"] == title(1) and s["bookmark"] == [1] and s["capStop"] and 7.9 <= seconds <= 30, seconds=round(seconds, 1), title=s["title"])
+
+    # One wheel notch stops the tour. (A dragged mouse is no use here: in software rendering every mouse event waits
+    # for a frame, the gesture takes tens of seconds and the tour flies on in the middle of it.)
+    box = page.locator("#map").bounding_box()
+    page.mouse.move(box["x"] + box["width"] * 0.78, box["y"] + box["height"] * 0.72)      # clear of the caption card
+    page.mouse.wheel(0, -120)
+    settle(page, "document.getElementById('tour-stop').disabled")
+    s = page.evaluate(TOUR)
+    k = int(s["count"].split(" /")[0])
+    check("a wheel zoom on the map stops the tour and keeps the caption",
+          not s["playOff"] and s["stopOff"] and not s["capStop"] and s["caption"] and k >= 2 and s["title"] == title(k - 1), stopped_at=s["title"], stop_in_caption=s["capStop"])
+    page.locator("#cap-prev").click()
+    s = page.evaluate(TOUR)
+    check("Prev steps back one stop", s["title"] == title(k - 2) and s["count"] == f"{k - 1} / {n}" and s["bookmark"] == [k - 2] and not s["playOff"], title=s["title"], count=s["count"])
+
+    page.locator("#bookmarks button").first.click()
+    park(page)
+    still(page)
+    idle(page, "tour stop 1")
+    page.wait_for_function(PHOTO_LOADED, timeout=30_000)
+    s = page.evaluate(TOUR)
+    check("bookmark 1 opens stop 1: its camera, area labels, faded classes and credited photo; Prev greyed out",
+          s["title"] == title(0) and s["count"] == f"1 / {n}" and s["prevOff"] and not s["nextOff"] and s["bookmark"] == [0] and marks(s, 0)
+          and near(s["pitch"], stops[0]["pitch"], 0.5) and near(s["bearing"], stops[0]["bearing"], 0.5) and s["photo"] and "Photo:" in s["credit"],
+          title=s["title"], labels=s["labels"], pitch=round(s["pitch"], 1), bearing=round(s["bearing"], 1), credit=s["credit"][:90])
+    shot(page, "ui_tour_shield")
+
+    page.locator("#bookmarks button").nth(3).click()
+    park(page)
+    still(page)
+    idle(page, "tour stop 4")
+    s = page.evaluate(TOUR)
+    check("bookmark 4 opens stop 4: labels, escarpment trace drawn, classes faded",
+          s["title"] == title(3) and s["count"] == f"4 / {n}" and not s["prevOff"] and not s["nextOff"] and s["bookmark"] == [3] and marks(s, 3) and s["playOff"] is False,
+          title=s["title"], labels=s["labels"], traces=s["lines"], trace_features_drawn=s["drawn"])
+    shot(page, "ui_tour_platform")
+
+    page.locator("#cap-next").click()
+    s = page.evaluate(TOUR)
+    ok_next = s["title"] == title(4) and s["count"] == f"5 / {n}" and s["bookmark"] == [4]
+    page.locator("#caption .caption-close").click()
+    hidden = page.locator("#caption").is_hidden()
+    page.locator("#tour-home").click()
+    still(page)
+    s = page.evaluate(TOUR)
+    check("Next steps on; × hides the caption; Home in the panel clears the marks and returns to the first view",
+          ok_next and hidden and not s["caption"] and s["intro"] and not s["labels"] and s["lines"] == 0 and '"case"' not in s["dim"] and not s["bookmark"]
+          and near(s["pitch"], 45, 0.5) and near(abs(s["bearing"]), 0, 0.5), next_ok=ok_next, labels=s["labels"], pitch=round(s["pitch"], 1), bearing=round(s["bearing"], 1))
+
+
+def explore(page):
+    for box in ("sites", "caps", "volcs"):
+        page.locator(f"details.subsec:has(#{box}) > summary").click()
+    data = page.evaluate("""async () => { const g = async (u) => (await (await fetch(u)).json()).features.map((f) => f.properties);
+      return { sites: await g('data/geoheritage.geojson'), caps: await g('data/capitals.geojson'), volcs: await g('data/volcanoes.geojson') }; }""")
+    listed = page.evaluate("Object.fromEntries(['sites', 'caps', 'volcs'].map((k) => [k, [...document.querySelectorAll(`#${k} button`)].map((b) => b.dataset.name)]))")
+    check("Explore lists every geoheritage site, capital and Holocene volcano of the data files",
+          all(listed[k] == [p["name"] for p in data[k]] for k in data) and all(data.values()), listed={k: len(v) for k, v in listed.items()})
+
+    geopark = next(p for p in data["sites"] if p["kind"] == "Geopark")
+    page.locator(f'#sites button[data-name="{geopark["name"]}"]').click()
+    page.wait_for_function(PHOTO_LOADED, timeout=30_000)
+    s = page.evaluate(TOUR)
+    check("geopark card: UNESCO designation year, credited photo, no tour buttons, entry marked in the list",
+          s["caption"] and s["kind"] == "site" and s["place"] and s["title"] == geopark["name"] and s["kicker"] == f"UNESCO Global Geopark · designated {geopark['unesco_year']}"
+          and s["photo"] and geopark["photo_author"] in s["credit"] and not s["navShown"] and s["listed"] == [geopark["name"]] and not s["capStop"],
+          title=s["title"], kicker=s["kicker"], credit=s["credit"][:90])
+
+    cap = data["caps"][0]
+    page.locator(f'#caps button[data-name="{cap["name"]}"]').click()
+    s = page.evaluate(TOUR)
+    check("capital card: country in the heading line, description shown",
+          s["kind"] == "cap" and s["title"] == cap["name"] and s["kicker"] == f"Capital · {cap['country']}" and cap["description"][:60] in s["text"] and s["listed"] == [cap["name"]],
+          title=s["title"], kicker=s["kicker"])
+
+    v = next(p for p in data["volcs"] if p["name"] == "Harrat Rahat")
+    page.locator(f'#volcs button[data-name="{v["name"]}"]').click()
+    park(page)
+    still(page)
+    idle(page, "Harrat Rahat")
+    s = page.evaluate(TOUR)
+    f = page.evaluate(FIELD, v["pids"])
+    check("volcano card: last eruption and GVP source; the mapped lava field is outlined, all on screen and clear of the card",
+          s["kind"] == "volc" and s["title"] == v["name"] and s["kicker"] == "Holocene volcano" and f"Last eruption: AD {v['last_eruption']}" in s["text"]
+          and f"Smithsonian GVP, volcano {v['vnum']}" in s["text"] and s["outline"] is not None and sorted(s["outline"][2][1]) == sorted(v["pids"]) and s["outlined"] > 0
+          and f["vertices"] > 0 and f["onScreen"] == f["vertices"] and f["underCard"] == 0 and s["listed"] == [v["name"]],
+          title=s["title"], last_eruption=v["last_eruption"], polygons=len(v["pids"]), outline_features_drawn=s["outlined"], **f)
+    shot(page, "ui_explore_volcano")
+
+
+def profile(page):
+    page.locator("#cap-home").click()      # leave the card; the jump below cuts the flight home short
+    page.evaluate("map.jumpTo({ center: [42.2, 18.0], zoom: 7.6, pitch: 35, bearing: 0 })")
+    park(page)
+    idle(page, "Asir view")
+    page.locator(".profile-ctrl button").click()
+    s = page.evaluate(PROFILE)
+    opened = s["on"] and s["shown"] and s["button"] and s["hint"] == "Click the start point on the map." and not page.locator("#intro").is_visible()
+    ends = [spot(page, 41.0, 19.2), spot(page, 43.2, 18.4)]      # Red Sea off Al Qunfudhah, across the Tihamah and the escarpment, to the plateau
+    for i, q in enumerate(ends, 1):
+        page.mouse.click(q["x"], q["y"])
+        settle(page, f"prof.pts.length >= {i}")
+    page.wait_for_function("prof.data && prof.data.length > 0", timeout=180_000, polling=500)
+    s = page.evaluate(PROFILE)
+    m = PROFILE_INFO.match(s["info"])
+    km = km_between(*s["pts"])
+    z = profile_zoom(km)
+    own = [tile_m(page, x, y, z) for x, y, _ in s["samples"]]
+    shares = [int(t.rsplit(" ", 1)[1].rstrip("%")) for t in s["legend"]]
+    check("profile: two clicks draw the line (no popup); length and height range in the heading; heights are the tile values",
+          opened and all(q["free"] for q in ends) and s["n"] == 400 and s["pins"] == ["A", "B"] and s["chart"] and s["newLine"] and s["popups"] == 0 and m is not None
+          and near(float(m.group(1).replace(",", "")), km, 0.06) and num(m.group(2)) == js_round(s["min"]) and num(m.group(3)) == js_round(s["max"])
+          and all(near(h, o, 0.01) for (_, _, h), o in zip(s["samples"], own)) and len(shares) >= 2 and 97 <= sum(shares) <= 103,
+          heading=s["info"], ends=[[round(v, 4) for v in pt] for pt in s["pts"]], km=round(km, 2), sampling_zoom=z, samples_m=[round(h, 1) for _, _, h in s["samples"]],
+          tile_m=[round(o, 1) for o in own], classes=s["legend"])
+    idle(page, "Asir profile")
+    hit = page.locator("#prof-chart svg .hit").bounding_box()
+    page.mouse.move(hit["x"] + hit["width"] * 0.42, hit["y"] + hit["height"] * 0.5)
+    settle(page, "document.querySelector('#prof-chart svg .hover')?.getAttribute('visibility') === 'visible' && document.querySelectorAll('.prof-hover').length === 1")
+    s = page.evaluate(PROFILE)
+    check("hovering the chart shows the crosshair, a dot on the map and the sample under the cursor",
+          s["cross"] == "visible" and s["dot"] == 1 and re.match(r"^[\d,.]+ km · −?[\d,]+ m · \S", s["hint"]) is not None, hint=s["hint"])
+    shot(page, "ui_profile_asir")
+    page.locator("#prof-new").click()
+    s = page.evaluate(PROFILE)
+    cleared = s["on"] and not s["pts"] and not s["pins"] and not s["chart"] and s["hint"] == "Click the start point on the map."
+    page.keyboard.press("Escape")
+    s = page.evaluate(PROFILE)
+    check("'New line' clears the profile; Esc closes the tool", cleared and not s["on"] and not s["shown"] and not s["button"], cleared=cleared, open=s["on"])
+
+
+# ---------------------------------------------------------------- phone
+def phone_first_view(phone):
+    load(phone, "phone first view")
+    r = phone.evaluate("""() => { const b = document.getElementById('panel').getBoundingClientRect(); return { intro: !document.getElementById('intro').hidden,
+      panelOnScreen: b.top < innerHeight && b.bottom > 0 && b.left < innerWidth && b.right > 0, legendButton: getComputedStyle(document.getElementById('panel-open')).display !== 'none',
+      pageWidth: [document.documentElement.scrollWidth, innerWidth] }; }""")
+    check("phone first view: panel folded away behind the Legend button, intro card shown, no sideways scroll",
+          r["intro"] and not r["panelOnScreen"] and r["legendButton"] and r["pageWidth"][0] <= r["pageWidth"][1], **r)
+    shot(phone, "ui_phone_first_view")
+
+    q = phone.evaluate(XY, [45.5, 23.0])
+    a = readout(phone, lambda: phone.touchscreen.tap(q["x"], q["y"]))
+    pid = phone.evaluate("document.querySelector('.maplibregl-popup .pid')?.textContent ?? null")
+    check("phone: a tap shows the readout with the tile elevation and opens the popup",
+          q["free"] and a["m"] is not None and a["m"] == a["tile_m"] and phone.locator("#readout").is_visible() and bool(pid), readout=a["text"], tile_m=a["tile_m"], pid=pid)
+    phone.locator(".maplibregl-popup-close-button").tap()
+
+
+def phone_panel(phone):
+    phone.locator("#panel-open").tap()
+    settle(phone, "document.body.classList.contains('panel-visible')")
+    at_rest(phone, "#panel")
+    r = phone.evaluate("""() => { const b = document.getElementById('panel').getBoundingClientRect(); return { shown: document.body.classList.contains('panel-visible'),
+      box: [b.left, b.top, b.right, b.bottom].map(Math.round), inView: b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight,
+      classes: document.querySelectorAll('#legend li').length, legendButton: getComputedStyle(document.getElementById('panel-open')).display !== 'none' }; }""")
+    check("phone: the Legend button opens the panel as a sheet inside the screen", r["shown"] and r["inView"] and r["classes"] == 8 and not r["legendButton"], **r)
+    shot(phone, "ui_phone_panel")
+
+    phone.locator('[data-open="stats-win"]').tap()
+    w = window_state(phone, "stats-win")
+    stats_ok = w["open"] and w["inView"] and w["fitsWidth"] and not w["panelShown"]
+    phone.locator("#stats-win .win-close").tap()
+    stats_ok = stats_ok and not window_state(phone, "stats-win")["open"]
+    phone.locator("#panel-open").tap()
+    settle(phone, "document.body.classList.contains('panel-visible')")
+    at_rest(phone, "#panel")
+    phone.locator('[data-open="about-win"]').tap()
+    w = window_state(phone, "about-win")
+    check("phone: statistics and About windows open from the panel, fit the screen and fold the panel away",
+          stats_ok and w["open"] and w["inView"] and w["fitsWidth"] and not w["panelShown"], statistics_ok=stats_ok, about=w)
+    shot(phone, "ui_phone_about")
+    phone.locator("#about-win .win-close").tap()
+
+
+def phone_tour(phone):
+    stops = phone.evaluate(STOPS)
+    n = len(stops)
+    phone.locator("#intro-tour").tap()
+    s = phone.evaluate(TOUR)
+    running = s["caption"] and s["title"] == f"1. {stops[0]['title']}" and s["capStop"] and s["playOff"] and not s["intro"]
+    phone.locator("#cap-stop").tap()
+    s = phone.evaluate(TOUR)
+    check("phone: 'Take the tour' starts the tour and Stop in the caption stops it",
+          running and not s["capStop"] and not s["playOff"] and s["stopOff"] and s["caption"], running=running, stop_in_caption=s["capStop"])
+    still(phone)
+    idle(phone, "phone tour stop 1")
+    phone.wait_for_function(PHOTO_LOADED, timeout=30_000)
+    s = phone.evaluate(TOUR)
+    check("phone: caption with Prev / Next inside the screen, no sideways scroll",
+          s["inView"] and s["navShown"] and s["count"] == f"1 / {n}" and s["prevOff"] and not s["nextOff"] and s["photo"] and s["pageWidth"][0] <= s["pageWidth"][1],
+          count=s["count"], in_view=s["inView"], page_width=s["pageWidth"])
+    shot(phone, "ui_phone_tour_prevnext")
+    phone.locator("#cap-next").tap()
+    s = phone.evaluate(TOUR)
+    stepped = s["title"] == f"2. {stops[1]['title']}" and s["count"] == f"2 / {n}"
+    phone.locator("#cap-home").tap()
+    s = phone.evaluate(TOUR)
+    check("phone: Next steps on and Home returns to the intro card", stepped and not s["caption"] and s["intro"], stepped=stepped, intro=s["intro"])
+
+
+def phone_profile(phone):
+    phone.evaluate("map.jumpTo({ center: [57.28, 22.75], zoom: 7.3, pitch: 30, bearing: 0 })")
+    idle(phone, "phone Hajar view")
+    phone.locator(".profile-ctrl button").tap()
+    ends = [spot(phone, 57.0, 23.8), spot(phone, 57.55, 22.75)]      # Batinah coast, across Jabal Shams, to the interior
+    for i, q in enumerate(ends, 1):
+        phone.touchscreen.tap(q["x"], q["y"])
+        settle(phone, f"prof.pts.length >= {i}")
+    phone.wait_for_function("prof.data && prof.data.length > 0", timeout=180_000, polling=500)
+    idle(phone, "phone Hajar profile")
+    s = phone.evaluate(PROFILE)
+    check("phone: profile across the Hajar; window and chart inside the screen",
+          all(q["free"] for q in ends) and s["n"] == 400 and s["pins"] == ["A", "B"] and PROFILE_INFO.match(s["info"]) is not None and s["inView"] and 0 < s["chartWidth"] <= s["width"]
+          and s["max"] > 2000 and s["popups"] == 0, heading=s["info"], chart_width=s["chartWidth"], screen_width=s["width"], classes=s["legend"])
+    shot(phone, "ui_phone_profile_hajar")
+    phone.locator("#prof-close").tap()
+    check("phone: × closes the profile tool", not phone.evaluate(PROFILE)["shown"])
 
 
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=CHROMIUM, args=ARGS)
 
-    # Desktop
     page = browser.new_page(viewport={"width": 1400, "height": 900})
     watch(page)
-    page.goto(URL)
-    page.wait_for_selector("#loading", state="visible")
-    page.screenshot(path=OUT / "ui_loading.png")
-    page.wait_for_function("typeof map !== 'undefined' && map.loaded()", timeout=120_000)
-    idle(page)
-    print("loading hidden after load:", page.is_hidden("#loading"))
-    page.mouse.move(900, 450)
-    page.wait_for_timeout(1500)
-    print("readout (hover):", page.inner_text("#readout"))
-    page.screenshot(path=OUT / "ui_first_view.png")
-
-    # Elevation accuracy at Jabal Shams (~3,009 m) and Riyadh (~600 m), independent of exaggeration.
-    page.evaluate("map.jumpTo({center: [57.277, 23.216], zoom: 10})")
-    page.wait_for_timeout(500)
-    print("elevationAt Jabal Shams:", round(page.evaluate("elevationAt(57.2629, 23.2370)")),
-          "| Riyadh:", round(page.evaluate("elevationAt(46.7, 24.65)")))
-    page.evaluate("map.jumpTo({center: [45, 23], zoom: 5, pitch: 45})")
-
-    # Tap a legend bar -> numbers; the class must stay switched on.
-    page.locator("#legend .ebar").first.click()
-    print("stats shown:", page.is_visible("#legend .estats"),
-          "| class still on:", page.locator("#legend input").first.is_checked())
-    # Open the other sections, then screenshot the panel.
-    page.evaluate("document.querySelectorAll('details.sec').forEach((d) => d.open = true)")
-    page.wait_for_timeout(300)
-    page.locator(".panel").screenshot(path=OUT / "ui_panel_open.png")
-    page.locator("details.about").scroll_into_view_if_needed()
-    page.locator("details.about").screenshot(path=OUT / "ui_about.png")
-    # Intro button starts the tour and hides the intro.
-    page.evaluate("document.querySelectorAll('details.sec').forEach((d, i) => d.open = i === 0)")
-    page.click("#intro-tour")
-    page.wait_for_timeout(500)
-    print("intro hidden on tour:", page.is_hidden("#intro"),
-          "| tour running:", page.evaluate("document.getElementById('tour-stop').disabled === false"))
-    page.screenshot(path=OUT / "ui_tour_running.png")
-    page.click("#cap-home")
-    page.wait_for_timeout(500)
-    print("intro back on Home:", page.is_visible("#intro"))
+    for name, part in [("first view", first_view), ("legend", legend), ("windows", windows), ("overlays, popup and symbols", overlays),
+                       ("tour", tour), ("Explore", explore), ("profile", profile)]:
+        run(name, part, page)
     page.close()
 
-    # Phone
-    phone = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2,
-                             is_mobile=True, has_touch=True)
+    phone = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
     watch(phone)
-    phone.goto(URL)
-    phone.wait_for_function("typeof map !== 'undefined' && map.loaded()", timeout=120_000)
-    idle(phone)
-    phone.screenshot(path=OUT / "ui_phone_first_view.png")
-    phone.tap("#map", position={"x": 200, "y": 560})
-    phone.wait_for_timeout(1500)
-    print("phone readout (tap):", phone.inner_text("#readout"))
-    phone.evaluate("document.querySelectorAll('.maplibregl-popup').forEach((p) => p.remove())")
-    phone.click("#panel-open")
-    phone.wait_for_timeout(600)
-    phone.locator("#legend .ebar").nth(6).tap()
-    phone.wait_for_timeout(300)
-    phone.screenshot(path=OUT / "ui_phone_panel.png")
-    phone.evaluate("document.querySelector('details.about').open = true")
-    phone.locator("details.about").scroll_into_view_if_needed()
-    phone.wait_for_timeout(300)
-    phone.screenshot(path=OUT / "ui_phone_about.png")
+    for name, part in [("phone first view", phone_first_view), ("phone panel and windows", phone_panel), ("phone tour", phone_tour),
+                       ("phone profile", phone_profile)]:
+        run(name, part, phone)
     phone.close()
     browser.close()
 
-print("console errors:", errors or "none")
+check("the map reaches MapLibre's idle state after every step (map.loaded() not stuck)", not not_idle, not_idle=not_idle)
+check("no console errors", not errors, errors=errors[:6])
+failed = [n for n, ok in results if not ok]
+print(f"SUMMARY {len(results) - len(failed)}/{len(results)} passed", json.dumps(failed, ensure_ascii=False))
+sys.exit(1 if failed else 0)
