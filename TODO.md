@@ -21,7 +21,7 @@ Status (2026-12-16): milestones M1–M5 are done. Open items, grouped by area.
 - [ ] Auto exaggeration: one long, uninterrupted zoom-in to z11–12 over high ground ends 0.75–0.92 of a zoom level short of what the wheel asked for (see README, 3D view).
 
 ## Repository and publishing
-- [ ] Repo size: `notebooks/` is 64 MB of screenshots and `.git` is 127 MB. Prune the screenshots or move them to a release.
+- [x] Repo size (2026-12-17): check-script screenshots untracked and gitignored, checkout about 60 MB smaller. History was not rewritten (owner decision), so `.git` stays about 104 MB.
 - [ ] CI: a GitHub Action that runs `notebooks/view3d_check.py` and `notebooks/ui_check.py` with Playwright on each PR.
 - [x] Versioning (v1.0.0, 2026-12-17): tag `v1.0.0` with a GitHub release, add `CHANGELOG.md` and `CITATION.cff`, and show the version in the About window.
   No Zenodo DOI: the map is an educational tool, not a research output (owner decision, 2026-12-17). Revisit only if it is cited in a publication.

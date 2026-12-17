@@ -107,6 +107,8 @@ Run the scripts in order from the repository root:
 
 Checks and figures (the Playwright scripts need the site served on port 8000, as above):
 
+Screenshots written by `ui_check.py`, `view3d_check.py`, `m4_screenshots.py` and `live_check.py` are not committed (see `.gitignore`); run the script to see them. Committed figures: `notebooks/m2_preview.png`, `notebooks/view3d_before_after.png`, `notebooks/alignment_vectors.png`, `notebooks/front_offsets.png` and `notebooks/contacts/*.png`.
+
 | Command | What it does |
 |---|---|
 | `python notebooks/contacts_before_after.py` | before/after maps of the contact adjustment → `notebooks/contacts/*.png` |
