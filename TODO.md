@@ -23,5 +23,6 @@ Status (2026-12-16): milestones M1–M5 are done. Open items, grouped by area.
 ## Repository and publishing
 - [ ] Repo size: `notebooks/` is 64 MB of screenshots and `.git` is 127 MB. Prune the screenshots or move them to a release.
 - [ ] CI: a GitHub Action that runs `notebooks/view3d_check.py` and `notebooks/ui_check.py` with Playwright on each PR.
-- [ ] Add `CITATION.cff` and a Zenodo DOI, so the map can be cited.
+- [ ] Versioning: tag `v1.0.0` with a GitHub release, add `CHANGELOG.md` and `CITATION.cff`, and show the version in the About window.
+  No Zenodo DOI: the map is an educational tool, not a research output (owner decision, 2026-12-17). Revisit only if it is cited in a publication.
 - [ ] Accessibility: keyboard navigation of the panel and the windows.
