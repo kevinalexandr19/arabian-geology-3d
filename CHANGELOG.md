@@ -1,0 +1,27 @@
+# Changelog
+
+Versions follow [semantic versioning](https://semver.org/): major for a change in the geology classification or the map extent, minor for new features, patch for fixes.
+
+## [1.0.0] — 2026-12-17
+
+First tagged release. It covers all the work from 2026-11-04 to 2026-12-17.
+
+### Data
+- Geology from USGS OFR 97-470B (geo2bg), clipped to the seven Arabian Peninsula states (GCC + Yemen), with Socotra removed and no borders drawn.
+- Eight Level 1 classes with ICS names, optional Level 2 labels, and stable polygon IDs (`pid`) with a per-polygon override table.
+- Topology-preserving simplification without dissolve; mountain-front bedrock/alluvium contacts adjusted to the terrain.
+- Curated cities (regional English names, Arabic names stored), OpenStreetMap main roads (Geofabrik extracts of 2026-11-03).
+
+### Viewer
+- MapLibre 3D terrain (AWS Terrain Tiles) with scale-aware vertical exaggeration (16× regional to 1.5× at zoom 11.5), the factor always shown; four-light hillshade, sky, 2D/3D and Orbit.
+- Geology draped on the terrain with opacity control, a legend with class toggles, and popups showing pid, class, label, GLG code, age, lithology and source.
+- Guided tour of eleven stops with captions, flags, outlines and escarpment traces; Prev/Next.
+- Explore: geoheritage sites and geoparks, capitals, and Holocene volcanoes drawn as their lava fields, with photos and credits.
+- Elevation statistics per class (box plots, table, observations), a stratigraphic column, an elevation profile tool, sea-floor depth shading and plate boundaries (Bird 2003).
+- Phone layout and an About window showing the version.
+
+### Project
+- README with rebuild steps, sources and licences; published on GitHub Pages from `/docs`.
+- `TODO.md` with open items; `CITATION.cff`.
+
+[1.0.0]: https://github.com/kevinalexandr19/arabian-geology-3d/releases/tag/v1.0.0
