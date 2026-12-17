@@ -4,7 +4,10 @@ Status (2026-12-16): milestones M1–M5 are done. Open items, grouped by area.
 
 ## Data and science
 - [ ] Owner review of `data/geology_polygons.csv`. `scripts/polygon_overrides.csv` has only its header row, so no per-polygon corrections have been applied yet.
-- [ ] Sensitivity of the elevation stats to sampling. `04_elevation_stats.py` samples Terrarium at z7 (about 1 km pixels). Rerun at z6 and z8 and compare the median and IQR per class. Narrow units (harrat flows, escarpment strips) are the likeliest to be under-sampled.
+- [x] Sensitivity of the elevation stats to sampling (2026-12-17, `notebooks/elev_sensitivity.py`). z6, z7 and z8 compared; z7 kept.
+  Across all eight L1 classes and the Harrats and Sabkha labels, the median moves by at most 13 m and the IQR by at most 14 m (Harrats (Quaternary) at z6).
+  Only Sabkha at z6 passes a flag threshold (IQR +9 m, +13.8 % of 65 m); z8 changes no median or IQR by more than 7 m. The observation notes hold at z6 and z8.
+  Single-pixel min and max are not robust (up to −290 m at z6; a 6,803 m spike in the surficial class at z8), so the notes cite medians and percentiles.
 - [ ] Keep the observations in the Elevation statistics window descriptive: give effect sizes (median and IQR differences between classes) and no significance claims, because neighbouring pixels are spatially autocorrelated.
 - [ ] Colour-blind check of the eight L1 colours. Paleozoic `#9DBF95` and Cretaceous `#6DBE45` may be confused under deuteranopia.
 
