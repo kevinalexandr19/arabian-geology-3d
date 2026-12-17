@@ -33,7 +33,7 @@ data/interim/   clipped layers (gitignored)
 data/geology_polygons.csv   per-polygon table: pid + labels (committed)
 docs/           the published site (GitHub Pages serves /docs from main)
   index.html  app.js  style.css  data/*.geojson
-notebooks/      optional exploration
+notebooks/      optional exploration and check scripts (their screenshots are gitignored; do not commit them)
 README.md       what it is, the live link, how to rebuild, sources and licences
 ```
 
