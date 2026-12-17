@@ -117,7 +117,7 @@ Checks and figures (the Playwright scripts need the site served on port 8000, as
 | `python notebooks/m4_screenshots.py` | one screenshot per tour stop → `notebooks/m4_*.png` |
 | `python notebooks/live_check.py` | the same kind of check against the live Pages URL → `notebooks/m5_*.png` |
 
-When you publish changes, update the "Last updated" date in `docs/index.html` by hand.
+When you publish changes, update the version and the "Last updated" date in `docs/index.html` by hand, add an entry to [`CHANGELOG.md`](CHANGELOG.md), update `version` and `date-released` in [`CITATION.cff`](CITATION.cff), and tag the release (`vMAJOR.MINOR.PATCH`). Versions follow semantic versioning: major for a change in the classification or extent, minor for new features, patch for fixes.
 
 ## Repository layout
 

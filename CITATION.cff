@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this map in teaching material, please cite it as below."
+title: "Arabia 3D: Geology × Topography of the Arabian Peninsula"
+type: software
+authors:
+  - name: "Kevin Alexander Gomez"
+version: 1.0.0
+date-released: 2026-12-17
+license: MIT
+repository-code: "https://github.com/kevinalexandr19/arabian-geology-3d"
+abstract: >-
+  An interactive 3D web map of the Arabian Peninsula that drapes a generalized
+  eight-class geological map (from USGS Open-File Report 97-470B) over terrain,
+  made for teaching how geology correlates with topography.
+references:
+  - type: report
+    title: "Map showing geology, oil and gas fields and geologic provinces of the Arabian Peninsula"
+    authors:
+      - family-names: Pollastro
+        given-names: R.M.
+      - family-names: Karshbaum
+        given-names: A.S.
+      - family-names: Viger
+        given-names: R.J.
+    year: 1999
+    institution:
+      name: "U.S. Geological Survey"
+    number: "Open-File Report 97-470-B"
+    doi: 10.3133/ofr97470B
+    notes: "Digital geology dataset geo2bg (Pollastro, 1998). Public domain."
