@@ -10,7 +10,7 @@ Status (2026-12-24): milestones M1–M5 are done. Open items, grouped by area.
   Single-pixel min and max are not robust (the max drops by up to 287 m at z6; a 6,803 m spike in the surficial class at z8), so the notes cite medians and percentiles.
 - [x] Observations in the Elevation statistics window (2026-12-24): rewritten in plain language, descriptive, with medians and ranges and no significance claims (neighbouring pixels are spatially autocorrelated). Keep it that way.
 - [x] Colour-blind check of the eight L1 colours (2026-12-24, `notebooks/colour_blind_check.py`). The worst pair is Cretaceous / Paleogene-Neogene sedimentary, not Paleozoic / Cretaceous.
-- [ ] Owner decision: change Cretaceous from `#6DBE45` to a darker green (candidate `#097F08`), or keep the reference-map colour.
+- [x] Cretaceous changed from `#6DBE45` to `#097F08` (owner decision, 2026-12-24).
 
 ## Deferred features (owner decisions in CLAUDE.md)
 - [ ] Arabic UI (Arabic city names are already in `scripts/cities.csv`).

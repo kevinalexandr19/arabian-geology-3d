@@ -51,7 +51,7 @@ Source: USGS Open-File Report 97-470-B (geo2bg), whose only geological attribute
 | Paleozoic | `#9DBF95` | Cm, OCm, DSO, D, P, Pz, MzPz |
 | Triassic | `#8B3A9A` | Tr, TrP |
 | Jurassic | `#2BA6C9` | J, JTr |
-| Cretaceous | `#6DBE45` | K, KJ, TK |
+| Cretaceous | `#097F08` | K, KJ, TK |
 | Paleogene-Neogene sedimentary | `#EE8E4A` | T |
 | Cenozoic volcanics | `#D9B400` | QTv, Qv, TKv, TKi, Czi |
 | Neogene-Quaternary surficial deposits | `#F5EFAA` | Qe, Qf, Q, Qsk, QT |

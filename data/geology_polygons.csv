@@ -2,9 +2,9 @@ pid,GEO2BG_ID,GLG,level1_class,level1_colour,level2_label,label_source,area_km2,
 AG00223-a,223,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,6199.14,39.4737,31.5259
 AG00223-b,223,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,5055.52,38.7608,31.5311
 AG00297,297,QTv,Cenozoic volcanics,#D9B400,Harrats (Oligocene-Quaternary),unit,14287.32,38.2994,31.0315
-AG00299,299,K,Cretaceous,#6DBE45,,unit,425.78,40.166,31.8961
-AG00333,333,K,Cretaceous,#6DBE45,,unit,58421.75,41.2673,29.9441
-AG00421,421,TK,Cretaceous,#6DBE45,Cretaceous-Paleogene,unit,706.24,37.6233,30.109
+AG00299,299,K,Cretaceous,#097F08,,unit,425.78,40.166,31.8961
+AG00333,333,K,Cretaceous,#097F08,,unit,58421.75,41.2673,29.9441
+AG00421,421,TK,Cretaceous,#097F08,Cretaceous-Paleogene,unit,706.24,37.6233,30.109
 AG00423,423,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,24.16,39.3446,32.0738
 AG00430,430,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,2526.96,37.6357,30.8715
 AG00432,432,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,16.62,39.9652,31.982
@@ -77,7 +77,7 @@ AG00619,619,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel
 AG00620,620,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,32.33,37.6583,30.9741
 AG00621,621,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,22.94,38.9648,31.0476
 AG00625,625,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,25.43,39.4978,31.0516
-AG00626,626,K,Cretaceous,#6DBE45,,unit,15.04,41.7717,31.1523
+AG00626,626,K,Cretaceous,#097F08,,unit,15.04,41.7717,31.1523
 AG00627,627,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,9.29,39.1515,31.0487
 AG00630,630,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,5.54,38.8498,31.0364
 AG00634,634,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,20.74,37.8443,30.9515
@@ -104,7 +104,7 @@ AG00686,686,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel
 AG00693,693,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,15.64,39.3806,30.8633
 AG00697,697,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,20.11,38.464,30.7858
 AG00701,701,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,172.65,38.765,30.7229
-AG00705,705,K,Cretaceous,#6DBE45,,unit,16.64,39.2077,30.7942
+AG00705,705,K,Cretaceous,#097F08,,unit,16.64,39.2077,30.7942
 AG00706,706,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,11.49,42.0643,30.9082
 AG00709,709,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,33.47,41.196,30.866
 AG00711,711,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,22.85,39.0313,30.7409
@@ -119,7 +119,7 @@ AG00724-b,724,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grav
 AG00725,725,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,30.87,40.9002,30.7663
 AG00728,728,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,3.29,39.4899,30.7296
 AG00729,729,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,1705.54,38.9862,30.2261
-AG00732,732,K,Cretaceous,#6DBE45,,unit,34.49,39.3542,30.666
+AG00732,732,K,Cretaceous,#097F08,,unit,34.49,39.3542,30.666
 AG00735,735,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,57.47,39.5851,30.6182
 AG00738,738,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,1302.0,38.6292,30.2962
 AG00741,741,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,8.07,39.2719,30.6517
@@ -130,7 +130,7 @@ AG00751,751,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel
 AG00759,759,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,296.39,38.7673,30.4596
 AG00760,760,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,8.6,41.216,30.6822
 AG00764,764,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,31.94,38.6675,30.5298
-AG00766,766,K,Cretaceous,#6DBE45,,unit,7.62,39.4586,30.5919
+AG00766,766,K,Cretaceous,#097F08,,unit,7.62,39.4586,30.5919
 AG00774,774,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,56.44,40.9729,30.5981
 AG00775,775,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,9.99,39.7493,30.579
 AG00781,781,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,6473.13,38.3574,29.987
@@ -196,12 +196,12 @@ AG00923,923,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,163.23,43.1462,29.8586
 AG00924,924,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,22.79,48.0675,29.9877
 AG00927,927,MzPz,Paleozoic,#9DBF95,Paleozoic-Mesozoic,unit,12.23,39.7708,29.8242
 AG00930,930,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,477.45,39.4006,29.5302
-AG00932,932,K,Cretaceous,#6DBE45,,unit,118.61,38.1646,29.685
+AG00932,932,K,Cretaceous,#097F08,,unit,118.61,38.1646,29.685
 AG00933,933,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,444.97,48.1362,29.7879
 AG00934-a,934,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,598.59,34.903,29.0852
 AG00935,935,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,533.62,47.1063,29.7514
 AG00936,936,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,67.05,38.9488,29.693
-AG00938,938,K,Cretaceous,#6DBE45,,unit,12.91,37.9798,29.7013
+AG00938,938,K,Cretaceous,#097F08,,unit,12.91,37.9798,29.7013
 AG00939,939,MzPz,Paleozoic,#9DBF95,Paleozoic-Mesozoic,unit,18.08,39.8506,29.7938
 AG00942,942,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,777.69,40.165,29.7278
 AG00947,947,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,30.25,48.1036,29.92
@@ -233,8 +233,8 @@ AG00986,986,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel
 AG00988,988,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,174.3,36.8638,29.3613
 AG00989,989,D,Paleozoic,#9DBF95,Ordovician-Devonian,unit,8.13,38.1334,29.5045
 AG00990,990,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,3.11,38.382,29.5188
-AG00991,991,K,Cretaceous,#6DBE45,,unit,43.51,43.0075,29.6759
-AG00993,993,K,Cretaceous,#6DBE45,,unit,15.4,38.5604,29.5117
+AG00991,991,K,Cretaceous,#097F08,,unit,43.51,43.0075,29.6759
+AG00993,993,K,Cretaceous,#097F08,,unit,15.4,38.5604,29.5117
 AG00995,995,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,4.47,35.2925,29.2952
 AG00998,998,D,Paleozoic,#9DBF95,Ordovician-Devonian,unit,11.72,38.0773,29.4735
 AG00999,999,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,9.91,35.3036,29.2831
@@ -382,7 +382,7 @@ AG01165,1165,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG01166,1166,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,74.88,37.0668,28.8224
 AG01167,1167,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,77.29,47.6246,29.1501
 AG01168,1168,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,58.69,39.0331,28.8933
-AG01169,1169,K,Cretaceous,#6DBE45,,unit,33.12,42.1013,29.0599
+AG01169,1169,K,Cretaceous,#097F08,,unit,33.12,42.1013,29.0599
 AG01170,1170,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,182.59,34.9442,28.6253
 AG01171,1171,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,4.3,42.4488,29.0917
 AG01172,1172,OCm,Paleozoic,#9DBF95,Cambrian-Ordovician,unit,3.72,35.6666,28.7401
@@ -414,7 +414,7 @@ AG01199,1199,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,71.86,35.531
 AG01200,1200,OCm,Paleozoic,#9DBF95,Cambrian-Ordovician,unit,6.67,35.7238,28.64
 AG01201,1201,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,573.28,42.0754,28.8822
 AG01202,1202,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,430.5,35.0393,28.3934
-AG01203,1203,K,Cretaceous,#6DBE45,,unit,26.54,42.2135,28.9709
+AG01203,1203,K,Cretaceous,#097F08,,unit,26.54,42.2135,28.9709
 AG01204,1204,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,6.03,38.6207,28.8175
 AG01205,1205,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,25.16,43.3055,28.9812
 AG01207,1207,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,649.49,34.8343,28.3691
@@ -448,7 +448,7 @@ AG01236,1236,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,172.68,35.27
 AG01237,1237,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,12.71,35.28,28.4809
 AG01238,1238,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,60.37,34.8446,28.4218
 AG01239,1239,OCm,Paleozoic,#9DBF95,Cambrian-Ordovician,unit,41.82,35.8232,28.5024
-AG01240,1240,K,Cretaceous,#6DBE45,,unit,94.92,42.7024,28.8508
+AG01240,1240,K,Cretaceous,#097F08,,unit,94.92,42.7024,28.8508
 AG01241,1241,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,371.48,37.028,28.4745
 AG01242,1242,DSO,Paleozoic,#9DBF95,Ordovician-Devonian,unit,120.6,37.7559,28.5529
 AG01244,1244,D,Paleozoic,#9DBF95,Ordovician-Devonian,unit,41.33,38.5313,28.6504
@@ -519,7 +519,7 @@ AG01312,1312,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG01313,1313,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,33.55,39.2039,28.488
 AG01314,1314,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,106.27,45.1472,28.6501
 AG01315,1315,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,307.15,35.3666,28.1678
-AG01316,1316,K,Cretaceous,#6DBE45,,unit,254.75,44.0568,28.4861
+AG01316,1316,K,Cretaceous,#097F08,,unit,254.75,44.0568,28.4861
 AG01318,1318,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,6.29,37.0163,28.3589
 AG01319,1319,D,Paleozoic,#9DBF95,Ordovician-Devonian,unit,3.96,39.7812,28.5096
 AG01320,1320,OCm,Paleozoic,#9DBF95,Cambrian-Ordovician,unit,2.53,35.9512,28.2835
@@ -736,7 +736,7 @@ AG01548,1548,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,37.57,35.812
 AG01549,1549,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,189.77,42.4645,27.7566
 AG01550,1550,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,18.36,36.3154,27.527
 AG01551,1551,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,27.74,48.6797,27.873
-AG01552,1552,K,Cretaceous,#6DBE45,,unit,2398.85,44.4098,27.6004
+AG01552,1552,K,Cretaceous,#097F08,,unit,2398.85,44.4098,27.6004
 AG01553,1553,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,60.33,42.9038,27.8142
 AG01554,1554,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,93.96,35.8761,27.455
 AG01555,1555,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,62.62,36.0701,27.4677
@@ -770,7 +770,7 @@ AG01582,1582,DSO,Paleozoic,#9DBF95,Ordovician-Devonian,unit,9.39,42.4252,27.6871
 AG01583,1583,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,38.21,44.2034,27.7116
 AG01584,1584,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,19.53,36.2856,27.3719
 AG01585,1585,DSO,Paleozoic,#9DBF95,Ordovician-Devonian,unit,701.77,42.8833,27.5327
-AG01586,1586,K,Cretaceous,#6DBE45,,unit,158.21,44.9505,27.6859
+AG01586,1586,K,Cretaceous,#097F08,,unit,158.21,44.9505,27.6859
 AG01587,1587,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,28.79,36.493,27.3857
 AG01588,1588,QTv,Cenozoic volcanics,#D9B400,Harrats (Oligocene-Quaternary),unit,6.41,37.4885,27.4507
 AG01589,1589,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,897.31,41.9557,27.4471
@@ -863,7 +863,7 @@ AG01675,1675,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,52.18,36.996
 AG01676,1676,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,8.21,48.2731,27.4346
 AG01677,1677,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,2.26,42.8652,27.3951
 AG01678,1678,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,89.84,43.9781,27.2947
-AG01679,1679,K,Cretaceous,#6DBE45,,unit,125.76,45.0714,27.3229
+AG01679,1679,K,Cretaceous,#097F08,,unit,125.76,45.0714,27.3229
 AG01680,1680,OCm,Paleozoic,#9DBF95,Cambrian-Ordovician,unit,8.77,37.6408,27.1413
 AG01681,1681,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,3.67,40.4048,27.2897
 AG01682,1682,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,30.47,41.7278,27.3122
@@ -872,7 +872,7 @@ AG01684,1684,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,386.7,36.221
 AG01685,1685,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,5.39,36.4487,27.0433
 AG01686,1686,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,8.88,36.7568,27.0585
 AG01687,1687,Cm,Paleozoic,#9DBF95,Cambrian-Ordovician,unit,2.44,37.1013,27.0922
-AG01688,1688,K,Cretaceous,#6DBE45,,unit,4444.43,45.1326,26.5109
+AG01688,1688,K,Cretaceous,#097F08,,unit,4444.43,45.1326,26.5109
 AG01689,1689,Tr,Triassic,#8B3A9A,,unit,2025.64,44.0243,26.9663
 AG01690,1690,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,1178.27,38.8661,26.7922
 AG01691,1691,OCm,Paleozoic,#9DBF95,Cambrian-Ordovician,unit,85.37,37.6619,27.0281
@@ -1107,7 +1107,7 @@ AG01926,1926,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,3
 AG01927,1927,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,135.02,36.7268,26.2915
 AG01928,1928,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,41.04,42.4725,26.5753
 AG01929,1929,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,25.47,40.4957,26.5298
-AG01930,1930,KJ,Cretaceous,#6DBE45,Jurassic-Cretaceous,unit,155.42,56.3831,26.2835
+AG01930,1930,KJ,Cretaceous,#097F08,Jurassic-Cretaceous,unit,155.42,56.3831,26.2835
 AG01931,1931,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,255.93,42.3159,26.4623
 AG01932,1932,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,1.82,44.2586,26.6528
 AG01933,1933,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,269.73,46.9952,26.5271
@@ -1153,7 +1153,7 @@ AG01972,1972,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,61.97,40.863
 AG01973,1973,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,22.71,40.3277,26.4182
 AG01974,1974,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,23.92,45.3738,26.5298
 AG01975,1975,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,191.92,38.5835,26.26
-AG01976,1976,KJ,Cretaceous,#6DBE45,Jurassic-Cretaceous,unit,34.66,56.3375,26.2491
+AG01976,1976,KJ,Cretaceous,#097F08,Jurassic-Cretaceous,unit,34.66,56.3375,26.2491
 AG01977,1977,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,3.7,36.3823,26.1897
 AG01978,1978,J,Jurassic,#2BA6C9,,unit,3105.47,45.0481,25.3248
 AG01979,1979,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,258.8,36.5877,26.1055
@@ -1171,7 +1171,7 @@ AG01990,1990,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG01991,1991,J,Jurassic,#2BA6C9,,unit,486.07,44.9761,26.1749
 AG01992,1992,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,88.99,39.4312,26.2971
 AG01993,1993,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,81.3,38.6807,26.2339
-AG01994,1994,KJ,Cretaceous,#6DBE45,Jurassic-Cretaceous,unit,929.55,56.2384,26.0148
+AG01994,1994,KJ,Cretaceous,#097F08,Jurassic-Cretaceous,unit,929.55,56.2384,26.0148
 AG01995,1995,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,9238.0,42.5344,25.8717
 AG01996,1996,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,58.05,42.1563,26.427
 AG01997,1997,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,34.5,40.7247,26.3706
@@ -1265,13 +1265,13 @@ AG02085,2085,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,21.79,42.414
 AG02086,2086,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,25.65,36.7149,25.9402
 AG02087,2087,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,251.19,41.541,26.1121
 AG02088,2088,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,167.15,47.0608,26.2264
-AG02089,2089,K,Cretaceous,#6DBE45,,unit,240.42,45.1325,26.1865
+AG02089,2089,K,Cretaceous,#097F08,,unit,240.42,45.1325,26.1865
 AG02090,2090,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,14.93,49.925,26.2553
 AG02091,2091,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,60.52,45.4222,26.2248
 AG02092,2092,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,17.05,37.1015,25.9622
 AG02093,2093,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,34.82,44.2078,26.224
-AG02094,2094,K,Cretaceous,#6DBE45,,unit,31.22,45.1597,26.2376
-AG02095,2095,K,Cretaceous,#6DBE45,,unit,82.0,45.6331,26.2611
+AG02094,2094,K,Cretaceous,#097F08,,unit,31.22,45.1597,26.2376
+AG02095,2095,K,Cretaceous,#097F08,,unit,82.0,45.6331,26.2611
 AG02096,2096,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,1504.3,43.1811,25.9927
 AG02097,2097,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,62.03,49.8621,26.2304
 AG02098,2098,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,729.9,45.6568,26.0956
@@ -1313,7 +1313,7 @@ AG02133,2133,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,49.08,41.844
 AG02134,2134,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,8647.3,51.2042,25.4351
 AG02135,2135,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,205.21,46.9036,26.1098
 AG02136,2136,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,358.98,51.5532,25.7464
-AG02137,2137,K,Cretaceous,#6DBE45,,unit,1299.85,46.0465,25.9655
+AG02137,2137,K,Cretaceous,#097F08,,unit,1299.85,46.0465,25.9655
 AG02138,2138,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,34.18,37.2264,25.8543
 AG02139,2139,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,91.35,41.2949,26.0246
 AG02140,2140,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,43.19,36.7615,25.777
@@ -1323,7 +1323,7 @@ AG02143,2143,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG02144,2144,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,110.1,37.1687,25.7818
 AG02145,2145,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,1.97,42.7543,26.1175
 AG02146,2146,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,42.58,41.8863,26.0532
-AG02147,2147,TK,Cretaceous,#6DBE45,Cretaceous-Paleogene,unit,385.18,56.0492,25.6801
+AG02147,2147,TK,Cretaceous,#097F08,Cretaceous-Paleogene,unit,385.18,56.0492,25.6801
 AG02148,2148,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,16.96,38.8518,25.937
 AG02149,2149,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,24.56,48.081,26.1573
 AG02150,2150,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,5.32,45.2515,26.1628
@@ -1367,7 +1367,7 @@ AG02187,2187,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG02188,2188,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,3.27,36.6543,25.7273
 AG02189,2189,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,128.78,46.8783,26.0306
 AG02190,2190,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,206.9,37.8766,25.7478
-AG02191,2191,KJ,Cretaceous,#6DBE45,Jurassic-Cretaceous,unit,9.01,56.1351,25.7908
+AG02191,2191,KJ,Cretaceous,#097F08,Jurassic-Cretaceous,unit,9.01,56.1351,25.7908
 AG02192,2192,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,34.68,40.8545,25.9232
 AG02193,2193,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,1580.68,40.7414,25.6309
 AG02194,2194,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,31.46,36.5116,25.6618
@@ -1401,7 +1401,7 @@ AG02221,2221,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,320.09,38.72
 AG02222,2222,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,3.2,36.7669,25.6624
 AG02223,2223,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,5.52,42.5736,25.9486
 AG02224,2224,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,58146.05,55.366,24.0705
-AG02225,2225,K,Cretaceous,#6DBE45,,unit,5.19,45.6038,25.9967
+AG02225,2225,K,Cretaceous,#097F08,,unit,5.19,45.6038,25.9967
 AG02226,2226,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,78.14,38.731,25.7186
 AG02227,2227,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,8.37,38.2211,25.7389
 AG02228,2228,OCm,Paleozoic,#9DBF95,Cambrian-Ordovician,unit,32.89,43.609,25.9242
@@ -1446,11 +1446,11 @@ AG02266,2266,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG02267,2267,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,8.93,36.9203,25.5558
 AG02268,2268,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,22.26,45.1842,25.8507
 AG02269,2269,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,31.0,50.5752,25.8275
-AG02270,2270,K,Cretaceous,#6DBE45,,unit,10.99,45.9494,25.885
+AG02270,2270,K,Cretaceous,#097F08,,unit,10.99,45.9494,25.885
 AG02271,2271,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,141.9,47.7244,25.7855
 AG02272,2272,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,86.83,39.2068,25.6587
 AG02273,2273,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,22.79,40.5683,25.7177
-AG02274,2274,K,Cretaceous,#6DBE45,,unit,10796.45,56.2232,24.4496
+AG02274,2274,K,Cretaceous,#097F08,,unit,10796.45,56.2232,24.4496
 AG02275,2275,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,99.17,41.533,25.7103
 AG02276,2276,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,59.58,45.7914,25.8572
 AG02277,2277,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,5.84,36.6338,25.5197
@@ -1463,7 +1463,7 @@ AG02283,2283,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,159.84,49.5805,25.786
 AG02284,2284,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,28.76,48.7557,25.8097
 AG02285,2285,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,23.53,48.7713,25.8266
 AG02286,2286,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,1.93,44.6814,25.8346
-AG02287,2287,K,Cretaceous,#6DBE45,,unit,6388.65,47.1852,25.0647
+AG02287,2287,K,Cretaceous,#097F08,,unit,6388.65,47.1852,25.0647
 AG02288,2288,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,6.86,36.9674,25.5138
 AG02289,2289,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,1.94,36.8035,25.5017
 AG02290,2290,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,407.93,46.7679,25.7053
@@ -1472,7 +1472,7 @@ AG02292,2292,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,16.14
 AG02293,2293,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,83.64,42.9376,25.7461
 AG02294,2294,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,18.5,40.6425,25.6579
 AG02295,2295,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,371.75,37.7559,25.4326
-AG02296,2296,K,Cretaceous,#6DBE45,,unit,63.55,45.7117,25.7507
+AG02296,2296,K,Cretaceous,#097F08,,unit,63.55,45.7117,25.7507
 AG02297,2297,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,6.98,45.9903,25.8166
 AG02298,2298,J,Jurassic,#2BA6C9,,unit,11.09,45.0356,25.801
 AG02299,2299,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,168.52,40.4558,25.5513
@@ -1489,11 +1489,11 @@ AG02309,2309,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG02310,2310,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,2.25,36.9578,25.467
 AG02311,2311,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,15.92,49.6422,25.7588
 AG02312,2312,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,25.15,49.7816,25.7505
-AG02313,2313,K,Cretaceous,#6DBE45,,unit,53.57,45.5544,25.7578
+AG02313,2313,K,Cretaceous,#097F08,,unit,53.57,45.5544,25.7578
 AG02314,2314,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,8.66,46.0417,25.7846
 AG02315,2315,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,743.02,41.0086,25.4444
 AG02316,2316,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,35.93,38.6486,25.5043
-AG02317,2317,K,Cretaceous,#6DBE45,,unit,183.39,46.4489,25.5466
+AG02317,2317,K,Cretaceous,#097F08,,unit,183.39,46.4489,25.5466
 AG02318,2318,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,50.24,50.7478,25.6488
 AG02319,2319,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,51.56,37.9319,25.4557
 AG02320,2320,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,590.59,41.3495,25.4217
@@ -1559,7 +1559,7 @@ AG02379,2379,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG02380,2380,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,33.38,45.6412,25.5711
 AG02381,2381,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,9.02,42.5446,25.5512
 AG02382,2382,TrP,Triassic,#8B3A9A,Permian-Triassic,unit,277.66,44.5727,25.3131
-AG02383,2383,K,Cretaceous,#6DBE45,,unit,2093.91,46.9196,24.9741
+AG02383,2383,K,Cretaceous,#097F08,,unit,2093.91,46.9196,24.9741
 AG02384,2384,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,4871.44,56.6457,24.3984
 AG02385,2385,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,153.12,49.7332,25.4467
 AG02386,2386,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,47.5,37.9272,25.3082
@@ -1682,7 +1682,7 @@ AG02502,2502,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG02503,2503,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,17.84,47.3089,25.3223
 AG02504,2504,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,151.49,41.6107,25.1512
 AG02505,2505,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,3.73,41.075,25.2134
-AG02506,2506,K,Cretaceous,#6DBE45,,unit,12.1,46.5522,25.3034
+AG02506,2506,K,Cretaceous,#097F08,,unit,12.1,46.5522,25.3034
 AG02507,2507,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,34.47,40.4029,25.1533
 AG02508,2508,QTv,Cenozoic volcanics,#D9B400,Harrats (Oligocene-Quaternary),unit,268.95,39.2941,24.9547
 AG02509,2509,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,14.78,37.0843,24.974
@@ -1693,7 +1693,7 @@ AG02513,2513,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,1
 AG02514,2514,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,73.67,38.1371,24.9858
 AG02515,2515,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,107.25,47.3528,25.2689
 AG02516,2516,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,12691.04,43.7296,23.9134
-AG02517,2517,K,Cretaceous,#6DBE45,,unit,19.76,46.6553,25.278
+AG02517,2517,K,Cretaceous,#097F08,,unit,19.76,46.6553,25.278
 AG02518,2518,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,1858.51,37.8544,24.8409
 AG02519,2519,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,82.37,38.1955,24.9906
 AG02520,2520,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,2.62,44.5214,25.2739
@@ -1727,7 +1727,7 @@ AG02548,2548,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,17.94,42.66,
 AG02549,2549,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,10.18,47.3836,25.2244
 AG02550,2550,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,17.52,37.9338,24.9465
 AG02551,2551,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,36.45,39.4056,25.0167
-AG02552,2552,K,Cretaceous,#6DBE45,,unit,285.67,46.9269,25.0613
+AG02552,2552,K,Cretaceous,#097F08,,unit,285.67,46.9269,25.0613
 AG02553,2553,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,402.62,41.7463,24.9514
 AG02554,2554,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,164.74,41.3961,24.9963
 AG02555,2555,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,3.13,44.5307,25.2071
@@ -1750,7 +1750,7 @@ AG02571,2571,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,29.83,38.558
 AG02572,2572,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,47.42,38.1954,24.8845
 AG02573,2573,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,533.56,51.4717,24.8516
 AG02574,2574,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,132.22,42.8248,25.1028
-AG02575,2575,K,Cretaceous,#6DBE45,,unit,28.97,55.9029,24.9086
+AG02575,2575,K,Cretaceous,#097F08,,unit,28.97,55.9029,24.9086
 AG02576,2576,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,168.73,49.6253,25.087
 AG02577,2577,QTv,Cenozoic volcanics,#D9B400,Harrats (Oligocene-Quaternary),unit,10.41,39.0905,24.9716
 AG02578,2578,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,360.6,47.5193,25.0951
@@ -1785,7 +1785,7 @@ AG02606,2606,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,44.01,41.519
 AG02608,2608,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,8.13,37.5449,24.7995
 AG02609,2609,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,87.26,50.8378,24.9624
 AG02610,2610,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,947.95,41.1296,24.4974
-AG02611,2611,K,Cretaceous,#6DBE45,,unit,315.62,55.9047,24.6893
+AG02611,2611,K,Cretaceous,#097F08,,unit,315.62,55.9047,24.6893
 AG02612,2612,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,8.12,50.1842,25.0599
 AG02613,2613,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,133.66,51.1785,24.9391
 AG02614,2614,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,1292.3,45.877,24.7464
@@ -1817,7 +1817,7 @@ AG02640,2640,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG02641,2641,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,141.39,40.3095,24.8223
 AG02642,2642,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,44.76,54.9664,24.8128
 AG02643,2643,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,109.79,39.361,24.7864
-AG02644,2644,K,Cretaceous,#6DBE45,,unit,10410.85,56.8628,23.5961
+AG02644,2644,K,Cretaceous,#097F08,,unit,10410.85,56.8628,23.5961
 AG02645,2645,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,4192.74,42.4463,24.3317
 AG02646,2646,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,12.04,42.13,24.9395
 AG02647,2647,J,Jurassic,#2BA6C9,,unit,402.31,45.5669,24.8407
@@ -1867,7 +1867,7 @@ AG02691,2691,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,507.1,39.104
 AG02692,2692,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,24.95,38.9421,24.7073
 AG02693,2693,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,83.73,39.4295,24.7061
 AG02694,2694,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,17.03,47.6802,24.9044
-AG02695,2695,K,Cretaceous,#6DBE45,,unit,59.07,46.8949,24.868
+AG02695,2695,K,Cretaceous,#097F08,,unit,59.07,46.8949,24.868
 AG02696,2696,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,6.1,38.1829,24.6614
 AG02697,2697,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,10.52,38.6479,24.6766
 AG02698,2698,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,630.8,42.3087,24.6595
@@ -1877,7 +1877,7 @@ AG02701,2701,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,161.76,40.07
 AG02702,2702,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,16.18,38.7802,24.6616
 AG02703,2703,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,1096.12,51.1467,24.6529
 AG02704,2704,J,Jurassic,#2BA6C9,,unit,153.66,46.2536,24.8195
-AG02705,2705,K,Cretaceous,#6DBE45,,unit,281.8,47.5255,24.6295
+AG02705,2705,K,Cretaceous,#097F08,,unit,281.8,47.5255,24.6295
 AG02706,2706,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,118.6,37.4309,24.5122
 AG02707,2707,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,180.7,50.8866,24.7374
 AG02708,2708,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,796.52,38.5704,24.3922
@@ -1892,14 +1892,14 @@ AG02716,2716,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG02717,2717,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,27.74,41.2646,24.7373
 AG02718,2718,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,13.14,51.0723,24.7892
 AG02719,2719,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,70.26,40.4092,24.6839
-AG02720,2720,K,Cretaceous,#6DBE45,,unit,43.04,47.0203,24.7926
+AG02720,2720,K,Cretaceous,#097F08,,unit,43.04,47.0203,24.7926
 AG02721,2721,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,10.8,42.102,24.7515
 AG02722,2722,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,869.34,41.7395,24.463
 AG02723,2723,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,90.74,39.7243,24.5872
 AG02724,2724,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,16.2,54.5755,24.6189
 AG02725,2725,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,16.39,38.0579,24.5507
 AG02726,2726,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,339.94,37.5244,24.396
-AG02727,2727,K,Cretaceous,#6DBE45,,unit,25.82,47.2491,24.8063
+AG02727,2727,K,Cretaceous,#097F08,,unit,25.82,47.2491,24.8063
 AG02728,2728,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,550.47,38.8559,24.3364
 AG02729,2729,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,12.71,54.8214,24.6187
 AG02730,2730,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,305.69,43.4955,24.6389
@@ -1910,10 +1910,10 @@ AG02734,2734,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,169.54,43.14
 AG02735,2735,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,8.64,54.5244,24.614
 AG02736,2736,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,10.49,41.6992,24.7112
 AG02737,2737,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,281.34,42.7125,24.6506
-AG02738,2738,K,Cretaceous,#6DBE45,,unit,629.19,47.0498,24.5714
+AG02738,2738,K,Cretaceous,#097F08,,unit,629.19,47.0498,24.5714
 AG02739,2739,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,19.26,50.5247,24.7357
 AG02740,2740,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,63.17,39.9796,24.5924
-AG02741,2741,K,Cretaceous,#6DBE45,,unit,279.48,47.2258,24.559
+AG02741,2741,K,Cretaceous,#097F08,,unit,279.48,47.2258,24.559
 AG02742,2742,QTv,Cenozoic volcanics,#D9B400,Harrats (Oligocene-Quaternary),unit,1056.71,40.1775,24.4961
 AG02743,2743,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,2.73,40.5773,24.6425
 AG02744,2744,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,67.18,55.3998,24.493
@@ -1923,7 +1923,7 @@ AG02747,2747,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,9.21,38.9326
 AG02748,2748,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,347.18,38.3765,24.3417
 AG02749,2749,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,19.06,51.0391,24.6972
 AG02750,2750,J,Jurassic,#2BA6C9,,unit,110.86,46.4574,24.7059
-AG02751,2751,K,Cretaceous,#6DBE45,,unit,207.66,47.1642,24.5663
+AG02751,2751,K,Cretaceous,#097F08,,unit,207.66,47.1642,24.5663
 AG02752,2752,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,39.3,40.516,24.5867
 AG02753,2753,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,5.42,54.5367,24.5628
 AG02754,2754,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,13.91,42.5388,24.6626
@@ -1942,7 +1942,7 @@ AG02766,2766,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG02767,2767,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,23.94,55.2618,24.4835
 AG02768,2768,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,3.47,54.518,24.5328
 AG02769,2769,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,27.71,55.5539,24.4511
-AG02770,2770,K,Cretaceous,#6DBE45,,unit,11.55,55.8953,24.43
+AG02770,2770,K,Cretaceous,#097F08,,unit,11.55,55.8953,24.43
 AG02771,2771,P,Paleozoic,#9DBF95,Carboniferous-Permian,unit,267.1,44.8287,24.5666
 AG02772,2772,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,4452.28,39.0181,23.8999
 AG02773,2773,QTv,Cenozoic volcanics,#D9B400,Harrats (Oligocene-Quaternary),unit,20381.63,40.2329,23.1025
@@ -1971,7 +1971,7 @@ AG02795,2795,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,32.05,41.861
 AG02796,2796,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,2434.7,47.1552,24.077
 AG02797,2797,J,Jurassic,#2BA6C9,,unit,41.89,45.9039,24.6255
 AG02798,2798,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,577.54,48.4448,24.3978
-AG02799,2799,K,Cretaceous,#6DBE45,,unit,643.74,56.0983,24.0677
+AG02799,2799,K,Cretaceous,#097F08,,unit,643.74,56.0983,24.0677
 AG02800,2800,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,4.55,38.6262,24.4028
 AG02801,2801,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,16.13,49.9545,24.5832
 AG02802,2802,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,15.17,51.1195,24.569
@@ -2003,7 +2003,7 @@ AG02827,2827,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG02828,2828,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,55.61,42.1655,24.3828
 AG02829,2829,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,6552.34,44.9378,23.6061
 AG02830,2830,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,2527.56,40.5462,24.1768
-AG02831,2831,K,Cretaceous,#6DBE45,,unit,144.91,56.2461,24.2511
+AG02831,2831,K,Cretaceous,#097F08,,unit,144.91,56.2461,24.2511
 AG02832,2832,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,32.29,54.312,24.3533
 AG02833,2833,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,10.41,50.7493,24.4885
 AG02834,2834,J,Jurassic,#2BA6C9,,unit,105.74,46.4973,24.4697
@@ -2027,7 +2027,7 @@ AG02851,2851,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,1233.46,51.3469,24.05
 AG02852,2852,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,145.4,40.0806,24.2586
 AG02853,2853,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,348.03,50.9671,24.3324
 AG02854,2854,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,27.38,38.2485,24.1801
-AG02855,2855,K,Cretaceous,#6DBE45,,unit,188.25,47.6664,24.3936
+AG02855,2855,K,Cretaceous,#097F08,,unit,188.25,47.6664,24.3936
 AG02856,2856,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,27.52,55.2972,24.2229
 AG02857,2857,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,166.22,39.5013,24.1761
 AG02858,2858,Cm,Paleozoic,#9DBF95,Cambrian-Ordovician,unit,74.91,52.5948,24.3144
@@ -2158,22 +2158,22 @@ AG02982,2982,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG02983,2983,QT,Neogene-Quaternary surficial deposits,#F5EFAA,Neogene-Quaternary gravels,unit,38623.77,57.8051,22.272
 AG02984,2984,J,Jurassic,#2BA6C9,,unit,31.35,46.1457,24.1743
 AG02985,2985,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,1043.01,40.3941,23.8023
-AG02986,2986,K,Cretaceous,#6DBE45,,unit,8748.3,47.315,23.1919
+AG02986,2986,K,Cretaceous,#097F08,,unit,8748.3,47.315,23.1919
 AG02987,2987,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,1136.06,41.5823,23.7851
 AG02988,2988,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,39.05,44.2212,24.136
 AG02989,2989,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,0.82,51.6854,24.1227
 AG02990,2990,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,51.85,47.0838,24.1774
 AG02991,2991,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,19.69,54.7112,23.9823
-AG02992,2992,K,Cretaceous,#6DBE45,,unit,1164.86,47.5578,23.1235
+AG02992,2992,K,Cretaceous,#097F08,,unit,1164.86,47.5578,23.1235
 AG02993,2993,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,33.09,53.4586,24.0125
 AG02994,2994,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,243.89,46.9805,24.0029
-AG02995,2995,K,Cretaceous,#6DBE45,,unit,277.23,47.2971,23.7813
+AG02995,2995,K,Cretaceous,#097F08,,unit,277.23,47.2971,23.7813
 AG02996,2996,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,7.37,38.5306,23.923
 AG02997,2997,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,6060.79,47.969,23.2479
-AG02998,2998,K,Cretaceous,#6DBE45,,unit,5104.92,47.6671,23.0836
+AG02998,2998,K,Cretaceous,#097F08,,unit,5104.92,47.6671,23.0836
 AG02999,2999,J,Jurassic,#2BA6C9,,unit,22.76,46.9414,24.1477
 AG03000,3000,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,77.86,50.8718,24.0749
-AG03001,3001,K,Cretaceous,#6DBE45,,unit,357.42,47.2832,23.9085
+AG03001,3001,K,Cretaceous,#097F08,,unit,357.42,47.2832,23.9085
 AG03002,3002,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,472.4,51.0759,23.9469
 AG03003,3003,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,36.57,49.8561,24.0861
 AG03004,3004,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,33.11,53.522,23.9863
@@ -2192,13 +2192,13 @@ AG03016,3016,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,1.21,51.3358,24.0654
 AG03017,3017,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,44.26,52.429,24.0094
 AG03018,3018,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,8.81,47.7481,24.1049
 AG03019,3019,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,418.56,46.0749,23.8848
-AG03020,3020,K,Cretaceous,#6DBE45,,unit,132.97,47.2364,23.9224
+AG03020,3020,K,Cretaceous,#097F08,,unit,132.97,47.2364,23.9224
 AG03021,3021,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,17.21,49.6065,24.0445
 AG03022,3022,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,31.82,55.1262,23.8663
 AG03023,3023,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,1846.4,50.9212,23.775
 AG03024,3024,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,62.97,51.1238,23.9708
 AG03025,3025,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,65.49,51.1756,23.9907
-AG03026,3026,K,Cretaceous,#6DBE45,,unit,16139.8,57.671,22.6406
+AG03026,3026,K,Cretaceous,#097F08,,unit,16139.8,57.671,22.6406
 AG03027,3027,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,21.65,42.1189,23.9758
 AG03028,3028,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,16.17,55.0119,23.8552
 AG03029,3029,J,Jurassic,#2BA6C9,,unit,10.91,46.6179,24.0823
@@ -2212,7 +2212,7 @@ AG03036,3036,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,26.43,51.2143,23.9686
 AG03037,3037,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,64.76,47.1187,24.0048
 AG03038,3038,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,9.9,47.7711,24.0437
 AG03039,3039,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,37.24,54.493,23.8326
-AG03040,3040,K,Cretaceous,#6DBE45,,unit,80.16,47.0648,23.9922
+AG03040,3040,K,Cretaceous,#097F08,,unit,80.16,47.0648,23.9922
 AG03041,3041,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,956.43,42.746,23.7761
 AG03042,3042,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,238.2,43.1866,23.9174
 AG03043,3043,J,Jurassic,#2BA6C9,,unit,279.0,46.2242,23.6292
@@ -2268,7 +2268,7 @@ AG03093,3093,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,10.23,54.2201,23.7663
 AG03094,3094,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,14.42,54.7632,23.7424
 AG03095,3095,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,4.13,42.1095,23.8631
 AG03096,3096,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,87.66,50.6465,23.8789
-AG03097,3097,K,Cretaceous,#6DBE45,,unit,210.74,57.7957,23.3086
+AG03097,3097,K,Cretaceous,#097F08,,unit,210.74,57.7957,23.3086
 AG03098,3098,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,1.62,51.716,23.8718
 AG03099,3099,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,27.42,40.8007,23.7932
 AG03100,3100,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,324.98,38.9106,23.6031
@@ -2279,13 +2279,13 @@ AG03104,3104,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,200.56,41.09
 AG03105,3105,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,20.0,54.0651,23.7272
 AG03106,3106,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,36.78,49.912,23.8771
 AG03107,3107,J,Jurassic,#2BA6C9,,unit,15.73,46.5501,23.9129
-AG03108,3108,K,Cretaceous,#6DBE45,,unit,1641.45,56.9898,23.2781
+AG03108,3108,K,Cretaceous,#097F08,,unit,1641.45,56.9898,23.2781
 AG03109,3109,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,8.2,54.6789,23.7161
 AG03110,3110,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,52.8,44.6689,23.8481
 AG03111,3111,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,42.43,44.5958,23.8487
 AG03112,3112,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,339.18,39.4954,23.6296
 AG03113,3113,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,22.58,42.0221,23.8189
-AG03114,3114,K,Cretaceous,#6DBE45,,unit,202.93,58.2465,23.3083
+AG03114,3114,K,Cretaceous,#097F08,,unit,202.93,58.2465,23.3083
 AG03115,3115,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,21.87,54.0176,23.7192
 AG03116,3116,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,63.61,45.5739,23.8871
 AG03117,3117,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,66.85,45.0757,23.835
@@ -2338,7 +2338,7 @@ AG03163,3163,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,171.47,39.61
 AG03164,3164,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,9.58,52.8371,23.6844
 AG03165,3165,TrP,Triassic,#8B3A9A,Permian-Triassic,unit,12.37,45.935,23.7898
 AG03166,3166,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,21.17,47.0135,23.7969
-AG03167,3167,K,Cretaceous,#6DBE45,,unit,829.25,46.9851,23.4433
+AG03167,3167,K,Cretaceous,#097F08,,unit,829.25,46.9851,23.4433
 AG03168,3168,J,Jurassic,#2BA6C9,,unit,429.52,46.908,23.5082
 AG03169,3169,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,6.23,53.9161,23.633
 AG03170,3170,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,966.96,42.464,23.3072
@@ -2408,7 +2408,7 @@ AG03233,3233,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG03234,3234,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,363.28,45.4355,23.5371
 AG03235,3235,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,6.54,46.9727,23.6648
 AG03236,3236,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,11.69,48.4431,23.6421
-AG03237,3237,K,Cretaceous,#6DBE45,,unit,17.93,47.1075,23.6488
+AG03237,3237,K,Cretaceous,#097F08,,unit,17.93,47.1075,23.6488
 AG03238,3238,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,161.23,39.4782,23.3815
 AG03239,3239,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,300.1,42.8649,23.5158
 AG03240,3240,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,31.41,44.7327,23.6085
@@ -2429,7 +2429,7 @@ AG03254,3254,QT,Neogene-Quaternary surficial deposits,#F5EFAA,Neogene-Quaternary
 AG03255,3255,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,379.65,40.4131,23.376
 AG03256,3256,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,93.29,41.365,23.4708
 AG03257,3257,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,12.35,50.3406,23.5744
-AG03258,3258,K,Cretaceous,#6DBE45,,unit,196.29,47.1288,23.3882
+AG03258,3258,K,Cretaceous,#097F08,,unit,196.29,47.1288,23.3882
 AG03259,3259,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,6.56,43.0014,23.5683
 AG03260,3260,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,12.83,40.9646,23.4864
 AG03261,3261,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,19.04,51.3406,23.5441
@@ -2451,7 +2451,7 @@ AG03276,3276,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,111.98,51.2648,23.447
 AG03277,3277,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,6.01,44.666,23.5497
 AG03278,3278,JTr,Jurassic,#2BA6C9,Triassic-Jurassic,unit,156.96,46.2158,23.3912
 AG03279,3279,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,163.63,40.8621,23.3636
-AG03280,3280,K,Cretaceous,#6DBE45,,unit,103.62,47.0591,23.448
+AG03280,3280,K,Cretaceous,#097F08,,unit,103.62,47.0591,23.448
 AG03281,3281,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,99.3,39.0693,23.3103
 AG03282,3282,QT,Neogene-Quaternary surficial deposits,#F5EFAA,Neogene-Quaternary gravels,unit,47.9,55.1551,23.3014
 AG03283,3283,J,Jurassic,#2BA6C9,,unit,144.52,46.4102,23.4263
@@ -2548,7 +2548,7 @@ AG03373,3373,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,16.57,55.2961,23.0772
 AG03374,3374,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,7.8,43.8756,23.2845
 AG03375,3375,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,4.15,50.8753,23.2765
 AG03376,3376,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,7.19,41.8438,23.2235
-AG03377,3377,K,Cretaceous,#6DBE45,,unit,240.84,58.664,22.7483
+AG03377,3377,K,Cretaceous,#097F08,,unit,240.84,58.664,22.7483
 AG03378,3378,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,12.8,48.3651,23.3001
 AG03379,3379,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,16.82,55.0582,23.0863
 AG03380,3380,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,13.35,51.5738,23.2247
@@ -2593,7 +2593,7 @@ AG03418,3418,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG03419,3419,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,173.5,39.6488,22.8882
 AG03420,3420,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,10.14,44.2756,23.1923
 AG03421,3421,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,82.02,44.6669,23.1573
-AG03422,3422,K,Cretaceous,#6DBE45,,unit,382.59,59.4004,22.5266
+AG03422,3422,K,Cretaceous,#097F08,,unit,382.59,59.4004,22.5266
 AG03423,3423,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,13.7,51.3822,23.149
 AG03424,3424,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,23.87,51.3201,23.1336
 AG03425,3425,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,13.47,49.6212,23.1755
@@ -2627,7 +2627,7 @@ AG03452,3452,J,Jurassic,#2BA6C9,,unit,132.46,46.2174,22.9951
 AG03453,3453,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,58.22,39.6023,22.8422
 AG03454,3454,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,32.51,55.0417,22.9248
 AG03455,3455,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,14.95,55.3905,22.9032
-AG03456,3456,K,Cretaceous,#6DBE45,,unit,294.61,46.7808,22.8914
+AG03456,3456,K,Cretaceous,#097F08,,unit,294.61,46.7808,22.8914
 AG03457,3457,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,7.91,55.242,22.9106
 AG03458,3458,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,72.08,51.9219,23.0
 AG03459,3459,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,23.36,49.8994,23.0936
@@ -2643,7 +2643,7 @@ AG03468,3468,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG03469,3469,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,150.03,42.8608,22.9624
 AG03470,3470,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,16.02,44.0473,23.0776
 AG03471,3471,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,15.77,50.108,23.0578
-AG03472,3472,K,Cretaceous,#6DBE45,,unit,845.46,46.8196,22.7482
+AG03472,3472,K,Cretaceous,#097F08,,unit,845.46,46.8196,22.7482
 AG03473,3473,J,Jurassic,#2BA6C9,,unit,642.92,46.008,22.5389
 AG03474,3474,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,65.3,42.5379,22.9909
 AG03475,3475,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,21.79,55.2361,22.8526
@@ -2658,7 +2658,7 @@ AG03483,3483,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,32.63,59.7801,22.4999
 AG03484,3484,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,13.6,48.3147,23.0366
 AG03485,3485,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,1805.51,45.6254,21.7691
 AG03486,3486,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,2858.15,42.0856,22.2346
-AG03487,3487,K,Cretaceous,#6DBE45,,unit,5.02,46.9318,23.0504
+AG03487,3487,K,Cretaceous,#097F08,,unit,5.02,46.9318,23.0504
 AG03488,3488,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,6.26,51.9618,22.9645
 AG03489,3489,QT,Neogene-Quaternary surficial deposits,#F5EFAA,Neogene-Quaternary gravels,unit,195.09,56.7053,22.6168
 AG03490,3490,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,111.64,43.9476,22.899
@@ -2676,7 +2676,7 @@ AG03501,3501,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,35.45
 AG03502,3502,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,1751.12,57.8062,22.4911
 AG03503,3503,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,119.6,40.7687,22.8423
 AG03504,3504,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,9.05,55.3741,22.7704
-AG03505,3505,K,Cretaceous,#6DBE45,,unit,4.98,46.912,23.0067
+AG03505,3505,K,Cretaceous,#097F08,,unit,4.98,46.912,23.0067
 AG03506,3506,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,1658.61,45.0518,22.6128
 AG03507,3507,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,52.73,43.469,22.8798
 AG03508,3508,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,328.2,44.5113,22.9029
@@ -2710,20 +2710,20 @@ AG03535,3535,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,37.38,55.3104,22.6696
 AG03536,3536,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,66.7,50.3221,22.8182
 AG03537,3537,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,68.19,55.6316,22.6559
 AG03538,3538,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,162.2,43.9472,22.8252
-AG03539,3539,K,Cretaceous,#6DBE45,,unit,13.28,46.8652,22.9145
+AG03539,3539,K,Cretaceous,#097F08,,unit,13.28,46.8652,22.9145
 AG03540,3540,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,313.33,44.2156,22.8216
 AG03541,3541,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,135.93,39.3402,22.6536
 AG03542,3542,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,3.52,54.5411,22.7457
 AG03543,3543,QT,Neogene-Quaternary surficial deposits,#F5EFAA,Neogene-Quaternary gravels,unit,21.71,56.6245,22.599
 AG03544,3544,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,10477.06,58.8851,21.6833
-AG03545,3545,K,Cretaceous,#6DBE45,,unit,6.06,46.9474,22.9298
+AG03545,3545,K,Cretaceous,#097F08,,unit,6.06,46.9474,22.9298
 AG03546,3546,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,127.58,45.1569,22.8509
 AG03547,3547,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,22.16,50.1819,22.8721
 AG03548,3548,QTv,Cenozoic volcanics,#D9B400,Harrats (Oligocene-Quaternary),unit,76.78,39.2643,22.6851
 AG03549,3549,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,60.0,50.0104,22.856
 AG03550,3550,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,118.82,42.8534,22.7669
 AG03551,3551,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,850.2,59.5742,21.896
-AG03552,3552,K,Cretaceous,#6DBE45,,unit,50.77,59.4486,22.3227
+AG03552,3552,K,Cretaceous,#097F08,,unit,50.77,59.4486,22.3227
 AG03553,3553,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,305.64,49.3907,22.7245
 AG03554,3554,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,7.53,54.6066,22.7274
 AG03555,3555,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,17.93,49.808,22.873
@@ -2750,25 +2750,25 @@ AG03575,3575,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,22.83
 AG03576,3576,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,2450.25,39.6524,22.232
 AG03577,3577,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,1392.66,41.6702,22.3875
 AG03578,3578,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,758.95,39.6381,22.4254
-AG03579,3579,K,Cretaceous,#6DBE45,,unit,5.65,46.9593,22.8602
+AG03579,3579,K,Cretaceous,#097F08,,unit,5.65,46.9593,22.8602
 AG03580,3580,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,32.72,55.162,22.6253
 AG03581,3581,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,3.79,49.604,22.837
 AG03582,3582,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,279.0,39.5817,22.4622
 AG03583,3583,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,22.72,45.8555,22.8228
-AG03584,3584,K,Cretaceous,#6DBE45,,unit,1317.59,57.0121,22.2797
+AG03584,3584,K,Cretaceous,#097F08,,unit,1317.59,57.0121,22.2797
 AG03585,3585,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,25.65,54.7385,22.635
 AG03586,3586,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,16.86,39.1084,22.6075
 AG03587,3587,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,141.34,42.8051,22.6718
 AG03588,3588,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,28.66,39.3832,22.6251
 AG03589,3589,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,424.52,45.3284,22.7022
-AG03590,3590,K,Cretaceous,#6DBE45,,unit,30.07,46.8614,22.8027
+AG03590,3590,K,Cretaceous,#097F08,,unit,30.07,46.8614,22.8027
 AG03591,3591,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,7.87,54.8606,22.6257
 AG03592,3592,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,10.75,45.8217,22.8183
 AG03593,3593,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,69.28,55.0802,22.5901
 AG03594,3594,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,151.88,45.0789,22.74
 AG03595,3595,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,137.48,49.591,22.6631
 AG03596,3596,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,7.3,55.3033,22.5912
-AG03597,3597,K,Cretaceous,#6DBE45,,unit,20.83,58.1055,22.3885
+AG03597,3597,K,Cretaceous,#097F08,,unit,20.83,58.1055,22.3885
 AG03598,3598,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,3065.7,43.5049,22.2765
 AG03599,3599,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,40.87,43.6473,22.7228
 AG03600,3600,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,2016.75,43.0373,22.2354
@@ -2794,7 +2794,7 @@ AG03619,3619,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,1
 AG03620,3620,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,193.09,55.1387,22.4878
 AG03621,3621,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,5.56,54.3857,22.5704
 AG03622,3622,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,27.36,39.4027,22.5304
-AG03623,3623,K,Cretaceous,#6DBE45,,unit,2.19,46.7963,22.7586
+AG03623,3623,K,Cretaceous,#097F08,,unit,2.19,46.7963,22.7586
 AG03624,3624,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,14.58,55.0134,22.5211
 AG03625,3625,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,160.67,57.099,22.2159
 AG03626,3626,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,386.32,44.4227,22.6302
@@ -2804,7 +2804,7 @@ AG03629,3629,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,35.78,44.500
 AG03630,3630,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,32.27,43.7539,22.6761
 AG03631,3631,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,35.56,41.6146,22.5859
 AG03632,3632,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,62.22,48.2537,22.6619
-AG03633,3633,K,Cretaceous,#6DBE45,,unit,8.7,46.802,22.7141
+AG03633,3633,K,Cretaceous,#097F08,,unit,8.7,46.802,22.7141
 AG03634,3634,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,117.36,48.9752,22.6155
 AG03635,3635,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,14.64,45.7159,22.6988
 AG03636,3636,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,272.55,56.416,22.3113
@@ -2837,7 +2837,7 @@ AG03662,3662,J,Jurassic,#2BA6C9,,unit,9.54,46.0194,22.6323
 AG03663,3663,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,204.95,41.825,22.4291
 AG03664,3664,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,61.46,46.7213,22.5774
 AG03665,3665,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,4.63,54.2654,22.4541
-AG03666,3666,K,Cretaceous,#6DBE45,,unit,21.99,46.7599,22.6002
+AG03666,3666,K,Cretaceous,#097F08,,unit,21.99,46.7599,22.6002
 AG03667,3667,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,100.29,43.154,22.523
 AG03668,3668,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,109.88,45.9139,22.5157
 AG03669,3669,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,6356.66,44.5695,22.0741
@@ -2856,7 +2856,7 @@ AG03681,3681,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,78.01,43.027
 AG03682,3682,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,3151.76,43.862,21.9531
 AG03683,3683,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,42.0,45.3278,22.5231
 AG03684,3684,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,3.95,54.277,22.3748
-AG03685,3685,K,Cretaceous,#6DBE45,,unit,4.95,46.8332,22.5498
+AG03685,3685,K,Cretaceous,#097F08,,unit,4.95,46.8332,22.5498
 AG03686,3686,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,4.98,54.6346,22.3545
 AG03687,3687,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,164.32,43.3548,22.4315
 AG03688,3688,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,268.64,42.5136,22.3365
@@ -2870,15 +2870,15 @@ AG03695,3695,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,19.3,55.3422,22.2637
 AG03696,3696,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,23.13,55.3955,22.2303
 AG03697,3697,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,13.43,55.133,22.2701
 AG03698,3698,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,1494.08,42.5003,22.0296
-AG03699,3699,K,Cretaceous,#6DBE45,,unit,851.09,41.9128,22.0496
+AG03699,3699,K,Cretaceous,#097F08,,unit,851.09,41.9128,22.0496
 AG03700,3700,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,86.96,43.2608,22.3924
 AG03701,3701,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,2993.87,46.9154,22.0741
 AG03702,3702,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,100.72,41.5799,22.2503
 AG03703,3703,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,51.35,49.1549,22.4192
-AG03704,3704,K,Cretaceous,#6DBE45,,unit,32.21,48.0264,22.4339
+AG03704,3704,K,Cretaceous,#097F08,,unit,32.21,48.0264,22.4339
 AG03705,3705,QTv,Cenozoic volcanics,#D9B400,Harrats (Oligocene-Quaternary),unit,3711.04,41.5026,21.7908
 AG03706,3706,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,1236.18,44.0984,22.2468
-AG03707,3707,K,Cretaceous,#6DBE45,,unit,8.4,46.7412,22.4675
+AG03707,3707,K,Cretaceous,#097F08,,unit,8.4,46.7412,22.4675
 AG03708,3708,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,59.87,39.0504,22.1585
 AG03709,3709,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,132.02,55.2811,22.1803
 AG03710,3710,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,35.89,43.1649,22.3872
@@ -2889,7 +2889,7 @@ AG03714,3714,QTv,Cenozoic volcanics,#D9B400,Harrats (Oligocene-Quaternary),unit,
 AG03715,3715,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,955.14,45.5595,22.1358
 AG03716,3716,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,31.73,43.3981,22.3907
 AG03717,3717,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,6.58,54.715,22.2515
-AG03718,3718,K,Cretaceous,#6DBE45,,unit,273.61,41.6537,22.1194
+AG03718,3718,K,Cretaceous,#097F08,,unit,273.61,41.6537,22.1194
 AG03719,3719,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,15.74,42.6757,22.3584
 AG03720,3720,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,4.15,54.6076,22.2524
 AG03721,3721,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,17.47,45.2791,22.4162
@@ -3016,7 +3016,7 @@ AG03841,3841,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,10.28
 AG03842,3842,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,121.85,42.2267,21.8946
 AG03843,3843,P,Paleozoic,#9DBF95,Carboniferous-Permian,unit,42.92,45.4616,21.9637
 AG03844,3844,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,35.5,54.6593,21.8179
-AG03845,3845,K,Cretaceous,#6DBE45,,unit,3326.45,46.613,21.6528
+AG03845,3845,K,Cretaceous,#097F08,,unit,3326.45,46.613,21.6528
 AG03846,3846,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,8.21,54.98,21.8186
 AG03847,3847,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,8.73,53.7478,21.881
 AG03848,3848,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,273.4,43.2489,21.8546
@@ -3046,12 +3046,12 @@ AG03871,3871,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG03872,3872,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,26.47,39.4186,21.7571
 AG03873,3873,Q,Neogene-Quaternary surficial deposits,#F5EFAA,,unit,3.37,43.2708,21.9418
 AG03874,3874,QTv,Cenozoic volcanics,#D9B400,Harrats (Oligocene-Quaternary),unit,10829.37,42.0926,21.1465
-AG03875,3875,K,Cretaceous,#6DBE45,,unit,862.89,46.8788,21.6465
+AG03875,3875,K,Cretaceous,#097F08,,unit,862.89,46.8788,21.6465
 AG03876,3876,J,Jurassic,#2BA6C9,,unit,19.39,46.1094,21.9738
 AG03877,3877,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,47.04,54.5677,21.7657
 AG03878,3878,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,1134.51,42.8561,21.6359
 AG03879,3879,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,13.3,55.007,21.7493
-AG03880,3880,K,Cretaceous,#6DBE45,,unit,924.73,46.3145,21.6738
+AG03880,3880,K,Cretaceous,#097F08,,unit,924.73,46.3145,21.6738
 AG03881,3881,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,13.1,55.0953,21.7408
 AG03882,3882,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,113.95,43.717,21.8373
 AG03883,3883,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,16.45,55.2112,21.73
@@ -3069,7 +3069,7 @@ AG03894,3894,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,232.87,48.4348,21.855
 AG03895,3895,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,9.22,55.4142,21.6965
 AG03896,3896,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,167.92,48.6636,21.8423
 AG03897,3897,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,41.13,49.7057,21.8872
-AG03898,3898,K,Cretaceous,#6DBE45,,unit,1346.86,47.0508,21.6276
+AG03898,3898,K,Cretaceous,#097F08,,unit,1346.86,47.0508,21.6276
 AG03899,3899,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,80.74,49.0759,21.8399
 AG03900,3900,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,40.58,55.0455,21.6981
 AG03901,3901,QT,Neogene-Quaternary surficial deposits,#F5EFAA,Neogene-Quaternary gravels,unit,5.91,49.966,21.8982
@@ -3084,7 +3084,7 @@ AG03909,3909,J,Jurassic,#2BA6C9,,unit,610.55,45.6746,21.5742
 AG03910,3910,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,17.73,55.2154,21.6709
 AG03911,3911,P,Paleozoic,#9DBF95,Carboniferous-Permian,unit,143.48,45.2587,21.8271
 AG03912,3912,QTv,Cenozoic volcanics,#D9B400,Harrats (Oligocene-Quaternary),unit,22.35,41.2132,21.7723
-AG03913,3913,K,Cretaceous,#6DBE45,,unit,23.48,46.4666,21.8878
+AG03913,3913,K,Cretaceous,#097F08,,unit,23.48,46.4666,21.8878
 AG03914,3914,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,10.53,44.5858,21.873
 AG03915,3915,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,496.13,39.4547,21.5442
 AG03916,3916,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,10.86,53.8844,21.7347
@@ -3134,7 +3134,7 @@ AG03959,3959,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,7.08,55.9549,21.5298
 AG03960,3960,QTv,Cenozoic volcanics,#D9B400,Harrats (Oligocene-Quaternary),unit,1.67,41.2452,21.6931
 AG03961,3961,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,31.65,55.0815,21.5468
 AG03962,3962,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,5.93,54.8943,21.5874
-AG03963,3963,K,Cretaceous,#6DBE45,,unit,34.79,46.3564,21.7696
+AG03963,3963,K,Cretaceous,#097F08,,unit,34.79,46.3564,21.7696
 AG03964,3964,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,3.66,49.6365,21.7754
 AG03965,3965,QTv,Cenozoic volcanics,#D9B400,Harrats (Oligocene-Quaternary),unit,37.64,40.9515,21.6396
 AG03966,3966,QT,Neogene-Quaternary surficial deposits,#F5EFAA,Neogene-Quaternary gravels,unit,8.76,49.5459,21.7628
@@ -3222,7 +3222,7 @@ AG04047,4047,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,369.2
 AG04048,4048,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,71.05,40.574,21.4394
 AG04049,4049,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,12.1,55.2046,21.3945
 AG04050,4050,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,8.75,40.5135,21.4772
-AG04051,4051,K,Cretaceous,#6DBE45,,unit,70.79,46.1912,21.5549
+AG04051,4051,K,Cretaceous,#097F08,,unit,70.79,46.1912,21.5549
 AG04052,4052,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,11.42,55.3684,21.3776
 AG04053,4053,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,17.19,55.7623,21.3602
 AG04054,4054,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,51.33,43.1177,21.529
@@ -3279,7 +3279,7 @@ AG04104,4104,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,26.35
 AG04105,4105,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,14.69,55.4334,21.2805
 AG04106,4106,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,252.61,44.7426,21.4396
 AG04107,4107,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,121.63,54.3836,21.2686
-AG04108,4108,K,Cretaceous,#6DBE45,,unit,61.06,57.5738,21.0494
+AG04108,4108,K,Cretaceous,#097F08,,unit,61.06,57.5738,21.0494
 AG04109,4109,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,14.38,55.2888,21.289
 AG04110,4110,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,9.17,55.0346,21.2901
 AG04111,4111,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,115.5,39.6196,21.2565
@@ -3345,7 +3345,7 @@ AG04170,4170,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,33.93,43.811
 AG04171,4171,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,9.34,54.0278,21.2448
 AG04172,4172,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,12.96,55.8935,21.1381
 AG04173,4173,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,23.2,48.9325,21.3752
-AG04174,4174,K,Cretaceous,#6DBE45,,unit,1005.19,45.9577,21.0912
+AG04174,4174,K,Cretaceous,#097F08,,unit,1005.19,45.9577,21.0912
 AG04175,4175,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,306.73,43.9686,21.236
 AG04176,4176,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,9.25,55.1327,21.1783
 AG04177,4177,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,46.2,55.9669,21.1147
@@ -3375,7 +3375,7 @@ AG04200,4200,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,766.55,43.00
 AG04201,4201,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,14.51,53.9824,21.2029
 AG04202,4202,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,14.53,53.6781,21.2197
 AG04203,4203,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,29.13,55.4899,21.0967
-AG04204,4204,K,Cretaceous,#6DBE45,,unit,61.04,46.6427,21.3105
+AG04204,4204,K,Cretaceous,#097F08,,unit,61.04,46.6427,21.3105
 AG04205,4205,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,286.08,44.6997,21.2123
 AG04206,4206,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,5.64,53.7872,21.2139
 AG04207,4207,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,3.73,52.8265,21.2426
@@ -3397,7 +3397,7 @@ AG04222,4222,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,1
 AG04223,4223,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,5.75,52.8562,21.2276
 AG04224,4224,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,28.2,55.4151,21.0723
 AG04225,4225,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,24.96,53.8235,21.1778
-AG04226,4226,K,Cretaceous,#6DBE45,,unit,3738.55,46.1726,20.9115
+AG04226,4226,K,Cretaceous,#097F08,,unit,3738.55,46.1726,20.9115
 AG04227,4227,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,13.16,49.3068,21.2973
 AG04228,4228,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,42.36,54.8401,21.1029
 AG04229,4229,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,42.04,54.0045,21.1449
@@ -3446,15 +3446,15 @@ AG04271,4271,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,411.95,42.87
 AG04272,4272,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,41.76,40.5956,21.0905
 AG04273,4273,P,Paleozoic,#9DBF95,Carboniferous-Permian,unit,58.97,45.1975,21.1838
 AG04274,4274,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,14.68,43.5526,21.218
-AG04275,4275,K,Cretaceous,#6DBE45,,unit,91.41,57.5657,20.7881
+AG04275,4275,K,Cretaceous,#097F08,,unit,91.41,57.5657,20.7881
 AG04276,4276,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,182.84,41.0712,21.01
 AG04277,4277,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,39.17,41.2311,21.0452
 AG04278,4278,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,137.36,49.0852,21.1272
 AG04279,4279,J,Jurassic,#2BA6C9,,unit,36.82,57.601,20.7884
 AG04280,4280,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,17.01,43.3741,21.1625
-AG04281,4281,K,Cretaceous,#6DBE45,,unit,589.65,46.4157,20.8759
+AG04281,4281,K,Cretaceous,#097F08,,unit,589.65,46.4157,20.8759
 AG04282,4282,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,162.07,54.3023,21.0127
-AG04283,4283,K,Cretaceous,#6DBE45,,unit,187.61,46.581,21.1411
+AG04283,4283,K,Cretaceous,#097F08,,unit,187.61,46.581,21.1411
 AG04284,4284,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,9.84,49.1062,21.2103
 AG04285,4285,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,11.24,56.2966,20.9281
 AG04286,4286,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,1086.45,43.7122,20.9638
@@ -3481,7 +3481,7 @@ AG04306,4306,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,16.18,55.7754,20.9357
 AG04307,4307,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,790.72,56.5597,20.7186
 AG04308,4308,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,7.16,57.1634,20.8326
 AG04309,4309,QT,Neogene-Quaternary surficial deposits,#F5EFAA,Neogene-Quaternary gravels,unit,88.74,49.1647,21.1364
-AG04310,4310,K,Cretaceous,#6DBE45,,unit,87.68,58.2222,20.6935
+AG04310,4310,K,Cretaceous,#097F08,,unit,87.68,58.2222,20.6935
 AG04311,4311,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,16.41,56.2997,20.8871
 AG04312,4312,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,23.64,40.2346,21.0004
 AG04313,4313,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,17.61,55.8395,20.9118
@@ -3491,7 +3491,7 @@ AG04316,4316,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,22.68
 AG04317,4317,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,46.4,44.2765,21.101
 AG04318,4318,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,9.07,43.9608,21.1355
 AG04319,4319,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,59.93,55.0469,20.9335
-AG04320,4320,K,Cretaceous,#6DBE45,,unit,684.26,58.7616,20.4297
+AG04320,4320,K,Cretaceous,#097F08,,unit,684.26,58.7616,20.4297
 AG04321,4321,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,376.29,43.1457,20.9123
 AG04322,4322,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,176.85,42.674,21.0275
 AG04323,4323,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,46.52,45.0971,21.127
@@ -3539,9 +3539,9 @@ AG04365,4365,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,17.3,42.4241
 AG04366,4366,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,19.7,54.1077,20.9203
 AG04367,4367,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,24.82,40.1449,20.8921
 AG04368,4368,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,50.84,54.2661,20.8859
-AG04369,4369,K,Cretaceous,#6DBE45,,unit,12.76,58.0145,20.6701
+AG04369,4369,K,Cretaceous,#097F08,,unit,12.76,58.0145,20.6701
 AG04370,4370,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,3190.15,47.9019,20.7035
-AG04371,4371,K,Cretaceous,#6DBE45,,unit,20.85,58.0533,20.6509
+AG04371,4371,K,Cretaceous,#097F08,,unit,20.85,58.0533,20.6509
 AG04372,4372,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,102.58,42.6289,20.9725
 AG04373,4373,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,5.87,44.3065,21.063
 AG04374,4374,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,173.35,41.0293,20.7826
@@ -3593,7 +3593,7 @@ AG04419,4419,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,38.52
 AG04420,4420,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,38.89,40.8317,20.8312
 AG04421,4421,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,1627.9,43.8194,20.6477
 AG04422,4422,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,173.13,43.1896,20.8383
-AG04423,4423,K,Cretaceous,#6DBE45,,unit,948.74,46.5243,20.766
+AG04423,4423,K,Cretaceous,#097F08,,unit,948.74,46.5243,20.766
 AG04424,4424,J,Jurassic,#2BA6C9,,unit,418.26,45.3418,20.7144
 AG04425,4425,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,51.19,40.7518,20.7702
 AG04426,4426,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,11.26,41.6232,20.8479
@@ -3635,7 +3635,7 @@ AG04461,4461,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,5.03,
 AG04462,4462,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,145.69,45.86,20.7913
 AG04463,4463,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,54.73,39.6743,20.6846
 AG04464,4464,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,35.64,53.6984,20.7418
-AG04465,4465,K,Cretaceous,#6DBE45,,unit,18.86,45.86,20.87
+AG04465,4465,K,Cretaceous,#097F08,,unit,18.86,45.86,20.87
 AG04466,4466,P,Paleozoic,#9DBF95,Carboniferous-Permian,unit,640.04,44.8476,20.7628
 AG04467,4467,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,11.62,54.6505,20.6907
 AG04468,4468,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,16.01,55.6449,20.6081
@@ -3656,8 +3656,8 @@ AG04482,4482,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,47.43
 AG04483,4483,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,76.1,55.4626,20.5424
 AG04484,4484,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,101.42,55.3145,20.5526
 AG04485,4485,J,Jurassic,#2BA6C9,,unit,28.48,57.5193,20.4125
-AG04486,4486,K,Cretaceous,#6DBE45,,unit,112.47,57.3985,20.3538
-AG04487,4487,K,Cretaceous,#6DBE45,,unit,44.94,57.4914,20.4075
+AG04486,4486,K,Cretaceous,#097F08,,unit,112.47,57.3985,20.3538
+AG04487,4487,K,Cretaceous,#097F08,,unit,44.94,57.4914,20.4075
 AG04488,4488,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,26.92,56.1539,20.5187
 AG04489,4489,Pz,Paleozoic,#9DBF95,,unit,248.89,57.7429,20.2688
 AG04490,4490,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,101.6,39.6041,20.5462
@@ -3671,7 +3671,7 @@ AG04497,4497,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,44.63,54.906,20.6139
 AG04498,4498,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,13.17,56.2969,20.5162
 AG04499,4499,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,245.11,42.6501,20.6187
 AG04500,4500,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,69.08,56.3203,20.445
-AG04501,4501,K,Cretaceous,#6DBE45,,unit,117.84,45.7999,20.7137
+AG04501,4501,K,Cretaceous,#097F08,,unit,117.84,45.7999,20.7137
 AG04502,4502,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,6.72,44.9432,20.8091
 AG04503,4503,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,354.96,43.692,20.6654
 AG04504,4504,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,8.48,54.7942,20.61
@@ -3707,7 +3707,7 @@ AG04533,4533,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,20.75,41.115
 AG04534,4534,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,20.12,43.4164,20.6765
 AG04535,4535,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,29.42,55.8133,20.4369
 AG04536,4536,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,11.78,54.6946,20.5249
-AG04537,4537,K,Cretaceous,#6DBE45,,unit,35.46,46.6736,20.6982
+AG04537,4537,K,Cretaceous,#097F08,,unit,35.46,46.6736,20.6982
 AG04538,4538,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,28.25,41.2597,20.5864
 AG04539,4539,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,261.81,53.7838,20.4988
 AG04540,4540,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,148.1,47.4361,20.6852
@@ -3723,7 +3723,7 @@ AG04549,4549,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG04550,4550,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,14.18,55.1351,20.4546
 AG04551,4551,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,181.96,55.6679,20.3655
 AG04552,4552,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,99.88,45.573,20.5839
-AG04553,4553,K,Cretaceous,#6DBE45,,unit,11.97,57.4451,20.2941
+AG04553,4553,K,Cretaceous,#097F08,,unit,11.97,57.4451,20.2941
 AG04554,4554,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,14.88,55.0649,20.4502
 AG04555,4555,J,Jurassic,#2BA6C9,,unit,12.32,57.4668,20.2927
 AG04556,4556,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,12.98,54.4165,20.4843
@@ -3814,7 +3814,7 @@ AG04640,4640,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,94.64,40.410
 AG04641,4641,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,20.06,47.2151,20.4987
 AG04642,4642,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,5.5,53.4741,20.3577
 AG04643,4643,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,189.66,40.5901,20.2438
-AG04644,4644,K,Cretaceous,#6DBE45,,unit,67.24,45.9917,20.4672
+AG04644,4644,K,Cretaceous,#097F08,,unit,67.24,45.9917,20.4672
 AG04645,4645,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,103.08,43.9135,20.4004
 AG04646,4646,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,30.5,54.283,20.2888
 AG04647,4647,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,222.92,40.2609,20.173
@@ -3854,7 +3854,7 @@ AG04680,4680,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,31.54
 AG04681,4681,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,166.95,53.7952,20.2169
 AG04682,4682,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,137.34,54.4639,20.1309
 AG04683,4683,J,Jurassic,#2BA6C9,,unit,208.26,45.3291,20.351
-AG04684,4684,K,Cretaceous,#6DBE45,,unit,280.52,57.3509,19.787
+AG04684,4684,K,Cretaceous,#097F08,,unit,280.52,57.3509,19.787
 AG04685,4685,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,15.85,54.8,20.1877
 AG04686,4686,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,9.71,53.5895,20.2444
 AG04687,4687,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,9.81,43.5128,20.3497
@@ -3909,7 +3909,7 @@ AG04735,4735,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,1
 AG04736,4736,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,20.21,41.2233,20.1464
 AG04737,4737,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,676.4,43.8441,20.0181
 AG04738,4738,J,Jurassic,#2BA6C9,,unit,260.31,45.1488,20.0907
-AG04739,4739,K,Cretaceous,#6DBE45,,unit,5.55,57.3857,19.8875
+AG04739,4739,K,Cretaceous,#097F08,,unit,5.55,57.3857,19.8875
 AG04740,4740,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,20.4,43.6379,20.2153
 AG04741,4741,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,51.39,53.7979,20.0878
 AG04742,4742,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,81.42,41.6301,20.0945
@@ -3923,7 +3923,7 @@ AG04749,4749,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG04750,4750,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,25.06,42.8986,20.1572
 AG04751,4751,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,13.86,53.9584,20.0671
 AG04752,4752,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,193.21,42.8308,20.0609
-AG04753,4753,K,Cretaceous,#6DBE45,,unit,15.09,57.7056,19.8249
+AG04753,4753,K,Cretaceous,#097F08,,unit,15.09,57.7056,19.8249
 AG04754,4754,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,37.65,43.6008,20.1767
 AG04755,4755,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,269.56,42.8624,19.9496
 AG04756,4756,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,5.75,40.4157,20.0817
@@ -3969,7 +3969,7 @@ AG04795,4795,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,9.36,
 AG04797,4797,J,Jurassic,#2BA6C9,,unit,30.63,45.312,20.0951
 AG04798,4798,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,18.34,41.5571,19.998
 AG04799,4799,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,68.56,41.7467,19.9439
-AG04800,4800,K,Cretaceous,#6DBE45,,unit,11.32,57.562,19.6924
+AG04800,4800,K,Cretaceous,#097F08,,unit,11.32,57.562,19.6924
 AG04801,4801,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,11.24,41.6679,19.9915
 AG04802,4802,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,193.87,57.653,19.6112
 AG04803,4803,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,22.55,43.605,20.021
@@ -3986,7 +3986,7 @@ AG04813,4813,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,57.87,44.001
 AG04814,4814,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,219.69,41.841,19.698
 AG04815,4815,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,28.96,54.3193,19.8595
 AG04816,4816,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,14.01,54.5346,19.8499
-AG04817,4817,K,Cretaceous,#6DBE45,,unit,42.14,57.6049,19.6232
+AG04817,4817,K,Cretaceous,#097F08,,unit,42.14,57.6049,19.6232
 AG04818,4818,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,84.81,41.9183,19.9222
 AG04819,4819,Pz,Paleozoic,#9DBF95,,unit,15.16,57.4623,19.6595
 AG04820,4820,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,21.26,54.5888,19.8311
@@ -4176,7 +4176,7 @@ AG05004,5004,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG05005,5005,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,16.23,41.5861,19.2733
 AG05006,5006,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,40.1,42.2582,19.2943
 AG05007,5007,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,2.76,44.9196,19.3872
-AG05008,5008,K,Cretaceous,#6DBE45,,unit,1.96,57.8177,18.9876
+AG05008,5008,K,Cretaceous,#097F08,,unit,1.96,57.8177,18.9876
 AG05009,5009,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,22.69,54.1036,19.1936
 AG05010,5010,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,2.82,40.9509,19.2733
 AG05011,5011,TKi,Cenozoic volcanics,#D9B400,Cenozoic intrusives,unit,23.07,41.3305,19.2496
@@ -4397,9 +4397,9 @@ AG05229,5229,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,150.31,43.93
 AG05230,5230,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,10.71,42.8843,18.7406
 AG05231,5231,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,24.12,51.2408,18.727
 AG05232,5232,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,82.4,42.7714,18.6676
-AG05233,5233,K,Cretaceous,#6DBE45,,unit,28.08,45.9811,18.7755
+AG05233,5233,K,Cretaceous,#097F08,,unit,28.08,45.9811,18.7755
 AG05234,5234,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,1.96,43.5727,18.7684
-AG05235,5235,K,Cretaceous,#6DBE45,,unit,3.0,45.7087,18.7935
+AG05235,5235,K,Cretaceous,#097F08,,unit,3.0,45.7087,18.7935
 AG05236,5236,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,35.65,49.7139,18.7422
 AG05237,5237,J,Jurassic,#2BA6C9,,unit,101.04,45.3995,18.6694
 AG05238,5238,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,68.85,49.778,18.7106
@@ -4411,14 +4411,14 @@ AG05243,5243,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,101.76,41.6
 AG05244,5244,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,47.64,45.9145,18.7303
 AG05245,5245,J,Jurassic,#2BA6C9,,unit,83.41,45.4395,18.6888
 AG05246,5246,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,27.66,46.0047,18.729
-AG05247,5247,K,Cretaceous,#6DBE45,,unit,5.18,46.2385,18.7554
+AG05247,5247,K,Cretaceous,#097F08,,unit,5.18,46.2385,18.7554
 AG05248,5248,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,3.75,42.8959,18.6919
 AG05249,5249,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,8.91,45.769,18.7393
 AG05250,5250,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,10.98,46.1394,18.7415
 AG05251,5251,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,69.16,46.3329,18.7176
 AG05252,5252,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,1808.31,52.8734,18.0459
 AG05253,5253,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,16.88,42.3496,18.6549
-AG05254,5254,K,Cretaceous,#6DBE45,,unit,6.77,45.8741,18.7347
+AG05254,5254,K,Cretaceous,#097F08,,unit,6.77,45.8741,18.7347
 AG05255,5255,J,Jurassic,#2BA6C9,,unit,14.47,45.5067,18.7155
 AG05256,5256,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,27.1,43.897,18.6793
 AG05257,5257,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,38.35,50.1259,18.6627
@@ -4440,8 +4440,8 @@ AG05273,5273,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,11.5,51.0571,18.6321
 AG05274,5274,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,127.35,56.3076,18.3305
 AG05275,5275,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,24.54,42.9273,18.608
 AG05276,5276,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,46.74,50.1988,18.6224
-AG05277,5277,K,Cretaceous,#6DBE45,,unit,15.55,45.8819,18.6862
-AG05278,5278,K,Cretaceous,#6DBE45,,unit,23.57,45.9988,18.6792
+AG05277,5277,K,Cretaceous,#097F08,,unit,15.55,45.8819,18.6862
+AG05278,5278,K,Cretaceous,#097F08,,unit,23.57,45.9988,18.6792
 AG05279,5279,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,28.52,46.0671,18.6631
 AG05280,5280,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,16.54,43.5608,18.6222
 AG05281,5281,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,3.13,42.8925,18.6311
@@ -4451,11 +4451,11 @@ AG05284,5284,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,5174.87,51.2416,17.67
 AG05285,5285,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,35.81,51.5027,18.5781
 AG05286,5286,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,32.76,50.3294,18.6259
 AG05287,5287,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,2570.69,50.7522,17.6328
-AG05288,5288,K,Cretaceous,#6DBE45,,unit,437.49,46.3883,18.4452
+AG05288,5288,K,Cretaceous,#097F08,,unit,437.49,46.3883,18.4452
 AG05289,5289,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,143.78,46.3424,18.5875
 AG05290,5290,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,21.96,46.5198,18.6599
 AG05291,5291,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,10.11,51.1717,18.6096
-AG05292,5292,K,Cretaceous,#6DBE45,,unit,2.22,46.132,18.6755
+AG05292,5292,K,Cretaceous,#097F08,,unit,2.22,46.132,18.6755
 AG05293,5293,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,94.42,50.4135,18.5524
 AG05294,5294,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,8.47,46.9079,18.6638
 AG05295,5295,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,698.91,51.1353,18.3797
@@ -4469,7 +4469,7 @@ AG05303,5303,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG05304,5304,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,36.78,50.9336,18.5573
 AG05305,5305,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,11.53,43.2642,18.5823
 AG05306,5306,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,9.58,51.035,18.5712
-AG05308,5308,K,Cretaceous,#6DBE45,,unit,73.09,46.1475,18.5902
+AG05308,5308,K,Cretaceous,#097F08,,unit,73.09,46.1475,18.5902
 AG05309,5309,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,39.09,50.6456,18.5544
 AG05310,5310,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,8.72,42.8331,18.5492
 AG05311,5311,J,Jurassic,#2BA6C9,,unit,27.85,45.5136,18.5799
@@ -4493,7 +4493,7 @@ AG05328,5328,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG05329,5329,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,97.44,43.3067,18.4097
 AG05330,5330,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,29.07,42.6244,18.4724
 AG05331,5331,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,51.69,50.0341,18.4967
-AG05332,5332,K,Cretaceous,#6DBE45,,unit,26.46,46.1918,18.5416
+AG05332,5332,K,Cretaceous,#097F08,,unit,26.46,46.1918,18.5416
 AG05333,5333,J,Jurassic,#2BA6C9,,unit,9.97,45.5834,18.5446
 AG05334,5334,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,9.45,42.816,18.4911
 AG05335,5335,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,27.15,43.8649,18.497
@@ -4532,7 +4532,7 @@ AG05370,5370,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG05371,5371,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,16.65,42.6901,18.3656
 AG05372,5372,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,331.15,43.7529,18.3224
 AG05373,5373,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,25.48,49.07,18.4044
-AG05374,5374,K,Cretaceous,#6DBE45,,unit,110.44,46.272,18.3902
+AG05374,5374,K,Cretaceous,#097F08,,unit,110.44,46.272,18.3902
 AG05375,5375,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,152.08,50.4406,18.285
 AG05376,5376,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,156.4,44.2346,18.3126
 AG05377,5377,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,9.44,50.1603,18.3869
@@ -4574,7 +4574,7 @@ AG05414,5414,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,6.93,52.9405,18.2003
 AG05415,5415,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,179.92,45.3546,18.1552
 AG05416,5416,J,Jurassic,#2BA6C9,,unit,290.12,45.459,18.1789
 AG05417,5417,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,34.9,49.6201,18.2764
-AG05418,5418,K,Cretaceous,#6DBE45,,unit,24.69,46.3094,18.3123
+AG05418,5418,K,Cretaceous,#097F08,,unit,24.69,46.3094,18.3123
 AG05419,5419,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,23.78,49.7542,18.265
 AG05420,5420,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,15.75,50.1431,18.278
 AG05421,5421,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,159.8,50.851,18.0713
@@ -4768,7 +4768,7 @@ AG05611,5611,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,47.66,52.3211,17.4869
 AG05612,5612,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,78.12,53.6951,17.3875
 AG05613,5613,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,51.46,52.3669,17.4448
 AG05614,5614,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,31.11,45.3209,17.5771
-AG05615,5615,K,Cretaceous,#6DBE45,,unit,10.75,48.5891,17.6116
+AG05615,5615,K,Cretaceous,#097F08,,unit,10.75,48.5891,17.6116
 AG05616,5616,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,32.47,53.9458,17.4179
 AG05617,5617,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,12.78,48.5526,17.6016
 AG05618,5618,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,400.15,44.1029,17.468
@@ -4777,7 +4777,7 @@ AG05620,5620,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,68.15,51.5463,17.468
 AG05621,5621,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,34.27,45.2345,17.5438
 AG05622,5622,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,1087.11,55.081,17.1464
 AG05623,5623,J,Jurassic,#2BA6C9,,unit,59.13,45.9712,17.5581
-AG05624,5624,K,Cretaceous,#6DBE45,,unit,225.46,55.0011,17.1846
+AG05624,5624,K,Cretaceous,#097F08,,unit,225.46,55.0011,17.1846
 AG05625,5625,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,36.21,45.0755,17.5358
 AG05626,5626,P,Paleozoic,#9DBF95,Carboniferous-Permian,unit,13.52,43.8561,17.5385
 AG05627,5627,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,16.11,45.4057,17.5475
@@ -4799,7 +4799,7 @@ AG05642,5642,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG05643,5643,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,14.28,42.8435,17.4629
 AG05644,5644,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,92.1,48.4861,17.4197
 AG05645,5645,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,8.81,43.3527,17.475
-AG05646,5646,K,Cretaceous,#6DBE45,,unit,141.32,47.1747,17.4238
+AG05646,5646,K,Cretaceous,#097F08,,unit,141.32,47.1747,17.4238
 AG05647,5647,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,6.01,46.5685,17.5214
 AG05648,5648,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,83.88,44.3682,17.4439
 AG05649,5649,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,4.91,46.6457,17.5217
@@ -4809,11 +4809,11 @@ AG05652,5652,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,113.96,44.41
 AG05653,5653,TKi,Cenozoic volcanics,#D9B400,Cenozoic intrusives,unit,20.23,42.6037,17.4212
 AG05654,5654,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,5.62,46.0298,17.4956
 AG05655,5655,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,46.02,43.7914,17.4107
-AG05656,5656,K,Cretaceous,#6DBE45,,unit,104.81,48.2803,17.3092
+AG05656,5656,K,Cretaceous,#097F08,,unit,104.81,48.2803,17.3092
 AG05657,5657,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,43.61,51.0039,17.395
 AG05658,5658,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,90.06,48.0647,17.4073
 AG05659,5659,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,97.81,45.5737,17.3525
-AG05660,5660,K,Cretaceous,#6DBE45,,unit,20.42,48.436,17.4425
+AG05660,5660,K,Cretaceous,#097F08,,unit,20.42,48.436,17.4425
 AG05661,5661,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,65.03,42.6268,17.3574
 AG05662,5662,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,5.1,45.9543,17.4669
 AG05663,5663,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,2.85,52.7041,17.3593
@@ -4832,7 +4832,7 @@ AG05675,5675,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,58.32,43.092
 AG05676,5676,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,41.99,44.3303,17.3777
 AG05677,5677,TKi,Cenozoic volcanics,#D9B400,Cenozoic intrusives,unit,7.68,42.6685,17.3511
 AG05678,5678,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,9.81,52.7289,17.2983
-AG05679,5679,K,Cretaceous,#6DBE45,,unit,752.53,48.2183,16.9462
+AG05679,5679,K,Cretaceous,#097F08,,unit,752.53,48.2183,16.9462
 AG05680,5680,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,7.3,52.6902,17.2934
 AG05681,5681,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,34.48,44.0894,17.3415
 AG05682,5682,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,88.86,43.927,17.2832
@@ -4847,12 +4847,12 @@ AG05690,5690,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,25.56,43.946
 AG05691,5691,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,30.09,45.424,17.3183
 AG05692,5692,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,9.73,50.7693,17.3085
 AG05693,5693,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,501.09,43.5064,17.0697
-AG05694,5694,K,Cretaceous,#6DBE45,,unit,20.65,48.2354,17.3423
+AG05694,5694,K,Cretaceous,#097F08,,unit,20.65,48.2354,17.3423
 AG05695,5695,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,13.49,45.0574,17.3427
 AG05696,5696,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,9.98,52.7712,17.2361
 AG05697,5697,TKi,Cenozoic volcanics,#D9B400,Cenozoic intrusives,unit,3.49,42.7028,17.2922
 AG05698,5698,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,23.21,45.4922,17.3124
-AG05699,5699,K,Cretaceous,#6DBE45,,unit,427.31,48.7637,17.0597
+AG05699,5699,K,Cretaceous,#097F08,,unit,427.31,48.7637,17.0597
 AG05700,5700,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,8.75,46.716,17.346
 AG05701,5701,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,3.0,48.2238,17.3408
 AG05702,5702,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,659.37,53.8381,17.0723
@@ -4867,7 +4867,7 @@ AG05710,5710,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG05711,5711,TKi,Cenozoic volcanics,#D9B400,Cenozoic intrusives,unit,93.68,42.846,17.1873
 AG05712,5712,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,18.25,42.706,17.2303
 AG05713,5713,Pz,Paleozoic,#9DBF95,,unit,91.04,54.7171,17.0431
-AG05714,5714,K,Cretaceous,#6DBE45,,unit,326.81,47.1663,17.1545
+AG05714,5714,K,Cretaceous,#097F08,,unit,326.81,47.1663,17.1545
 AG05715,5715,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,95.87,54.3555,17.0665
 AG05716,5716,P,Paleozoic,#9DBF95,Carboniferous-Permian,unit,35.33,44.2305,17.2399
 AG05717,5717,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,26.01,45.6195,17.247
@@ -4893,7 +4893,7 @@ AG05736,5736,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG05737,5737,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,133.61,48.2367,17.1029
 AG05738,5738,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,58.97,46.3584,17.1802
 AG05739,5739,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,7.63,43.431,17.1639
-AG05740,5740,K,Cretaceous,#6DBE45,,unit,58.12,53.8266,17.0142
+AG05740,5740,K,Cretaceous,#097F08,,unit,58.12,53.8266,17.0142
 AG05741,5741,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,11.78,46.6254,17.2129
 AG05742,5742,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,87.86,53.8864,17.0011
 AG05743,5743,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,51.48,45.9722,17.1668
@@ -4904,7 +4904,7 @@ AG05747,5747,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG05748,5748,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,137.06,42.9197,17.0315
 AG05749,5749,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,25.85,46.9853,17.1682
 AG05750,5750,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,12.42,46.4444,17.1573
-AG05751,5751,K,Cretaceous,#6DBE45,,unit,22.4,48.3949,17.1125
+AG05751,5751,K,Cretaceous,#097F08,,unit,22.4,48.3949,17.1125
 AG05752,5752,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,9.2,46.047,17.1334
 AG05753,5753,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,7.44,41.7282,17.0408
 AG05754,5754,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,16.5,43.4467,17.0728
@@ -4914,7 +4914,7 @@ AG05757,5757,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG05758,5758,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,63.27,48.4227,17.0711
 AG05759,5759,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,65.28,50.2842,17.0295
 AG05760,5760,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,14.72,46.9614,17.1118
-AG05761,5761,K,Cretaceous,#6DBE45,,unit,96.3,48.2777,16.9424
+AG05761,5761,K,Cretaceous,#097F08,,unit,96.3,48.2777,16.9424
 AG05762,5762,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,16.25,46.7193,17.0941
 AG05763,5763,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,12.68,46.8024,17.0883
 AG05764,5764,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,191.29,41.8911,16.8789
@@ -4944,7 +4944,7 @@ AG05789,5789,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG05790,5790,P,Paleozoic,#9DBF95,Carboniferous-Permian,unit,6.51,44.3114,16.8913
 AG05791,5791,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,8.43,42.1809,16.8052
 AG05792,5792,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,32.3,43.6776,16.8414
-AG05793,5793,K,Cretaceous,#6DBE45,,unit,127.05,53.3712,16.6913
+AG05793,5793,K,Cretaceous,#097F08,,unit,127.05,53.3712,16.6913
 AG05794,5794,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,34.89,46.7562,16.8793
 AG05795,5795,P,Paleozoic,#9DBF95,Carboniferous-Permian,unit,13.82,44.2572,16.8568
 AG05796,5796,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,15.37,42.4694,16.7836
@@ -4966,11 +4966,11 @@ AG05811,5811,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG05812,5812,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,59.31,48.4073,16.7422
 AG05813,5813,J,Jurassic,#2BA6C9,,unit,122.57,43.1507,16.5365
 AG05814,5814,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,310.41,47.8022,16.6227
-AG05815,5815,K,Cretaceous,#6DBE45,,unit,99.31,43.8345,16.7037
-AG05816,5816,K,Cretaceous,#6DBE45,,unit,125.98,52.5535,16.6007
+AG05815,5815,K,Cretaceous,#097F08,,unit,99.31,43.8345,16.7037
+AG05816,5816,K,Cretaceous,#097F08,,unit,125.98,52.5535,16.6007
 AG05817,5817,J,Jurassic,#2BA6C9,,unit,173.5,43.4765,16.5867
 AG05818,5818,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,13.32,44.0544,16.7036
-AG05820,5820,K,Cretaceous,#6DBE45,,unit,24.09,53.0148,16.5966
+AG05820,5820,K,Cretaceous,#097F08,,unit,24.09,53.0148,16.5966
 AG05821,5821,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,18.97,46.3077,16.7014
 AG05822,5822,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,106.61,52.5808,16.5584
 AG05823,5823,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,3.47,41.8504,16.6201
@@ -4978,7 +4978,7 @@ AG05824,5824,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,8.21,46.224,
 AG05825,5825,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,22.27,42.0199,16.595
 AG05826,5826,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,50.93,46.1247,16.6396
 AG05827,5827,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,6.57,46.1557,16.6805
-AG05828,5828,K,Cretaceous,#6DBE45,,unit,18.23,52.8319,16.5542
+AG05828,5828,K,Cretaceous,#097F08,,unit,18.23,52.8319,16.5542
 AG05829,5829,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,21.86,46.0755,16.6521
 AG05830,5830,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,4.25,41.9042,16.5915
 AG05831,5831,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,25.87,44.1842,16.6211
@@ -4987,7 +4987,7 @@ AG05833,5833,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,7.82,47.7095,16.6598
 AG05834,5834,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,7.74,42.2757,16.5817
 AG05835,5835,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,3.31,46.3547,16.6688
 AG05837,5837,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,5.17,43.2555,16.6108
-AG05838,5838,K,Cretaceous,#6DBE45,,unit,317.1,43.5667,16.5382
+AG05838,5838,K,Cretaceous,#097F08,,unit,317.1,43.5667,16.5382
 AG05839,5839,TKi,Cenozoic volcanics,#D9B400,Cenozoic intrusives,unit,12.95,43.1246,16.5922
 AG05840,5840,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,42.41,49.7574,16.5981
 AG05841,5841,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,10.81,42.3502,16.5647
@@ -5009,9 +5009,9 @@ AG05856,5856,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,5.22,46.3712
 AG05857,5857,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,4.73,46.0982,16.5784
 AG05858,5858,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,11.29,46.0581,16.5701
 AG05859,5859,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,13.03,46.2086,16.5546
-AG05860,5860,K,Cretaceous,#6DBE45,,unit,6.09,47.2235,16.559
+AG05860,5860,K,Cretaceous,#097F08,,unit,6.09,47.2235,16.559
 AG05861,5861,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,26.23,43.5193,16.4961
-AG05862,5862,K,Cretaceous,#6DBE45,,unit,13.19,47.4979,16.5425
+AG05862,5862,K,Cretaceous,#097F08,,unit,13.19,47.4979,16.5425
 AG05863,5863,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,5.29,46.1346,16.5452
 AG05864,5864,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,10.12,46.1748,16.5367
 AG05865,5865,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,6.51,46.3361,16.5329
@@ -5024,12 +5024,12 @@ AG05873,5873,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,4.27,45.537,
 AG05874,5874,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,1.04,42.2392,16.3951
 AG05875,5875,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,129.61,43.7854,16.349
 AG05876,5876,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,4.4,46.3001,16.4653
-AG05877,5877,K,Cretaceous,#6DBE45,,unit,1137.66,47.3981,16.1292
+AG05877,5877,K,Cretaceous,#097F08,,unit,1137.66,47.3981,16.1292
 AG05878,5878,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,133.33,43.8734,16.3652
 AG05879,5879,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,11.19,46.1214,16.4533
 AG05880,5880,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,3.0,45.4921,16.4448
 AG05881,5881,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,3.49,45.409,16.4342
-AG05882,5882,K,Cretaceous,#6DBE45,,unit,9.07,47.3551,16.4345
+AG05882,5882,K,Cretaceous,#097F08,,unit,9.07,47.3551,16.4345
 AG05883,5883,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,1376.15,50.5639,15.8217
 AG05886,5886,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,3.27,45.4295,16.3943
 AG05889,5889,J,Jurassic,#2BA6C9,,unit,72.1,43.2102,16.2707
@@ -5046,25 +5046,25 @@ AG05902,5902,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,1.61,44.047
 AG05904,5904,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,34.76,48.0006,16.3027
 AG05905,5905,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,6.7,46.3153,16.3254
 AG05906,5906,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,2.88,43.9252,16.2959
-AG05907,5907,K,Cretaceous,#6DBE45,,unit,9.25,46.7874,16.3153
+AG05907,5907,K,Cretaceous,#097F08,,unit,9.25,46.7874,16.3153
 AG05909,5909,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,3.05,44.0321,16.2947
 AG05911,5911,J,Jurassic,#2BA6C9,,unit,8.13,43.2711,16.259
 AG05912,5912,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,3.2,46.3859,16.3172
 AG05913,5913,J,Jurassic,#2BA6C9,,unit,3.27,43.2105,16.2492
-AG05914,5914,K,Cretaceous,#6DBE45,,unit,312.12,49.1042,16.0738
+AG05914,5914,K,Cretaceous,#097F08,,unit,312.12,49.1042,16.0738
 AG05915,5915,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,4.66,44.1167,16.2563
 AG05917,5917,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,259.59,48.6658,16.1112
 AG05918,5918,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,7.46,46.488,16.265
 AG05919,5919,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,70.5,48.2838,16.1885
 AG05920,5920,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,407.75,47.9997,16.079
 AG05921,5921,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,181.69,43.6712,16.1897
-AG05922,5922,K,Cretaceous,#6DBE45,,unit,11.22,43.3447,16.2117
+AG05922,5922,K,Cretaceous,#097F08,,unit,11.22,43.3447,16.2117
 AG05923,5923,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,3.84,46.2769,16.2598
 AG05924,5924,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,89.29,51.0712,16.1225
 AG05925,5925,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,3.42,46.331,16.2538
 AG05926,5926,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,4.66,46.3934,16.2521
-AG05928,5928,K,Cretaceous,#6DBE45,,unit,7.89,43.2769,16.1916
-AG05930,5930,K,Cretaceous,#6DBE45,,unit,5.89,47.1897,16.2369
+AG05928,5928,K,Cretaceous,#097F08,,unit,7.89,43.2769,16.1916
+AG05930,5930,K,Cretaceous,#097F08,,unit,5.89,47.1897,16.2369
 AG05931,5931,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,128.28,50.7635,16.1229
 AG05932,5932,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,4.7,46.3003,16.2128
 AG05933,5933,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,3.63,46.3342,16.2077
@@ -5072,32 +5072,32 @@ AG05934,5934,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,7.26,46.5053
 AG05936,5936,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,14.51,50.7936,16.1387
 AG05937,5937,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,131.77,48.2917,16.07
 AG05938,5938,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,396.52,50.0325,15.9341
-AG05939,5939,K,Cretaceous,#6DBE45,,unit,69.78,48.9005,16.1001
+AG05939,5939,K,Cretaceous,#097F08,,unit,69.78,48.9005,16.1001
 AG05940,5940,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,946.99,49.5548,15.8754
 AG05942,5942,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,3.87,42.6934,16.1043
 AG05943,5943,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,56.7,45.08,16.1212
 AG05944,5944,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,73.19,48.8014,16.0657
-AG05945,5945,K,Cretaceous,#6DBE45,,unit,7.25,47.1123,16.16
+AG05945,5945,K,Cretaceous,#097F08,,unit,7.25,47.1123,16.16
 AG05946,5946,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,18494.05,49.1665,15.483
-AG05947,5947,K,Cretaceous,#6DBE45,,unit,3.44,47.1533,16.1501
-AG05948,5948,K,Cretaceous,#6DBE45,,unit,5.92,47.0418,16.1424
-AG05949,5949,K,Cretaceous,#6DBE45,,unit,32.96,47.2521,16.1145
+AG05947,5947,K,Cretaceous,#097F08,,unit,3.44,47.1533,16.1501
+AG05948,5948,K,Cretaceous,#097F08,,unit,5.92,47.0418,16.1424
+AG05949,5949,K,Cretaceous,#097F08,,unit,32.96,47.2521,16.1145
 AG05951,5951,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,10.37,47.2335,16.1194
 AG05952,5952,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,14.32,45.2874,16.1105
-AG05954,5954,K,Cretaceous,#6DBE45,,unit,5.45,48.794,16.0915
+AG05954,5954,K,Cretaceous,#097F08,,unit,5.45,48.794,16.0915
 AG05958,5958,J,Jurassic,#2BA6C9,,unit,28.39,43.2572,15.9998
 AG05959,5959,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,20.6,45.428,16.06
-AG05960,5960,K,Cretaceous,#6DBE45,,unit,3.15,47.2754,16.0704
-AG05961,5961,K,Cretaceous,#6DBE45,,unit,9.56,47.184,16.0508
-AG05962,5962,K,Cretaceous,#6DBE45,,unit,6.29,47.4362,16.058
-AG05963,5963,K,Cretaceous,#6DBE45,,unit,5.18,47.4812,16.0569
-AG05965,5965,K,Cretaceous,#6DBE45,,unit,4.74,47.2899,16.0438
-AG05966,5966,K,Cretaceous,#6DBE45,,unit,12.59,46.8066,16.0416
+AG05960,5960,K,Cretaceous,#097F08,,unit,3.15,47.2754,16.0704
+AG05961,5961,K,Cretaceous,#097F08,,unit,9.56,47.184,16.0508
+AG05962,5962,K,Cretaceous,#097F08,,unit,6.29,47.4362,16.058
+AG05963,5963,K,Cretaceous,#097F08,,unit,5.18,47.4812,16.0569
+AG05965,5965,K,Cretaceous,#097F08,,unit,4.74,47.2899,16.0438
+AG05966,5966,K,Cretaceous,#097F08,,unit,12.59,46.8066,16.0416
 AG05968,5968,J,Jurassic,#2BA6C9,,unit,12.37,45.2336,16.0104
 AG05970,5970,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,63.08,51.2424,15.9525
-AG05971,5971,K,Cretaceous,#6DBE45,,unit,60.01,48.826,15.9534
+AG05971,5971,K,Cretaceous,#097F08,,unit,60.01,48.826,15.9534
 AG05972,5972,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,1092.92,48.882,15.6429
-AG05974,5974,K,Cretaceous,#6DBE45,,unit,7.4,47.2254,16.0109
+AG05974,5974,K,Cretaceous,#097F08,,unit,7.4,47.2254,16.0109
 AG05975,5975,J,Jurassic,#2BA6C9,,unit,4.31,45.6303,15.9894
 AG05976,5976,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,158.69,44.1497,15.8192
 AG05978,5978,J,Jurassic,#2BA6C9,,unit,14.54,45.2881,15.9562
@@ -5107,8 +5107,8 @@ AG05981,5981,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,499.38,51.7548,15.653
 AG05982,5982,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,17.6,46.1071,15.9365
 AG05983,5983,J,Jurassic,#2BA6C9,,unit,260.25,43.6507,15.7811
 AG05984,5984,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,10.37,45.9359,15.9185
-AG05985,5985,K,Cretaceous,#6DBE45,,unit,12.97,46.9701,15.9127
-AG05986,5986,K,Cretaceous,#6DBE45,,unit,178.2,48.5602,15.7922
+AG05985,5985,K,Cretaceous,#097F08,,unit,12.97,46.9701,15.9127
+AG05986,5986,K,Cretaceous,#097F08,,unit,178.2,48.5602,15.7922
 AG05988,5988,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,4.84,46.2733,15.8789
 AG05989,5989,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,3.55,46.3054,15.8819
 AG05990,5990,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,408.13,45.467,15.7042
@@ -5117,18 +5117,18 @@ AG05993,5993,Q,Neogene-Quaternary surficial deposits,#F5EFAA,,unit,18.72,49.014,
 AG05994,5994,J,Jurassic,#2BA6C9,,unit,33.73,43.6021,15.8001
 AG05995,5995,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,11493.23,46.0912,15.3882
 AG05996,5996,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,5.98,47.9373,15.8243
-AG05997,5997,K,Cretaceous,#6DBE45,,unit,731.06,48.4968,15.4196
-AG05998,5998,K,Cretaceous,#6DBE45,,unit,54.65,52.1516,15.6846
+AG05997,5997,K,Cretaceous,#097F08,,unit,731.06,48.4968,15.4196
+AG05998,5998,K,Cretaceous,#097F08,,unit,54.65,52.1516,15.6846
 AG05999,5999,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,18.48,46.3011,15.7833
 AG06000,6000,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,14.32,46.2655,15.8065
 AG06001,6001,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,278.32,48.4101,15.6087
 AG06002,6002,J,Jurassic,#2BA6C9,,unit,2.67,43.6435,15.7718
-AG06003,6003,K,Cretaceous,#6DBE45,,unit,960.36,44.61,15.2828
+AG06003,6003,K,Cretaceous,#097F08,,unit,960.36,44.61,15.2828
 AG06004,6004,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,1.59,44.2731,15.7798
-AG06006,6006,K,Cretaceous,#6DBE45,,unit,637.33,50.9014,15.4852
+AG06006,6006,K,Cretaceous,#097F08,,unit,637.33,50.9014,15.4852
 AG06007,6007,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,5.74,48.7125,15.7627
 AG06009,6009,J,Jurassic,#2BA6C9,,unit,43.05,43.6357,15.7123
-AG06010,6010,K,Cretaceous,#6DBE45,,unit,537.56,48.1205,15.4404
+AG06010,6010,K,Cretaceous,#097F08,,unit,537.56,48.1205,15.4404
 AG06011,6011,J,Jurassic,#2BA6C9,,unit,9.06,43.5349,15.6993
 AG06012,6012,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,172.16,48.0359,15.4982
 AG06013,6013,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,6.94,44.31,15.7011
@@ -5139,7 +5139,7 @@ AG06019,6019,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,47.09,51.2366,15.6185
 AG06020,6020,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,36.97,48.1306,15.6456
 AG06021,6021,J,Jurassic,#2BA6C9,,unit,114.54,43.7332,15.5975
 AG06023,6023,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,813.9,44.2443,15.3353
-AG06024,6024,K,Cretaceous,#6DBE45,,unit,599.01,47.5279,15.4755
+AG06024,6024,K,Cretaceous,#097F08,,unit,599.01,47.5279,15.4755
 AG06025,6025,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,4111.1,48.2605,15.0585
 AG06026,6026,J,Jurassic,#2BA6C9,,unit,40.92,43.6659,15.593
 AG06027,6027,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,99.57,50.5981,15.5254
@@ -5150,32 +5150,32 @@ AG06035,6035,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG06036,6036,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,439.06,48.1011,15.2779
 AG06037,6037,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,3338.53,49.6592,15.317
 AG06038,6038,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,289.54,45.3361,15.4678
-AG06039,6039,K,Cretaceous,#6DBE45,,unit,5.81,51.3991,15.5303
+AG06039,6039,K,Cretaceous,#097F08,,unit,5.81,51.3991,15.5303
 AG06040,6040,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,4.0,42.3846,15.4734
 AG06041,6041,J,Jurassic,#2BA6C9,,unit,149.14,43.4731,15.4465
 AG06042,6042,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,10.74,50.6258,15.5263
 AG06043,6043,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,8332.84,46.5655,14.9617
-AG06044,6044,K,Cretaceous,#6DBE45,,unit,1.96,51.3514,15.5048
+AG06044,6044,K,Cretaceous,#097F08,,unit,1.96,51.3514,15.5048
 AG06045,6045,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,17.31,44.0635,15.5196
 AG06046,6046,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,6.23,42.5043,15.486
 AG06047,6047,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,92.44,44.0913,15.4672
-AG06048,6048,K,Cretaceous,#6DBE45,,unit,45.09,47.077,15.5164
-AG06049,6049,K,Cretaceous,#6DBE45,,unit,38.03,43.2892,15.4788
+AG06048,6048,K,Cretaceous,#097F08,,unit,45.09,47.077,15.5164
+AG06049,6049,K,Cretaceous,#097F08,,unit,38.03,43.2892,15.4788
 AG06050,6050,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,16.04,50.3668,15.4906
 AG06051,6051,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,136.01,47.1777,15.4411
 AG06052,6052,J,Jurassic,#2BA6C9,,unit,23.2,43.5075,15.4698
 AG06053,6053,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,1.15,45.1412,15.5136
-AG06054,6054,K,Cretaceous,#6DBE45,,unit,225.08,43.5913,15.4077
+AG06054,6054,K,Cretaceous,#097F08,,unit,225.08,43.5913,15.4077
 AG06055,6055,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,61.72,44.4112,15.4695
-AG06057,6057,K,Cretaceous,#6DBE45,,unit,29.46,44.1563,15.458
+AG06057,6057,K,Cretaceous,#097F08,,unit,29.46,44.1563,15.458
 AG06058,6058,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,115.92,42.5925,15.3549
 AG06059,6059,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,39.47,47.1513,15.4659
-AG06060,6060,K,Cretaceous,#6DBE45,,unit,51.57,43.4723,15.3953
+AG06060,6060,K,Cretaceous,#097F08,,unit,51.57,43.4723,15.3953
 AG06061,6061,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,2.57,45.2298,15.4765
 AG06062,6062,J,Jurassic,#2BA6C9,,unit,212.6,45.5178,15.3136
 AG06063,6063,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,153.37,50.6116,15.3757
 AG06064,6064,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,4.67,50.7122,15.4131
-AG06066,6066,K,Cretaceous,#6DBE45,,unit,45.01,47.09,15.4107
+AG06066,6066,K,Cretaceous,#097F08,,unit,45.01,47.09,15.4107
 AG06067,6067,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,79.74,51.2045,15.3047
 AG06068,6068,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,1.4,45.1365,15.4025
 AG06069,6069,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,48.82,50.9513,15.3289
@@ -5184,12 +5184,12 @@ AG06071,6071,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,7.48,45.061
 AG06072,6072,J,Jurassic,#2BA6C9,,unit,21.54,43.6548,15.3493
 AG06073,6073,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,1.73,45.1049,15.3914
 AG06075,6075,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,26.8,43.6809,15.338
-AG06076,6076,K,Cretaceous,#6DBE45,,unit,4.12,51.3629,15.3084
+AG06076,6076,K,Cretaceous,#097F08,,unit,4.12,51.3629,15.3084
 AG06077,6077,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,1.7,45.1539,15.3767
 AG06078,6078,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,53.98,48.0258,15.2743
 AG06079,6079,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,6.35,44.577,15.3458
 AG06080,6080,TKi,Cenozoic volcanics,#D9B400,Cenozoic intrusives,unit,77.08,43.5062,15.2559
-AG06081,6081,K,Cretaceous,#6DBE45,,unit,7.08,51.195,15.2853
+AG06081,6081,K,Cretaceous,#097F08,,unit,7.08,51.195,15.2853
 AG06082,6082,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,1.56,45.1338,15.3504
 AG06083,6083,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,6.44,47.4228,15.3423
 AG06084,6084,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,10.25,50.9776,15.2964
@@ -5202,17 +5202,17 @@ AG06091,6091,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,77.92,45.18
 AG06092,6092,J,Jurassic,#2BA6C9,,unit,8.15,45.2631,15.3149
 AG06093,6093,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,6.0,50.8617,15.2696
 AG06094,6094,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,10.42,50.761,15.2658
-AG06095,6095,K,Cretaceous,#6DBE45,,unit,30.11,47.3345,15.2716
+AG06095,6095,K,Cretaceous,#097F08,,unit,30.11,47.3345,15.2716
 AG06096,6096,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,47.5,46.6411,15.2535
-AG06097,6097,K,Cretaceous,#6DBE45,,unit,21.69,46.7708,15.2848
-AG06098,6098,K,Cretaceous,#6DBE45,,unit,34.34,46.9593,15.2859
+AG06097,6097,K,Cretaceous,#097F08,,unit,21.69,46.7708,15.2848
+AG06098,6098,K,Cretaceous,#097F08,,unit,34.34,46.9593,15.2859
 AG06099,6099,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,2.27,50.9568,15.2559
-AG06100,6100,K,Cretaceous,#6DBE45,,unit,35.13,50.6852,15.2347
+AG06100,6100,K,Cretaceous,#097F08,,unit,35.13,50.6852,15.2347
 AG06101,6101,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,2.32,51.0142,15.239
 AG06102,6102,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,8.29,46.9858,15.2884
 AG06103,6103,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,33.09,50.8005,15.2088
-AG06104,6104,K,Cretaceous,#6DBE45,,unit,406.59,47.0682,14.9158
-AG06105,6105,K,Cretaceous,#6DBE45,,unit,42.9,47.2851,15.2193
+AG06104,6104,K,Cretaceous,#097F08,,unit,406.59,47.0682,14.9158
+AG06105,6105,K,Cretaceous,#097F08,,unit,42.9,47.2851,15.2193
 AG06106,6106,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,9.51,50.108,15.2358
 AG06107,6107,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,126.4,51.1624,15.1822
 AG06108,6108,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,2.52,44.6061,15.2545
@@ -5225,7 +5225,7 @@ AG06115,6115,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,2.05,50.4393,15.2159
 AG06116,6116,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,5.28,50.5086,15.2098
 AG06117,6117,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,35.11,50.3563,15.1816
 AG06118,6118,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,4.54,50.9762,15.1898
-AG06119,6119,K,Cretaceous,#6DBE45,,unit,8.29,47.0341,15.2393
+AG06119,6119,K,Cretaceous,#097F08,,unit,8.29,47.0341,15.2393
 AG06120,6120,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,5.51,44.7086,15.2173
 AG06121,6121,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,5.44,50.5086,15.1964
 AG06122,6122,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,93.9,50.969,15.1482
@@ -5234,7 +5234,7 @@ AG06125,6125,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,4.2,50.3159,15.1534
 AG06128,6128,TKi,Cenozoic volcanics,#D9B400,Cenozoic intrusives,unit,8.93,43.4986,15.1251
 AG06129,6129,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,3.94,50.0996,15.1485
 AG06130,6130,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,44.22,50.7053,15.102
-AG06131,6131,K,Cretaceous,#6DBE45,,unit,621.18,49.5508,15.0479
+AG06131,6131,K,Cretaceous,#097F08,,unit,621.18,49.5508,15.0479
 AG06132,6132,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,5.76,50.4677,15.1369
 AG06133,6133,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,19.26,50.8066,15.106
 AG06134,6134,TKi,Cenozoic volcanics,#D9B400,Cenozoic intrusives,unit,6.43,43.3563,15.1118
@@ -5250,13 +5250,13 @@ AG06146,6146,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,5
 AG06147,6147,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,11.55,46.5399,15.054
 AG06148,6148,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,1093.51,48.0552,14.8585
 AG06149,6149,PzpC,Precambrian basement (Arabian Shield),#E8456B,Paleozoic-Precambrian,unit,11.31,45.5721,15.0316
-AG06150,6150,TK,Cretaceous,#6DBE45,Cretaceous-Paleogene,unit,9.45,43.4012,15.0015
+AG06150,6150,TK,Cretaceous,#097F08,Cretaceous-Paleogene,unit,9.45,43.4012,15.0015
 AG06151,6151,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,20.79,49.475,15.0085
 AG06152,6152,PzpC,Precambrian basement (Arabian Shield),#E8456B,Paleozoic-Precambrian,unit,529.92,45.6238,14.8434
 AG06153,6153,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,137.56,45.5058,14.9235
 AG06154,6154,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,39.02,49.3904,14.9875
 AG06155,6155,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,14.71,50.3311,14.9773
-AG06156,6156,K,Cretaceous,#6DBE45,,unit,13.11,43.41,14.9712
+AG06156,6156,K,Cretaceous,#097F08,,unit,13.11,43.41,14.9712
 AG06157,6157,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,69.0,45.666,14.988
 AG06158,6158,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,1337.61,49.3779,14.6931
 AG06159,6159,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,481.92,49.8573,14.8898
@@ -5267,11 +5267,11 @@ AG06163,6163,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,10.03,46.082
 AG06164,6164,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,26.95,49.5501,14.9522
 AG06165,6165,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,15.44,45.829,14.9732
 AG06166,6166,J,Jurassic,#2BA6C9,,unit,12.63,43.4238,14.9268
-AG06167,6167,K,Cretaceous,#6DBE45,,unit,6.73,46.8099,14.9785
-AG06168,6168,K,Cretaceous,#6DBE45,,unit,37.79,49.5734,14.9358
+AG06167,6167,K,Cretaceous,#097F08,,unit,6.73,46.8099,14.9785
+AG06168,6168,K,Cretaceous,#097F08,,unit,37.79,49.5734,14.9358
 AG06169,6169,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,295.99,47.0472,14.8632
 AG06170,6170,PzpC,Precambrian basement (Arabian Shield),#E8456B,Paleozoic-Precambrian,unit,32.04,45.8337,14.9354
-AG06171,6171,TK,Cretaceous,#6DBE45,Cretaceous-Paleogene,unit,51.11,43.5634,14.8832
+AG06171,6171,TK,Cretaceous,#097F08,Cretaceous-Paleogene,unit,51.11,43.5634,14.8832
 AG06172,6172,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,53.51,49.5931,14.8981
 AG06173,6173,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,52.47,43.5249,14.8604
 AG06174,6174,J,Jurassic,#2BA6C9,,unit,4.59,43.2939,14.9042
@@ -5280,12 +5280,12 @@ AG06176,6176,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,36.9,49.0258,14.9263
 AG06177,6177,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,37.14,49.4374,14.9198
 AG06178,6178,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,64.11,49.4882,14.8955
 AG06179,6179,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,68.54,45.7917,14.8641
-AG06180,6180,K,Cretaceous,#6DBE45,,unit,347.15,48.8944,14.8265
-AG06181,6181,K,Cretaceous,#6DBE45,,unit,21.84,43.5043,14.8284
-AG06182,6182,K,Cretaceous,#6DBE45,,unit,7.82,46.7475,14.9267
-AG06183,6183,K,Cretaceous,#6DBE45,,unit,4.46,49.1196,14.8989
+AG06180,6180,K,Cretaceous,#097F08,,unit,347.15,48.8944,14.8265
+AG06181,6181,K,Cretaceous,#097F08,,unit,21.84,43.5043,14.8284
+AG06182,6182,K,Cretaceous,#097F08,,unit,7.82,46.7475,14.9267
+AG06183,6183,K,Cretaceous,#097F08,,unit,4.46,49.1196,14.8989
 AG06184,6184,PzpC,Precambrian basement (Arabian Shield),#E8456B,Paleozoic-Precambrian,unit,445.11,46.2461,14.8087
-AG06185,6185,K,Cretaceous,#6DBE45,,unit,7.57,49.1683,14.8916
+AG06185,6185,K,Cretaceous,#097F08,,unit,7.57,49.1683,14.8916
 AG06186,6186,J,Jurassic,#2BA6C9,,unit,41.58,43.4768,14.8282
 AG06187,6187,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,424.05,43.8222,14.7461
 AG06188,6188,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,24.07,45.7618,14.861
@@ -5296,88 +5296,88 @@ AG06192,6192,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,3.92,44.702
 AG06193,6193,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,46.97,43.4604,14.7942
 AG06194,6194,J,Jurassic,#2BA6C9,,unit,21.96,43.6226,14.7936
 AG06195,6195,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,107.95,45.9438,14.7625
-AG06196,6196,K,Cretaceous,#6DBE45,,unit,12.86,43.6005,14.7937
-AG06197,6197,K,Cretaceous,#6DBE45,,unit,28.83,49.3518,14.8404
-AG06198,6198,K,Cretaceous,#6DBE45,,unit,75.32,47.7588,14.796
+AG06196,6196,K,Cretaceous,#097F08,,unit,12.86,43.6005,14.7937
+AG06197,6197,K,Cretaceous,#097F08,,unit,28.83,49.3518,14.8404
+AG06198,6198,K,Cretaceous,#097F08,,unit,75.32,47.7588,14.796
 AG06199,6199,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,33.57,46.1301,14.7957
 AG06200,6200,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,113.5,46.9434,14.6459
-AG06201,6201,K,Cretaceous,#6DBE45,,unit,5.11,46.8206,14.8462
+AG06201,6201,K,Cretaceous,#097F08,,unit,5.11,46.8206,14.8462
 AG06202,6202,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,12.9,46.3697,14.8297
 AG06203,6203,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,1028.47,47.7341,14.6456
 AG06204,6204,J,Jurassic,#2BA6C9,,unit,54.97,43.9687,14.7274
-AG06205,6205,K,Cretaceous,#6DBE45,,unit,191.56,48.1982,14.7269
+AG06205,6205,K,Cretaceous,#097F08,,unit,191.56,48.1982,14.7269
 AG06206,6206,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,16.34,47.6441,14.8064
-AG06207,6207,K,Cretaceous,#6DBE45,,unit,16.78,43.9899,14.7541
-AG06208,6208,TK,Cretaceous,#6DBE45,Cretaceous-Paleogene,unit,5.91,44.973,14.7847
+AG06207,6207,K,Cretaceous,#097F08,,unit,16.78,43.9899,14.7541
+AG06208,6208,TK,Cretaceous,#097F08,Cretaceous-Paleogene,unit,5.91,44.973,14.7847
 AG06209,6209,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,6.02,45.523,14.783
-AG06210,6210,K,Cretaceous,#6DBE45,,unit,15.23,48.8403,14.7696
+AG06210,6210,K,Cretaceous,#097F08,,unit,15.23,48.8403,14.7696
 AG06211,6211,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,174.97,46.0711,14.7243
-AG06212,6212,K,Cretaceous,#6DBE45,,unit,21.27,48.9699,14.7566
+AG06212,6212,K,Cretaceous,#097F08,,unit,21.27,48.9699,14.7566
 AG06213,6213,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,7.46,48.4505,14.761
-AG06214,6214,TK,Cretaceous,#6DBE45,Cretaceous-Paleogene,unit,3.0,45.0264,14.7576
+AG06214,6214,TK,Cretaceous,#097F08,Cretaceous-Paleogene,unit,3.0,45.0264,14.7576
 AG06215,6215,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,44.11,46.3847,14.7467
 AG06216,6216,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,84.69,48.2005,14.6947
-AG06217,6217,K,Cretaceous,#6DBE45,,unit,31.63,48.448,14.7082
-AG06218,6218,K,Cretaceous,#6DBE45,,unit,4.93,48.7801,14.7561
+AG06217,6217,K,Cretaceous,#097F08,,unit,31.63,48.448,14.7082
+AG06218,6218,K,Cretaceous,#097F08,,unit,4.93,48.7801,14.7561
 AG06219,6219,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,24.48,47.719,14.7246
 AG06220,6220,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,90.68,45.7789,14.6734
 AG06221,6221,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,461.36,47.1916,14.6105
 AG06222,6222,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,4.79,46.5858,14.7441
 AG06223,6223,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,105.64,48.7779,14.6953
 AG06224,6224,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,60.79,49.0197,14.6929
-AG06225,6225,K,Cretaceous,#6DBE45,,unit,3.45,48.9885,14.7267
-AG06226,6226,K,Cretaceous,#6DBE45,,unit,14.78,47.0409,14.7248
+AG06225,6225,K,Cretaceous,#097F08,,unit,3.45,48.9885,14.7267
+AG06226,6226,K,Cretaceous,#097F08,,unit,14.78,47.0409,14.7248
 AG06227,6227,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,10.23,46.5467,14.7297
-AG06228,6228,K,Cretaceous,#6DBE45,,unit,224.3,48.984,14.6417
+AG06228,6228,K,Cretaceous,#097F08,,unit,224.3,48.984,14.6417
 AG06229,6229,PzpC,Precambrian basement (Arabian Shield),#E8456B,Paleozoic-Precambrian,unit,6.35,45.7276,14.7027
-AG06230,6230,K,Cretaceous,#6DBE45,,unit,29.75,48.1663,14.6779
+AG06230,6230,K,Cretaceous,#097F08,,unit,29.75,48.1663,14.6779
 AG06231,6231,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,101.18,46.4252,14.6461
-AG06232,6232,K,Cretaceous,#6DBE45,,unit,37.64,47.9457,14.6762
-AG06233,6233,K,Cretaceous,#6DBE45,,unit,42.71,48.5687,14.6627
-AG06234,6234,K,Cretaceous,#6DBE45,,unit,5.47,48.9607,14.6879
+AG06232,6232,K,Cretaceous,#097F08,,unit,37.64,47.9457,14.6762
+AG06233,6233,K,Cretaceous,#097F08,,unit,42.71,48.5687,14.6627
+AG06234,6234,K,Cretaceous,#097F08,,unit,5.47,48.9607,14.6879
 AG06235,6235,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,22.51,46.8061,14.679
 AG06236,6236,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,10.93,47.6795,14.6778
 AG06237,6237,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,67.73,47.5779,14.6514
 AG06238,6238,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,28.87,49.0826,14.6561
-AG06239,6239,K,Cretaceous,#6DBE45,,unit,1816.82,47.1997,14.4055
+AG06239,6239,K,Cretaceous,#097F08,,unit,1816.82,47.1997,14.4055
 AG06240,6240,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,34.79,48.1459,14.6503
 AG06241,6241,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,248.99,47.8021,14.5826
 AG06242,6242,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,56.04,48.7336,14.6473
 AG06243,6243,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,56.81,48.0481,14.6304
 AG06244,6244,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,213.41,47.4626,14.585
 AG06245,6245,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,22.28,45.6998,14.6057
-AG06246,6246,K,Cretaceous,#6DBE45,,unit,17.78,47.6398,14.6471
+AG06246,6246,K,Cretaceous,#097F08,,unit,17.78,47.6398,14.6471
 AG06247,6247,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,13.15,46.6467,14.6573
-AG06248,6248,K,Cretaceous,#6DBE45,,unit,101.48,48.0301,14.5692
+AG06248,6248,K,Cretaceous,#097F08,,unit,101.48,48.0301,14.5692
 AG06249,6249,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,18.6,49.178,14.6145
-AG06250,6250,K,Cretaceous,#6DBE45,,unit,5.4,47.0779,14.6477
+AG06250,6250,K,Cretaceous,#097F08,,unit,5.4,47.0779,14.6477
 AG06251,6251,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,15.38,46.6018,14.6333
-AG06252,6252,K,Cretaceous,#6DBE45,,unit,141.93,48.7997,14.5426
+AG06252,6252,K,Cretaceous,#097F08,,unit,141.93,48.7997,14.5426
 AG06253,6253,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,56.46,46.739,14.5881
 AG06254,6254,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,39.53,47.666,14.5952
 AG06255,6255,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,227.63,48.6281,14.546
 AG06256,6256,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,10.23,48.1509,14.6014
-AG06257,6257,K,Cretaceous,#6DBE45,,unit,7.71,47.1148,14.6128
+AG06257,6257,K,Cretaceous,#097F08,,unit,7.71,47.1148,14.6128
 AG06258,6258,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,3.38,46.5173,14.6087
 AG06259,6259,J,Jurassic,#2BA6C9,,unit,4.56,45.0425,14.591
 AG06260,6260,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,44.28,48.3616,14.5629
 AG06261,6261,PzpC,Precambrian basement (Arabian Shield),#E8456B,Paleozoic-Precambrian,unit,10.09,45.7037,14.5796
-AG06262,6262,K,Cretaceous,#6DBE45,,unit,30.15,48.5471,14.5833
-AG06263,6263,K,Cretaceous,#6DBE45,,unit,27.2,47.9006,14.5674
+AG06262,6262,K,Cretaceous,#097F08,,unit,30.15,48.5471,14.5833
+AG06263,6263,K,Cretaceous,#097F08,,unit,27.2,47.9006,14.5674
 AG06264,6264,PzpC,Precambrian basement (Arabian Shield),#E8456B,Paleozoic-Precambrian,unit,7.2,49.16,14.5708
 AG06265,6265,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,18.93,49.0274,14.5634
 AG06266,6266,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,64.25,45.0695,14.5373
 AG06267,6267,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,64.5,49.0963,14.5519
-AG06268,6268,K,Cretaceous,#6DBE45,,unit,614.18,44.902,14.2405
-AG06269,6269,K,Cretaceous,#6DBE45,,unit,13.69,48.9587,14.567
+AG06268,6268,K,Cretaceous,#097F08,,unit,614.18,44.902,14.2405
+AG06269,6269,K,Cretaceous,#097F08,,unit,13.69,48.9587,14.567
 AG06270,6270,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,58.68,47.736,14.544
 AG06271,6271,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,7.45,48.1799,14.5723
-AG06272,6272,K,Cretaceous,#6DBE45,,unit,2.0,49.0141,14.5673
+AG06272,6272,K,Cretaceous,#097F08,,unit,2.0,49.0141,14.5673
 AG06273,6273,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,30.45,48.928,14.5455
 AG06274,6274,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,352.51,44.7792,14.5113
 AG06275,6275,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,9.86,48.888,14.5428
 AG06276,6276,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,11.55,48.2234,14.5432
-AG06277,6277,K,Cretaceous,#6DBE45,,unit,10.52,48.418,14.5445
+AG06277,6277,K,Cretaceous,#097F08,,unit,10.52,48.418,14.5445
 AG06278,6278,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,40.98,48.451,14.5306
 AG06279,6279,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,177.04,47.8284,14.481
 AG06280,6280,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,88.22,46.6054,14.4989
@@ -5390,10 +5390,10 @@ AG06286,6286,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,107.42,48.9559,14.448
 AG06287,6287,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,67.64,47.275,14.4624
 AG06288,6288,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,92.03,47.6824,14.4662
 AG06289,6289,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,31.9,46.5054,14.4774
-AG06290,6290,K,Cretaceous,#6DBE45,,unit,35.85,46.9441,14.4323
+AG06290,6290,K,Cretaceous,#097F08,,unit,35.85,46.9441,14.4323
 AG06291,6291,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,2.05,49.0566,14.489
 AG06292,6292,J,Jurassic,#2BA6C9,,unit,187.26,44.9517,14.221
-AG06293,6293,K,Cretaceous,#6DBE45,,unit,682.33,48.5622,14.3044
+AG06293,6293,K,Cretaceous,#097F08,,unit,682.33,48.5622,14.3044
 AG06294,6294,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,126.43,46.2283,14.427
 AG06295,6295,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,85.34,48.3304,14.4497
 AG06296,6296,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,1045.23,46.5655,14.3413
@@ -5406,7 +5406,7 @@ AG06302,6302,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,25.78,48.6437,14.4147
 AG06303,6303,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,67.65,46.9868,14.4054
 AG06304,6304,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,78.4,46.9312,14.3851
 AG06305,6305,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,45.93,48.3659,14.4191
-AG06306,6306,K,Cretaceous,#6DBE45,,unit,116.25,48.8555,14.3656
+AG06306,6306,K,Cretaceous,#097F08,,unit,116.25,48.8555,14.3656
 AG06307,6307,Pz,Paleozoic,#9DBF95,,unit,171.43,48.0034,14.3091
 AG06308,6308,Pz,Paleozoic,#9DBF95,,unit,98.11,48.7042,14.3432
 AG06309,6309,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,25.35,47.4011,14.4157
@@ -5419,7 +5419,7 @@ AG06315,6315,PzpC,Precambrian basement (Arabian Shield),#E8456B,Paleozoic-Precam
 AG06316,6316,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,4.55,47.3787,14.4172
 AG06317,6317,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,9.17,48.8461,14.3888
 AG06318,6318,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,122.44,47.9697,14.355
-AG06319,6319,K,Cretaceous,#6DBE45,,unit,2.19,48.8583,14.3915
+AG06319,6319,K,Cretaceous,#097F08,,unit,2.19,48.8583,14.3915
 AG06320,6320,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,32.74,48.5436,14.3545
 AG06321,6321,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,17.14,48.4385,14.3693
 AG06322,6322,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,20.97,48.3908,14.3731
@@ -5427,11 +5427,11 @@ AG06323,6323,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,14.1,48.9247,14.3537
 AG06324,6324,PzpC,Precambrian basement (Arabian Shield),#E8456B,Paleozoic-Precambrian,unit,120.72,46.8799,14.3255
 AG06325,6325,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,19.51,47.5574,14.3654
 AG06326,6326,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,4.0,48.5267,14.3538
-AG06327,6327,K,Cretaceous,#6DBE45,,unit,1.63,48.9114,14.3537
+AG06327,6327,K,Cretaceous,#097F08,,unit,1.63,48.9114,14.3537
 AG06328,6328,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,10.95,48.4283,14.3494
 AG06329,6329,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,110.51,47.2163,14.3205
 AG06330,6330,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,13.71,47.3783,14.3514
-AG06331,6331,K,Cretaceous,#6DBE45,,unit,36.36,48.0779,14.3443
+AG06331,6331,K,Cretaceous,#097F08,,unit,36.36,48.0779,14.3443
 AG06332,6332,J,Jurassic,#2BA6C9,,unit,267.49,48.2485,14.2846
 AG06333,6333,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,18.54,48.4553,14.3409
 AG06334,6334,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,14.5,48.6272,14.3268
@@ -5442,12 +5442,12 @@ AG06338,6338,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG06339,6339,PzpC,Precambrian basement (Arabian Shield),#E8456B,Paleozoic-Precambrian,unit,5.02,46.0821,14.3204
 AG06340,6340,J,Jurassic,#2BA6C9,,unit,12.59,48.3629,14.3144
 AG06341,6341,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,3.3,47.2509,14.3032
-AG06342,6342,K,Cretaceous,#6DBE45,,unit,4.43,48.8034,14.2923
+AG06342,6342,K,Cretaceous,#097F08,,unit,4.43,48.8034,14.2923
 AG06343,6343,J,Jurassic,#2BA6C9,,unit,10.19,48.4592,14.2836
-AG06344,6344,K,Cretaceous,#6DBE45,,unit,10.69,48.7683,14.2665
+AG06344,6344,K,Cretaceous,#097F08,,unit,10.69,48.7683,14.2665
 AG06345,6345,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,27.68,48.756,14.2514
 AG06346,6346,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,234.06,48.3205,14.2098
-AG06347,6347,K,Cretaceous,#6DBE45,,unit,22.29,48.8798,14.247
+AG06347,6347,K,Cretaceous,#097F08,,unit,22.29,48.8798,14.247
 AG06348,6348,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,17.92,46.4917,14.2656
 AG06349,6349,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,40.69,44.4324,14.2356
 AG06350,6350,PzpC,Precambrian basement (Arabian Shield),#E8456B,Paleozoic-Precambrian,unit,8.66,45.9859,14.2647
@@ -5465,7 +5465,7 @@ AG06361,6361,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,142.08,48.68
 AG06362,6362,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,68.79,48.551,14.1588
 AG06363,6363,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,67.2,47.6468,14.1615
 AG06364,6364,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,3.52,48.4534,14.2079
-AG06365,6365,K,Cretaceous,#6DBE45,,unit,96.58,48.487,14.1482
+AG06365,6365,K,Cretaceous,#097F08,,unit,96.58,48.487,14.1482
 AG06366,6366,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,4.8,46.3226,14.2101
 AG06367,6367,J,Jurassic,#2BA6C9,,unit,16.47,48.1623,14.1922
 AG06368,6368,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,49.53,47.691,14.16
@@ -5486,7 +5486,7 @@ AG06382,6382,J,Jurassic,#2BA6C9,,unit,17.08,47.1043,14.1164
 AG06383,6383,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,27.01,43.6441,14.0371
 AG06384,6384,J,Jurassic,#2BA6C9,,unit,356.53,47.5737,14.0191
 AG06385,6385,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,10.71,47.1731,14.1039
-AG06386,6386,K,Cretaceous,#6DBE45,,unit,139.16,47.675,14.0439
+AG06386,6386,K,Cretaceous,#097F08,,unit,139.16,47.675,14.0439
 AG06387,6387,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,124.38,42.7459,13.9775
 AG06388,6388,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,11.82,46.4687,14.1109
 AG06389,6389,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,68.2,46.8618,14.0688
@@ -5494,10 +5494,10 @@ AG06390,6390,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,9.87,48.503
 AG06391,6391,PzpC,Precambrian basement (Arabian Shield),#E8456B,Paleozoic-Precambrian,unit,7.41,45.9522,14.0413
 AG06392,6392,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,3.42,47.3107,14.0421
 AG06393,6393,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,30.6,44.0245,13.9492
-AG06394,6394,K,Cretaceous,#6DBE45,,unit,30.8,44.0144,13.9251
+AG06394,6394,K,Cretaceous,#097F08,,unit,30.8,44.0144,13.9251
 AG06395,6395,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,62.55,47.0547,14.005
 AG06396,6396,J,Jurassic,#2BA6C9,,unit,67.97,47.1207,13.9897
-AG06397,6397,K,Cretaceous,#6DBE45,,unit,131.15,47.5254,13.9375
+AG06397,6397,K,Cretaceous,#097F08,,unit,131.15,47.5254,13.9375
 AG06398,6398,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,13.75,44.1883,13.9528
 AG06399,6399,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,73.74,47.6449,13.9424
 AG06400,6400,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,21.86,43.6752,13.8784
@@ -5508,8 +5508,8 @@ AG06404,6404,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,34.2,45.3658
 AG06405,6405,PzpC,Precambrian basement (Arabian Shield),#E8456B,Paleozoic-Precambrian,unit,9.67,45.5475,13.9286
 AG06406,6406,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,14.98,45.2631,13.9367
 AG06407,6407,PzpC,Precambrian basement (Arabian Shield),#E8456B,Paleozoic-Precambrian,unit,16.94,47.2195,13.9309
-AG06408,6408,K,Cretaceous,#6DBE45,,unit,51.56,44.0159,13.8279
-AG06409,6409,TK,Cretaceous,#6DBE45,Cretaceous-Paleogene,unit,35.79,44.0327,13.8528
+AG06408,6408,K,Cretaceous,#097F08,,unit,51.56,44.0159,13.8279
+AG06409,6409,TK,Cretaceous,#097F08,Cretaceous-Paleogene,unit,35.79,44.0327,13.8528
 AG06410,6410,J,Jurassic,#2BA6C9,,unit,56.41,43.9936,13.8215
 AG06411,6411,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,112.82,43.9623,13.811
 AG06412,6412,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,20.24,45.9898,13.9265
@@ -5518,18 +5518,18 @@ AG06414,6414,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG06415,6415,J,Jurassic,#2BA6C9,,unit,12.34,45.3344,13.9081
 AG06416,6416,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,81.98,43.8765,13.8099
 AG06417,6417,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,10.94,46.9478,13.915
-AG06418,6418,K,Cretaceous,#6DBE45,,unit,35.7,43.8301,13.7962
-AG06419,6419,K,Cretaceous,#6DBE45,,unit,275.33,44.8654,13.707
+AG06418,6418,K,Cretaceous,#097F08,,unit,35.7,43.8301,13.7962
+AG06419,6419,K,Cretaceous,#097F08,,unit,275.33,44.8654,13.707
 AG06420,6420,J,Jurassic,#2BA6C9,,unit,28.75,43.8194,13.79
 AG06421,6421,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,135.1,44.6236,13.8164
-AG06422,6422,K,Cretaceous,#6DBE45,,unit,43.55,43.8116,13.7519
+AG06422,6422,K,Cretaceous,#097F08,,unit,43.55,43.8116,13.7519
 AG06423,6423,J,Jurassic,#2BA6C9,,unit,97.4,43.7764,13.7663
 AG06424,6424,PzpC,Precambrian basement (Arabian Shield),#E8456B,Paleozoic-Precambrian,unit,21.98,46.0405,13.8935
-AG06425,6425,K,Cretaceous,#6DBE45,,unit,27.18,43.7375,13.7864
+AG06425,6425,K,Cretaceous,#097F08,,unit,27.18,43.7375,13.7864
 AG06426,6426,J,Jurassic,#2BA6C9,,unit,4.82,46.5791,13.8882
 AG06427,6427,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,13.03,47.0922,13.8696
 AG06428,6428,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,77.51,47.2527,13.8234
-AG06429,6429,K,Cretaceous,#6DBE45,,unit,8.19,44.0572,13.8184
+AG06429,6429,K,Cretaceous,#097F08,,unit,8.19,44.0572,13.8184
 AG06430,6430,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,35.62,46.1221,13.8364
 AG06431,6431,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,55.79,46.5424,13.819
 AG06432,6432,J,Jurassic,#2BA6C9,,unit,12.81,43.9028,13.7689
@@ -5558,17 +5558,17 @@ AG06454,6454,J,Jurassic,#2BA6C9,,unit,46.58,46.9246,13.6171
 AG06455,6455,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,57.23,44.9559,13.5447
 AG06456,6456,J,Jurassic,#2BA6C9,,unit,7.66,45.9743,13.6077
 AG06457,6457,J,Jurassic,#2BA6C9,,unit,74.79,43.7856,13.4099
-AG06458,6458,K,Cretaceous,#6DBE45,,unit,83.82,43.8497,13.4501
+AG06458,6458,K,Cretaceous,#097F08,,unit,83.82,43.8497,13.4501
 AG06459,6459,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,12.2,45.8522,13.5568
 AG06460,6460,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,521.35,45.6785,13.4298
 AG06461,6461,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,7.59,44.0393,13.5108
 AG06462,6462,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,209.68,44.8716,13.3946
-AG06463,6463,K,Cretaceous,#6DBE45,,unit,45.58,43.805,13.4047
+AG06463,6463,K,Cretaceous,#097F08,,unit,45.58,43.805,13.4047
 AG06464,6464,J,Jurassic,#2BA6C9,,unit,10.87,45.4774,13.5224
 AG06465,6465,J,Jurassic,#2BA6C9,,unit,62.91,45.4509,13.4795
 AG06466,6466,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,47.97,44.6575,13.4068
 AG06467,6467,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,55.35,46.2375,13.4739
-AG06468,6468,K,Cretaceous,#6DBE45,,unit,467.17,44.0033,13.2489
+AG06468,6468,K,Cretaceous,#097F08,,unit,467.17,44.0033,13.2489
 AG06469,6469,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,111.39,46.237,13.4467
 AG06470,6470,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,17.12,46.5561,13.4611
 AG06471,6471,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,862.08,45.1428,13.255
@@ -5584,7 +5584,7 @@ AG06480,6480,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,32.2,44.5549
 AG06481,6481,J,Jurassic,#2BA6C9,,unit,235.58,45.1098,13.3572
 AG06482,6482,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,320.03,45.5846,13.3211
 AG06483,6483,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,837.42,44.5796,13.2218
-AG06484,6484,K,Cretaceous,#6DBE45,,unit,60.43,44.7543,13.3466
+AG06484,6484,K,Cretaceous,#097F08,,unit,60.43,44.7543,13.3466
 AG06485,6485,PzpC,Precambrian basement (Arabian Shield),#E8456B,Paleozoic-Precambrian,unit,10.11,44.7748,13.3693
 AG06486,6486,J,Jurassic,#2BA6C9,,unit,80.52,43.9283,13.2611
 AG06487,6487,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,57.68,45.1695,13.3349
@@ -5596,14 +5596,14 @@ AG06492,6492,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,57.75,44.526
 AG06493,6493,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,16.99,44.9057,13.2641
 AG06494,6494,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,2226.18,44.7981,13.0589
 AG06495,6495,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,19.09,45.2733,13.2597
-AG06496,6496,K,Cretaceous,#6DBE45,,unit,13.65,45.0025,13.2606
+AG06496,6496,K,Cretaceous,#097F08,,unit,13.65,45.0025,13.2606
 AG06497,6497,PzpC,Precambrian basement (Arabian Shield),#E8456B,Paleozoic-Precambrian,unit,7.31,44.5639,13.2549
 AG06498,6498,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,130.38,44.4155,13.0972
 AG06499,6499,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,129.01,44.3011,13.1092
-AG06500,6500,K,Cretaceous,#6DBE45,,unit,26.66,43.7553,13.0479
-AG06501,6501,K,Cretaceous,#6DBE45,,unit,119.63,44.2859,13.033
-AG06503,6503,TK,Cretaceous,#6DBE45,Cretaceous-Paleogene,unit,65.8,43.4991,12.9835
-AG06504,6504,TK,Cretaceous,#6DBE45,Cretaceous-Paleogene,unit,13.02,44.2573,12.9552
+AG06500,6500,K,Cretaceous,#097F08,,unit,26.66,43.7553,13.0479
+AG06501,6501,K,Cretaceous,#097F08,,unit,119.63,44.2859,13.033
+AG06503,6503,TK,Cretaceous,#097F08,Cretaceous-Paleogene,unit,65.8,43.4991,12.9835
+AG06504,6504,TK,Cretaceous,#097F08,Cretaceous-Paleogene,unit,13.02,44.2573,12.9552
 AG06505,6505,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,234.44,44.1608,12.745
 AG06506,6506,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,21.25,45.0127,12.785
 AG06507,6507,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,61.89,43.513,12.7101
@@ -5624,13 +5624,13 @@ AG06521,6521,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,2792.74,43.3
 AG06522,6522,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,2050.82,51.6079,15.6005
 AG06523,6523,Qv,Cenozoic volcanics,#D9B400,Harrats (Quaternary),unit,822.34,44.1541,15.677
 AG06524,6524,TKv,Cenozoic volcanics,#D9B400,Yemen traps (Oligocene-Miocene),unit,30760.69,44.0351,14.2324
-AG06525,6525,K,Cretaceous,#6DBE45,,unit,322.64,43.8744,15.514
+AG06525,6525,K,Cretaceous,#097F08,,unit,322.64,43.8744,15.514
 AG06526,6526,pC,Precambrian basement (Arabian Shield),#E8456B,,unit,14794.67,45.2448,14.789
 AG06527,6527,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,47.88,51.345,15.5297
 AG06528,6528,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,53.73,43.8887,15.4905
 AG06529,6529,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,14.29,51.2287,15.4798
 AG06530,6530,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,50.79,51.3602,15.4565
-AG06531,6531,K,Cretaceous,#6DBE45,,unit,5.99,51.2721,15.4719
+AG06531,6531,K,Cretaceous,#097F08,,unit,5.99,51.2721,15.4719
 AG06532,6532,J,Jurassic,#2BA6C9,,unit,99.48,43.6794,15.4278
 AG06533,6533,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,95.91,51.3272,15.3667
 AG06534,6534,J,Jurassic,#2BA6C9,,unit,148.51,43.9352,15.393

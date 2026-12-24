@@ -15,9 +15,9 @@ Tr,Triassic,Triassic,#8B3A9A,,
 JTr,Jurassic-Triassic,Jurassic,#2BA6C9,Triassic-Jurassic,Owner decision 2026-11-04
 Mz,Mesozoic,Jurassic,#2BA6C9,Mesozoic undivided,Not present in peninsula area
 J,Jurassic,Jurassic,#2BA6C9,,
-KJ,Cretaceous-Jurassic,Cretaceous,#6DBE45,Jurassic-Cretaceous,Owner decision 2026-11-04
-K,Cretaceous,Cretaceous,#6DBE45,,"Owner decision 2026-11-04. In Oman/UAE includes the Semail ophiolite and Hawasina, deliberately not separated (generalized map)"
-TK,Tertiary-Cretaceous,Cretaceous,#6DBE45,Cretaceous-Paleogene,Owner decision 2026-11-04
+KJ,Cretaceous-Jurassic,Cretaceous,#097F08,Jurassic-Cretaceous,Owner decision 2026-11-04
+K,Cretaceous,Cretaceous,#097F08,,"Owner decision 2026-11-04. In Oman/UAE includes the Semail ophiolite and Hawasina, deliberately not separated (generalized map)"
+TK,Tertiary-Cretaceous,Cretaceous,#097F08,Cretaceous-Paleogene,Owner decision 2026-11-04
 T,Tertiary,Paleogene-Neogene sedimentary,#EE8E4A,,"Owner decision 2026-11-04: Paleocene-Eocene / Oligocene / Miocene-Pliocene not separable in geo2bg. Named Paleogene-Neogene (ICS) instead of Tertiary, 2026-11-04"
 TKv,Tertiary-Cretaceous volcanics,Cenozoic volcanics,#D9B400,Yemen traps (Oligocene-Miocene),"Oligocene-Miocene Yemen Volcanic Group despite T-K label"
 Kv,Cretaceous volcanics,Cenozoic volcanics,#D9B400,Cretaceous volcanics,Not present in peninsula area

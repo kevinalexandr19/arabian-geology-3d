@@ -52,7 +52,7 @@ geo2bg has a single age attribute, `GLG`. In the peninsula area it contains 27 c
 | Paleozoic | #9DBF95 | Cm, OCm, DSO, D, P, Pz, MzPz |
 | Triassic | #8B3A9A | Tr, TrP |
 | Jurassic | #2BA6C9 | J, JTr |
-| Cretaceous | #6DBE45 | K, KJ, TK |
+| Cretaceous | #097F08 (was #6DBE45; owner decision 2026-12-24, for colour-blind readers) | K, KJ, TK |
 | Paleogene-Neogene sedimentary | #EE8E4A | T (Paleocene–Eocene / Oligocene / Miocene–Pliocene are not separable in geo2bg) |
 | Cenozoic volcanics | #D9B400 | QTv, Qv, TKv (Yemen traps), TKi, Czi |
 | Neogene-Quaternary surficial deposits | #F5EFAA | Qe, Qf, Q, Qsk, QT |

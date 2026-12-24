@@ -5,6 +5,8 @@ Versions follow [semantic versioning](https://semver.org/): major for a change i
 ## [Unreleased]
 
 - Legend: one line per class, without the source codes (they stay in the popups); All on / All off moved beside the section title.
+- Cretaceous is now a darker green (`#097F08`, was `#6DBE45`), so readers with red-green colour blindness can tell it from the Paleogene-Neogene orange. Icons and link preview redrawn to match.
+- Stratigraphic column: white period labels on the Cretaceous and Triassic blocks.
 - Elevation statistics window rewritten in plain language.
 - Fixed: the window credited the highest Cretaceous ground (3,055 m) to the Semail and Hawasina nappes of the Hajar Mountains. It is in the Yemen highlands; the Hajar maximum is 2,662 m. The high Jurassic 90th percentile was credited mainly to the Tuwaiq escarpment, but it comes largely from Yemen.
 - `elev_stats.json` has a `regional` block that splits four units by area. The existing values are unchanged.

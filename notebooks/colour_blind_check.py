@@ -27,7 +27,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(__file__).resolve().parent
 LIMIT = 15
-PROPOSED = {"Cretaceous": "#097F08"}   # candidate, not applied: colours are the owner's decision (CLAUDE.md)
+PREVIOUS = {"Cretaceous": "#6DBE45"}   # reference-map colour until 2026-12-24, kept for the before/after comparison
 OPACITY, BACKGROUND = 0.75, "#d7dde2"   # DEFAULT_OPACITY and the page background in docs/app.js
 CVD = {
     "normal": np.eye(3),
@@ -120,12 +120,12 @@ def main():
         r = t.loc[t[f"map_{k}"].idxmin()]
         print(f"{k:7} pairs < {LIMIT}: {(t[f'map_{k}'] < LIMIT).sum()}; closest: {r.class_a} / {r.class_b} = {r[f'map_{k}']}")
 
-    # The candidate change: every pair that involves a changed class, before and after
-    new = {**looks["map"], **{n: OPACITY * rgb(c) + (1 - OPACITY) * bg for n, c in PROPOSED.items()}}
-    print(f"\nCandidate {PROPOSED}: worst difference on the map over the four kinds of vision")
+    # Every pair that involves a changed class, before and after
+    old = {**looks["map"], **{n: OPACITY * rgb(c) + (1 - OPACITY) * bg for n, c in PREVIOUS.items()}}
+    print(f"\nChanged from {PREVIOUS}: worst difference on the map over the four kinds of vision")
     for a, b in itertools.combinations(classes, 2):
-        if a in PROPOSED or b in PROPOSED:
-            w = [min(de2000(lab(simulate(s[a], k)), lab(simulate(s[b], k))) for k in CVD) for s in (looks["map"], new)]
+        if a in PREVIOUS or b in PREVIOUS:
+            w = [min(de2000(lab(simulate(s[a], k)), lab(simulate(s[b], k))) for k in CVD) for s in (old, looks["map"])]
             print(f"  {a} / {b}: {w[0]:.1f} -> {w[1]:.1f}")
 
     fig, ax = plt.subplots(figsize=(11, 4.2))

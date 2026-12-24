@@ -1470,6 +1470,8 @@ const STRAT = [
   ] },
 ];
 
+const DARK_FILL = new Set(['Cretaceous', 'Triassic']);   // period labels in white on these
+
 function stratSVG() {
   const colour = {};
   document.querySelectorAll('#legend li').forEach((li) => {
@@ -1500,7 +1502,7 @@ function stratSVG() {
     }
     const lines = g.period.includes('–') && y - y0 >= 40 ? g.period.replace('–', '–\n').split('\n') : [g.period];
     per += `<rect x="${perX}" y="${y0}" width="${perW}" height="${y - y0}" fill="${c}" stroke="rgba(0,0,0,.45)"/>` +
-      `<text x="${perX + perW / 2}" y="${(y0 + y) / 2 + 4 - (lines.length - 1) * 6}" text-anchor="middle" class="per">` +
+      `<text x="${perX + perW / 2}" y="${(y0 + y) / 2 + 4 - (lines.length - 1) * 6}" text-anchor="middle" class="per${DARK_FILL.has(g.cls) ? ' on-dark' : ''}">` +
       lines.map((t, k) => `<tspan x="${perX + perW / 2}" dy="${k ? 12 : 0}">${esc(t)}</tspan>`).join('') + `</text>`;
   }
   const pat = `<defs>

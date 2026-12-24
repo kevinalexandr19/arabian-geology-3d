@@ -42,7 +42,7 @@ CLASSES = [
     ("Paleozoic", "#9DBF95"),
     ("Triassic", "#8B3A9A"),
     ("Jurassic", "#2BA6C9"),
-    ("Cretaceous", "#6DBE45"),
+    ("Cretaceous", "#097F08"),
     ("Paleogene-Neogene sedimentary", "#EE8E4A"),
     ("Cenozoic volcanics", "#D9B400"),
     ("Neogene-Quaternary surficial deposits", "#F5EFAA"),

@@ -500,6 +500,7 @@ body.profiling .readout, body.profiling .intro { display: none; }
 .win-strat { max-width: 760px; }
 .strat-svg { width: 100%; height: auto; display: block; }
 .strat-svg .per { font: 700 10.5px system-ui, sans-serif; fill: #1d232a; }
+.strat-svg .per.on-dark { fill: #fff; }
 .strat-svg .un { font: 600 12px system-ui, sans-serif; fill: #1d232a; }
 .strat-svg .th { font-weight: 400; fill: #5d6873; }
 .strat-svg .ua { font: 11px system-ui, sans-serif; fill: #5d6873; }
@@ -556,7 +557,7 @@ body.profiling .readout, body.profiling .intro { display: none; }
 .tool svg .ridge { stroke: #E8456B; }
 .tool svg .l1 { fill: #F5EFAA; stroke: rgba(0,0,0,.35); stroke-width: .6; }
 .tool svg .l2 { fill: #EE8E4A; stroke: rgba(0,0,0,.35); stroke-width: .6; }
-.tool svg .l3 { fill: #6DBE45; stroke: rgba(0,0,0,.35); stroke-width: .6; }
+.tool svg .l3 { fill: #097F08; stroke: rgba(0,0,0,.35); stroke-width: .6; }
 .tool svg .l4 { fill: #2BA6C9; stroke: rgba(0,0,0,.35); stroke-width: .6; }
 .tool svg .l5 { fill: #E8456B; stroke: rgba(0,0,0,.35); stroke-width: .6; }
 
