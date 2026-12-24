@@ -49,13 +49,13 @@
       </button>
     </nav>
 
-    <details class="sec" open>
-      <summary>Geology (Level 1)</summary>
-      <ul id="legend" class="legend"></ul>
+    <details class="sec geology" open>
+      <summary>Geology</summary>
       <div class="legend-actions">
         <button type="button" id="all-on">All on</button>
         <button type="button" id="all-off">All off</button>
       </div>
+      <ul id="legend" class="legend"></ul>
     </details>
 
     <details class="sec explore" open>
@@ -180,18 +180,18 @@
       <header class="win-head">
         <p class="win-kicker">Geology × topography</p>
         <h2 id="stats-title">Elevation by geological class</h2>
-        <p class="win-sub">Terrain beneath each Level 1 class, sampled from AWS Terrain Tiles at zoom 7 (~1.2 km pixels). Bars: thin line = min–max, box = 10th–90th percentile, dark tick = median. Classes sorted by median.</p>
+        <p class="win-sub">How high does each kind of rock stand today? The dark tick marks the typical elevation (the median): half of that rock's area is higher, half is lower. The coloured box holds the middle 80% of it, and the thin line runs from its lowest to its highest point.</p>
       </header>
       <div id="stats-chart" class="schart"></div>
-      <h3 class="win-h3">Selected features (Level 2)</h3>
+      <h3 class="win-h3">A closer look: lavas, sand and salt flats</h3>
       <div id="stats-chart-l2" class="schart"></div>
-      <h3 class="win-h3">Observations</h3>
+      <h3 class="win-h3">What the numbers show</h3>
       <ul id="stats-notes" class="snotes"></ul>
       <details class="stable-wrap">
         <summary>Table of values (m)</summary>
         <div class="stable-scroll"><table id="stats-table" class="stable"></table></div>
       </details>
-      <p class="win-foot">Each pixel counts once; values below 0 m are coastal pixels over the sea floor and are clipped at 0 in the bars. Generalized 1:2,000,000 geology, so contacts are approximate at the kilometre scale.</p>
+      <p class="win-foot">These figures describe where each rock lies today; on their own they do not prove that the rock type set the height. Elevations are read from AWS Terrain Tiles (zoom 7) in cells about 1.2 km wide, each counted once, so sharp summits read a little low. Values below 0 m are coastal cells over the sea floor and are cut at 0 in the bars. The geology is generalized at 1:2,000,000, so boundaries are approximate at the kilometre scale.</p>
     </section>
   </div>
 
@@ -234,7 +234,7 @@
         </ul>
         <p class="disclaimer">Generalized 1:2,000,000-scale map for teaching and outreach; not for site-specific use.</p>
       </div>
-      <footer class="about-foot made">Made with <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> · Version 1.0.0 · Last updated <time datetime="2026-12-17">17 December 2026</time></footer>
+      <footer class="about-foot made">Made with <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> · Version 1.0.0 · Last updated <time datetime="2026-12-24">24 December 2026</time></footer>
     </section>
   </div>
 

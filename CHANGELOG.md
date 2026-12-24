@@ -2,6 +2,14 @@
 
 Versions follow [semantic versioning](https://semver.org/): major for a change in the geology classification or the map extent, minor for new features, patch for fixes.
 
+## [Unreleased]
+
+- Legend: one line per class, without the source codes (they stay in the popups); All on / All off moved beside the section title.
+- Elevation statistics window rewritten in plain language.
+- Fixed: the window credited the highest Cretaceous ground (3,055 m) to the Semail and Hawasina nappes of the Hajar Mountains. It is in the Yemen highlands; the Hajar maximum is 2,662 m. The high Jurassic 90th percentile was credited mainly to the Tuwaiq escarpment, but it comes largely from Yemen.
+- `elev_stats.json` has a `regional` block that splits four units by area. The existing values are unchanged.
+- New checks: `notebooks/colour_blind_check.py` and `notebooks/polygon_audit.py` (report in `data/geology_polygons_report.md`).
+
 ## [1.0.0] — 2026-12-17
 
 First tagged release. It covers all the work from 2026-11-04 to 2026-12-17.

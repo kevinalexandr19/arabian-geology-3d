@@ -369,7 +369,7 @@ function buildLegend(classes) {
     li.innerHTML =
       `<label><input type="checkbox" checked>` +
       `<span class="swatch" style="background:${c.colour}"></span>` +
-      `<span class="text"><span class="name">${c.name}</span><br><span class="codes">${c.codes.join(', ')}</span></span></label>`;
+      `<span class="name">${c.name}</span></label>`;
     li.querySelector('input').addEventListener('change', (e) => {
       if (e.target.checked) enabled.add(c.name); else enabled.delete(c.name);
       applyClassFilter();
@@ -430,27 +430,30 @@ function buildStats(classes, e) {
     .sort((a, b) => b[1].median - a[1].median);
   document.getElementById('stats-chart-l2').innerHTML = chart(rows2);
 
-  // Observations: wording fixed, numbers read from elev_stats.json.
-  const m = (n) => `${fmt(L1[n].median)} m`;
-  const r = (n) => `${fmt(L1[n].p10)}–${fmt(L1[n].p90)} m`;
-  const notes = [];
-  const V = 'Cenozoic volcanics', traps = L2['Yemen traps (Oligocene-Miocene)'];
-  notes.push(`<b>The highest ground is volcanic or basement.</b> Cenozoic volcanics (median ${m(V)}) and the Precambrian basement (median ${m(SHIELD)}) top the ranking. Both sit on the shoulder of the Red Sea rift, uplifted since the Oligocene` +
-    (traps ? `; the Yemen traps alone have a median of ${fmt(traps.median)} m and reach ${fmt(traps.max)} m near Jabal an-Nabi Shu'ayb.` : '.'));
-  notes.push(`<b>The Shield is a tilted block.</b> Its 10th–90th percentile range spans ${r(SHIELD)}, one of the widest of any class: about 3,000 m along the Hijaz–Asir escarpment, falling gently east to a few hundred metres where the basement passes beneath the sedimentary cover.`);
-  const chain = ['Paleozoic', 'Cretaceous', 'Paleogene-Neogene sedimentary', 'Neogene-Quaternary surficial deposits'].filter((n) => L1[n]);
-  notes.push(`<b>Across the Arabian Platform, younger means lower.</b> Medians fall from ${chain.map((n) => `${short(n)} (${m(n)})`).join(' to ')}. The cover dips gently east and north-east off the Shield, so successively younger units crop out closer to the Gulf, where the land surface reaches sea level.`);
-  if (L1.Jurassic && L1.Triassic && L1.Jurassic.median > L1.Triassic.median) {
-    notes.push(`<b>The Jurassic breaks the trend.</b> Its median (${m('Jurassic')}) is above the Triassic (${m('Triassic')}) and its 90th percentile reaches ${fmt(L1.Jurassic.p90)} m: resistant Tuwaiq limestones hold up the highest cuesta of central Arabia, and Jurassic strata also crop out in the Yemen highlands and the Hajar windows. The Triassic outcrop is small (a narrow cuesta belt), so its numbers are less robust.`);
-  }
-  if (L1.Cretaceous) {
-    notes.push(`<b>Cretaceous: low median, high maximum.</b> Most Cretaceous outcrop is low cuesta country in central and eastern Arabia (median ${m('Cretaceous')}), but the class also contains the Semail ophiolite and Hawasina nappes of the Hajar Mountains, which reach ${fmt(L1.Cretaceous.max)} m.`);
-  }
-  const sab = L2.Sabkha, sand = L2['Eolian sand'];
-  if (sab && sand) {
-    notes.push(`<b>Surficial deposits fill the lows.</b> Sabkhas have a median of ${fmt(sab.median)} m (10th percentile ${fmt(sab.p10)} m): coastal flats at sea level plus inland sabkhas in closed depressions. Eolian sand (median ${fmt(sand.median)} m) mantles the low eastern half of the platform, from the Rub' al Khali to the Dahna and Nafud.`);
-  }
-  document.getElementById('stats-notes').innerHTML = notes.map((n) => `<li>${n}</li>`).join('');
+  // What the numbers show: wording fixed, numbers read from elev_stats.json. Plain language, descriptive only: no
+  // significance claims (neighbouring pixels are not independent). Each note: [L1 classes for the swatches, title, text].
+  const V = 'Cenozoic volcanics', PG = 'Paleogene-Neogene sedimentary', SURF = 'Neogene-Quaternary surficial deposits';
+  const m = (st) => `<b>${fmt(st.median)} m</b>`;
+  const J = e.regional.Jurassic, TR = e.regional.Triassic, K = e.regional.Cretaceous;
+  const traps = L2['Yemen traps (Oligocene-Miocene)'], sab = L2.Sabkha, sand = L2['Eolian sand'], nafud = e.regional['Eolian sand'].nafud;
+  const notes = [
+    [[SHIELD, V], 'The oldest rocks and the youngest lavas share the high ground',
+      `The Precambrian basement (typically ${m(L1[SHIELD])}) and the Cenozoic volcanics (${m(L1[V])}) are more than half a billion years apart in age, yet they have the two highest typical elevations on the map. They are neighbours: most of both lies along the western side of Arabia, which was pushed up as the Red Sea opened over roughly the last 30 million years.`],
+    [[V], 'Yemen is the roof of Arabia, and it is built of lava',
+      `About 30 million years ago, huge eruptions stacked lava flow upon lava flow across Yemen. What is left of that pile, the Yemen traps, typically stands at ${m(traps)}. Its highest point here, ${fmt(traps.max)} m, is on Jabal an-Nabi Shu'ayb, the highest mountain of the Arabian Peninsula.`],
+    [[SHIELD], 'The Shield is a tilted tabletop',
+      `Come from the Red Sea and the Hijaz–Asir escarpment is a wall, with a crest near 3,000 m in Asir. Come from the east and you barely notice the climb, because the top slopes gently down towards the interior until younger layers cover it. That tilt is why the Shield has such a long bar: the middle 80% of it lies anywhere from ${fmt(L1[SHIELD].p10)} to ${fmt(L1[SHIELD].p90)} m.`],
+    [['Paleozoic', 'Cretaceous', PG, SURF], 'Walk east towards the Gulf and you walk downhill through time',
+      `The layers beside the Shield lie like a stack of slightly tilted pages. Heading east, each page you step onto is younger, and usually lower: Paleozoic (${m(L1.Paleozoic)}), Cretaceous (${m(L1.Cretaceous)}), Paleogene–Neogene (${m(L1[PG])}), and finally the loose sand and gravel on top (${m(L1[SURF])}).`],
+    [['Jurassic', 'Triassic'], 'The Jurassic breaks the pattern',
+      `It is younger than the Triassic, so it should sit lower. Instead it is higher: ${m(L1.Jurassic)} against ${m(L1.Triassic)}. Part of the answer is Yemen, where Jurassic rocks are carried up into the highlands (${m(J.southwest)}). Leave out the south-west and the Hajar Mountains and the gap shrinks to ${fmt(J.rest.median - TR.rest.median)} m, but it is still there. In central Arabia, hard Jurassic limestone forms the Tuwaiq escarpment, the long cliff west of Riyadh.`],
+    [['Cretaceous'], 'The Cretaceous leads a double life',
+      `Most of it is modest, open country, typically ${m(L1.Cretaceous)}. But it also climbs to ${fmt(K.southwest.max)} m in the Yemen highlands and ${fmt(K.hajar.max)} m in the Hajar Mountains. In the Hajar, this class includes a slab of ancient ocean floor, the Semail ophiolite, that was pushed up onto Arabia in the Late Cretaceous.`],
+    [[SURF], 'Salt flats hug sea level, but sand climbs',
+      `Sabkhas, the salt flats of the coast and of closed inland basins, are the lowest ground here: half of their area lies below ${m(sab)}. Dune sand is less predictable. Its typical elevation is ${m(sand)}, but the sands of the An Nafud area in the north lie on a plateau at about ${m(nafud)}.`],
+  ];
+  document.getElementById('stats-notes').innerHTML = notes.map(([cls, title, text]) =>
+    `<li><h4><span class="note-sw" aria-hidden="true">${cls.map((c) => `<span class="sw" style="background:${colour[c]}"></span>`).join('')}</span>${title}</h4><p>${text}</p></li>`).join('');
 
   const head = '<tr><th>Class</th><th>min</th><th>p10</th><th>median</th><th>p90</th><th>max</th><th>pixels</th></tr>';
   const body = classes.filter((c) => L1[c.name]).map((c) => {

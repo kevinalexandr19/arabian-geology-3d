@@ -1,7 +1,7 @@
 """Interface check, desktop (1400 x 900) and phone (390 x 844).
 
 Serve the site first:  python -m http.server -d docs 8000
-Then:                  python notebooks/ui_check.py
+Then:                  python notebooks/ui_check.py            (or only one half: ... ui_check.py desktop | phone)
 Prints one PASS/FAIL line per check, with the measured values, writes the screenshots listed below to notebooks/
 and exits with status 1 if a check failed. With software rendering the run takes six to eight minutes (every
 frame of the terrain takes more than a second). The 3D view itself (exaggeration, shading, Orbit, popups against point-in-polygon) is
@@ -764,20 +764,22 @@ def phone_profile(phone):
     check("phone: × closes the profile tool", not phone.evaluate(PROFILE)["shown"])
 
 
+HALF = sys.argv[1] if len(sys.argv) > 1 else "all"   # the halves share nothing, so they can run side by side
+
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=CHROMIUM, args=ARGS)
 
     page = browser.new_page(viewport={"width": 1400, "height": 900})
     watch(page)
     for name, part in [("first view", first_view), ("legend", legend), ("windows", windows), ("overlays, popup and symbols", overlays),
-                       ("tour", tour), ("Explore", explore), ("profile", profile)]:
+                       ("tour", tour), ("Explore", explore), ("profile", profile)] if HALF != "phone" else []:
         run(name, part, page)
     page.close()
 
     phone = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
     watch(phone)
     for name, part in [("phone first view", phone_first_view), ("phone panel and windows", phone_panel), ("phone tour", phone_tour),
-                       ("phone profile", phone_profile)]:
+                       ("phone profile", phone_profile)] if HALF != "desktop" else []:
         run(name, part, phone)
     phone.close()
     browser.close()

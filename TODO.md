@@ -1,15 +1,16 @@
 # TODO
 
-Status (2026-12-16): milestones M1–M5 are done. Open items, grouped by area.
+Status (2026-12-24): milestones M1–M5 are done. Open items, grouped by area.
 
 ## Data and science
-- [ ] Owner review of `data/geology_polygons.csv`. `scripts/polygon_overrides.csv` has only its header row, so no per-polygon corrections have been applied yet.
+- [ ] Owner review of `data/geology_polygons.csv`: start from `data/geology_polygons_report.md` (2026-12-24) and its flag list. `scripts/polygon_overrides.csv` has only its header row, so no per-polygon corrections have been applied yet.
 - [x] Sensitivity of the elevation stats to sampling (2026-12-17, `notebooks/elev_sensitivity.py`). z6, z7 and z8 compared; z7 kept.
   Across all eight L1 classes and the Harrats and Sabkha labels, the median moves by at most 13 m (Harrats (Quaternary), z6) and the IQR by at most 14 m (Jurassic, z6).
   Only Sabkha at z6 passes a flag threshold (IQR +9 m, +13.8 % of 65 m); at z8 no median moves by more than 7 m and no IQR by more than 1 m. The observation notes hold at z6 and z8.
   Single-pixel min and max are not robust (the max drops by up to 287 m at z6; a 6,803 m spike in the surficial class at z8), so the notes cite medians and percentiles.
-- [ ] Keep the observations in the Elevation statistics window descriptive: give effect sizes (median and IQR differences between classes) and no significance claims, because neighbouring pixels are spatially autocorrelated.
-- [ ] Colour-blind check of the eight L1 colours. Paleozoic `#9DBF95` and Cretaceous `#6DBE45` may be confused under deuteranopia.
+- [x] Observations in the Elevation statistics window (2026-12-24): rewritten in plain language, descriptive, with medians and ranges and no significance claims (neighbouring pixels are spatially autocorrelated). Keep it that way.
+- [x] Colour-blind check of the eight L1 colours (2026-12-24, `notebooks/colour_blind_check.py`). The worst pair is Cretaceous / Paleogene-Neogene sedimentary, not Paleozoic / Cretaceous.
+- [ ] Owner decision: change Cretaceous from `#6DBE45` to a darker green (candidate `#097F08`), or keep the reference-map colour.
 
 ## Deferred features (owner decisions in CLAUDE.md)
 - [ ] Arabic UI (Arabic city names are already in `scripts/cities.csv`).

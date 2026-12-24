@@ -1,0 +1,29 @@
+class_a,class_b,shared_boundary_km,legend_normal,legend_protan,legend_deutan,legend_tritan,map_normal,map_protan,map_deutan,map_tritan,map_worst
+Cretaceous,Paleogene-Neogene sedimentary,9358,46.7,7.9,2.4,54.5,38.0,6.4,1.4,46.4,1.4
+Cretaceous,Cenozoic volcanics,921,26.2,3.3,8.9,43.6,22.0,7.6,9.8,39.2,7.6
+Paleogene-Neogene sedimentary,Cenozoic volcanics,2040,23.9,10.4,6.6,11.1,22.4,12.6,8.5,9.6,8.5
+Paleozoic,Cretaceous,396,14.3,14.7,13.5,9.9,13.4,13.3,12.3,8.8,8.8
+Precambrian basement (Arabian Shield),Paleozoic,3217,56.7,28.2,12.0,50.6,48.0,23.6,10.1,43.8,10.1
+Paleozoic,Neogene-Quaternary surficial deposits,16307,18.2,13.8,16.0,27.9,14.5,10.8,12.7,22.0,10.8
+Jurassic,Cretaceous,1791,44.6,45.0,46.2,9.3,37.6,38.5,39.8,10.9,10.9
+Precambrian basement (Arabian Shield),Paleogene-Neogene sedimentary,809,30.7,27.3,14.9,13.0,28.4,26.0,15.0,11.4,11.4
+Paleozoic,Paleogene-Neogene sedimentary,1121,37.0,13.9,14.5,42.5,30.4,11.4,13.0,38.0,11.4
+Cretaceous,Neogene-Quaternary surficial deposits,11698,23.2,16.6,17.9,36.2,19.1,13.1,13.8,30.4,13.1
+Paleogene-Neogene sedimentary,Neogene-Quaternary surficial deposits,47346,31.3,21.3,16.8,26.7,24.9,15.9,13.2,22.9,13.2
+Triassic,Jurassic,553,47.0,30.1,20.2,61.0,39.0,20.7,13.3,56.7,13.3
+Precambrian basement (Arabian Shield),Cretaceous,671,74.3,33.7,12.6,63.6,64.1,31.2,13.6,54.4,13.6
+Cenozoic volcanics,Neogene-Quaternary surficial deposits,4310,18.9,17.8,16.7,17.7,17.4,18.0,16.2,15.5,15.5
+Paleozoic,Jurassic,268,31.9,32.3,34.3,15.0,25.4,26.2,28.2,16.4,16.4
+Precambrian basement (Arabian Shield),Jurassic,2209,63.3,25.2,36.5,65.0,55.9,17.3,27.7,62.1,17.3
+Precambrian basement (Arabian Shield),Triassic,0,27.4,24.9,42.1,23.3,20.8,17.6,30.6,17.9,17.6
+Paleozoic,Cenozoic volcanics,1459,25.8,17.4,19.2,36.7,23.6,19.8,19.9,32.8,19.8
+Precambrian basement (Arabian Shield),Cenozoic volcanics,8136,54.9,35.7,21.0,22.9,52.4,35.8,22.4,19.9,19.9
+Precambrian basement (Arabian Shield),Neogene-Quaternary surficial deposits,20118,55.5,40.9,25.5,38.0,47.2,34.0,21.3,32.1,21.3
+Triassic,Paleogene-Neogene sedimentary,0,52.3,56.7,56.3,29.7,42.8,45.8,45.6,21.5,21.5
+Triassic,Cenozoic volcanics,0,72.9,65.5,61.5,33.9,64.0,56.7,52.8,24.2,24.2
+Triassic,Neogene-Quaternary surficial deposits,1578,71.7,65.5,60.4,46.2,57.0,51.0,47.3,34.4,34.4
+Jurassic,Neogene-Quaternary surficial deposits,7267,44.6,42.3,47.5,38.5,36.5,34.8,39.4,34.9,34.8
+Jurassic,Paleogene-Neogene sedimentary,591,46.5,41.6,47.8,57.0,40.7,34.9,40.8,53.6,34.9
+Paleozoic,Triassic,461,65.7,53.0,45.4,43.8,52.4,40.7,35.0,36.8,35.0
+Jurassic,Cenozoic volcanics,547,50.0,47.1,52.4,46.0,45.2,44.0,47.7,43.2,43.2
+Triassic,Cretaceous,353,83.8,63.3,54.3,52.1,69.3,51.3,44.4,44.4,44.4
