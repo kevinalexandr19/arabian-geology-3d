@@ -1,0 +1,143 @@
+pid,issue,status,GLG,level1_class,level2_label,area_km2,median_elev_m,relief_p90_p10_m,map
+AG05622,not-shield,FIXED,pC,Precambrian basement,,1087.11,58,284,https://kevinalexandr19.github.io/arabian-geology-3d/#8.5/17.1464/55.081
+AG05595,not-shield,FIXED,pC,Precambrian basement,,68.37,196,781,https://kevinalexandr19.github.io/arabian-geology-3d/#10.5/17.3928/55.2724
+AG05549,not-shield,FIXED,pC,Precambrian basement,,62.76,31,457,https://kevinalexandr19.github.io/arabian-geology-3d/#10.5/17.4962/56.0161
+AG05568,not-shield,FIXED,pC,Precambrian basement,,10.02,-350,610,https://kevinalexandr19.github.io/arabian-geology-3d/#11.8/17.4758/55.8448
+AG05766,intrusive,FIXED,TKi,Cenozoic igneous rocks,Cenozoic intrusives,184.08,162,210,https://kevinalexandr19.github.io/arabian-geology-3d/#9.7/16.8164/43.0156
+AG05561,intrusive,FIXED,TKi,Cenozoic igneous rocks,Cenozoic intrusives,151.51,85,48,https://kevinalexandr19.github.io/arabian-geology-3d/#9.9/17.5961/42.4116
+AG05868,intrusive,FIXED,TKi,Cenozoic igneous rocks,Cenozoic intrusives,106.18,242,132,https://kevinalexandr19.github.io/arabian-geology-3d/#10.1/16.4065/43.2173
+AG05711,intrusive,FIXED,TKi,Cenozoic igneous rocks,Cenozoic intrusives,93.68,118,49,https://kevinalexandr19.github.io/arabian-geology-3d/#10.2/17.1873/42.846
+AG05767,intrusive,FIXED,TKi,Cenozoic igneous rocks,Cenozoic intrusives,80.23,126,78,https://kevinalexandr19.github.io/arabian-geology-3d/#10.3/16.9161/42.9756
+AG06080,intrusive,FIXED,TKi,Cenozoic igneous rocks,Cenozoic intrusives,77.08,830,792,https://kevinalexandr19.github.io/arabian-geology-3d/#10.4/15.2559/43.5062
+AG04944,intrusive,FIXED,TKi,Cenozoic igneous rocks,Cenozoic intrusives,43.74,107,25,https://kevinalexandr19.github.io/arabian-geology-3d/#10.8/19.4277/41.2528
+AG05851,intrusive,FIXED,TKi,Cenozoic igneous rocks,Cenozoic intrusives,23.86,181,208,https://kevinalexandr19.github.io/arabian-geology-3d/#11.2/16.5258/43.1209
+AG05011,intrusive,FIXED,TKi,Cenozoic igneous rocks,Cenozoic intrusives,23.07,91,24,https://kevinalexandr19.github.io/arabian-geology-3d/#11.2/19.2496/41.3305
+AG05653,intrusive,FIXED,TKi,Cenozoic igneous rocks,Cenozoic intrusives,20.23,104,34,https://kevinalexandr19.github.io/arabian-geology-3d/#11.3/17.4212/42.6037
+AG00809,intrusive,FIXED,Czi,Cenozoic igneous rocks,Cenozoic intrusives,15.55,607,20,https://kevinalexandr19.github.io/arabian-geology-3d/#11.5/30.3851/38.8443
+AG05839,intrusive,FIXED,TKi,Cenozoic igneous rocks,Cenozoic intrusives,12.95,138,40,https://kevinalexandr19.github.io/arabian-geology-3d/#11.7/16.5922/43.1246
+AG06128,intrusive,FIXED,TKi,Cenozoic igneous rocks,Cenozoic intrusives,8.93,998,207,https://kevinalexandr19.github.io/arabian-geology-3d/#11.9/15.1251/43.4986
+AG05677,intrusive,FIXED,TKi,Cenozoic igneous rocks,Cenozoic intrusives,7.68,90,14,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/17.3511/42.6685
+AG06134,intrusive,FIXED,TKi,Cenozoic igneous rocks,Cenozoic intrusives,6.43,268,32,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/15.1118/43.3563
+AG00723,intrusive,FIXED,Czi,Cenozoic igneous rocks,Cenozoic intrusives,4.84,559,11,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/30.6921/38.4267
+AG06136,intrusive,FIXED,TKi,Cenozoic igneous rocks,Cenozoic intrusives,3.85,234,11,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/15.1107/43.3184
+AG05697,intrusive,FIXED,TKi,Cenozoic igneous rocks,Cenozoic intrusives,3.49,84,11,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/17.2922/42.7028
+AG06135,intrusive,FIXED,TKi,Cenozoic igneous rocks,Cenozoic intrusives,3.24,324,11,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/15.1153/43.3992
+AG05783,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,452.89,2,50,https://kevinalexandr19.github.io/arabian-geology-3d/#9.1/16.7097/42.0961
+AG05764,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,191.29,4,19,https://kevinalexandr19.github.io/arabian-geology-3d/#9.7/16.8789/41.8911
+AG05771,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,43.19,-1,99,https://kevinalexandr19.github.io/arabian-geology-3d/#10.8/16.909/41.6634
+AG05811,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,43.06,-10,26,https://kevinalexandr19.github.io/arabian-geology-3d/#10.8/16.6746/41.7703
+AG05825,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,22.27,-2,18,https://kevinalexandr19.github.io/arabian-geology-3d/#11.3/16.595/42.0199
+AG05746,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,19.68,0,38,https://kevinalexandr19.github.io/arabian-geology-3d/#11.4/17.0749/41.9317
+AG05805,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,16.48,2,5,https://kevinalexandr19.github.io/arabian-geology-3d/#11.5/16.7236/42.1984
+AG05779,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,14.6,-1,13,https://kevinalexandr19.github.io/arabian-geology-3d/#11.6/16.8312/41.5704
+AG05791,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,8.43,-11,24,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/16.8052/42.1809
+AG05834,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,7.74,-12,18,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/16.5817/42.2757
+AG05770,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,7.64,-17,26,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/16.9412/41.7921
+AG05753,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,7.44,-16,14,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/17.0408/41.7282
+AG05797,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,6.17,-8,2,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/16.7643/41.7326
+AG05728,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,6.15,-12,11,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/17.1608/42.2119
+AG05854,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,5.29,-48,12,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/16.499/42.0501
+AG05830,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,4.25,-34,9,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/16.5915/41.9042
+AG05789,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,3.98,-1,9,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/16.8544/42.3061
+AG05757,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,3.63,-10,6,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/17.043/42.3007
+AG05823,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,3.47,-25,0,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/16.6201/41.8504
+AG05747,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,3.15,-20,2,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/17.0988/42.0673
+AG05874,reef-island,FIXED,Qf,Neogene-Quaternary surficial deposits,Reef limestone,1.04,-37,0,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/16.3951/42.2392
+AG02858,salt-dome,FIXED,Cm,Paleozoic,Hormuz salt dome,74.91,15,64,https://kevinalexandr19.github.io/arabian-geology-3d/#10.4/24.3144/52.5948
+AG02927,salt-dome,FIXED,Cm,Paleozoic,Hormuz salt dome,39.48,18,72,https://kevinalexandr19.github.io/arabian-geology-3d/#10.8/24.1728/52.6019
+AG04320,masirah,FIXED,K,Cretaceous,Masirah ophiolite,684.26,27,68,https://kevinalexandr19.github.io/arabian-geology-3d/#8.8/20.4297/58.7616
+AG01838,sabkha-alula,FIXED,Qsk,Neogene-Quaternary surficial deposits,Alluvium and gravel,21.02,896,427,https://kevinalexandr19.github.io/arabian-geology-3d/#11.3/26.6832/37.8459
+AG01877,sabkha-alula,FIXED,Qsk,Neogene-Quaternary surficial deposits,Alluvium and gravel,11.71,813,251,https://kevinalexandr19.github.io/arabian-geology-3d/#11.7/26.5909/37.9234
+AG01889,sabkha-hills,FIXED,Qsk,Paleozoic,Cambrian-Ordovician,17.32,926,186,https://kevinalexandr19.github.io/arabian-geology-3d/#11.4/26.5296/37.8666
+AG00825,sakakah,FIXED,MzPz,Paleozoic,Devonian and Cretaceous sandstone,2087.3,626,104,https://kevinalexandr19.github.io/arabian-geology-3d/#8.0/30.0489/40.1617
+AG03178,akhdar-core,LEFT,J,Jurassic,,898.87,1141,1360,https://kevinalexandr19.github.io/arabian-geology-3d/#8.6/23.251/57.6432
+AG03203,akhdar-core,LEFT,TrP,Triassic,Permian-Triassic,511.75,1451,1341,https://kevinalexandr19.github.io/arabian-geology-3d/#9.0/23.2767/57.486
+AG03222,akhdar-core,LEFT,Pz,Paleozoic,,388.41,1231,1559,https://kevinalexandr19.github.io/arabian-geology-3d/#9.2/23.2767/57.2936
+AG04197,sabkha-coast,LEFT,Qsk,Neogene-Quaternary surficial deposits,Sabkha,11.57,4,144,https://kevinalexandr19.github.io/arabian-geology-3d/#11.7/21.1585/39.1876
+AG04180,undivided,LEFT,Pz,Paleozoic,,1267.76,47,67,https://kevinalexandr19.github.io/arabian-geology-3d/#8.3/20.6465/58.1273
+AG03076,undivided,LEFT,Pz,Paleozoic,,1180.45,270,399,https://kevinalexandr19.github.io/arabian-geology-3d/#8.4/23.374/58.5195
+AG00669-a,undivided,LEFT,Q,Neogene-Quaternary surficial deposits,,1124.44,1082,318,https://kevinalexandr19.github.io/arabian-geology-3d/#8.4/28.697/35.5798
+AG04587,undivided,LEFT,Pz,Paleozoic,,935.01,133,105,https://kevinalexandr19.github.io/arabian-geology-3d/#8.6/19.9656/57.736
+AG06152,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,529.92,1540,703,https://kevinalexandr19.github.io/arabian-geology-3d/#9.0/14.8434/45.6238
+AG06184,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,445.11,1272,372,https://kevinalexandr19.github.io/arabian-geology-3d/#9.1/14.8087/46.2461
+AG03222,undivided,LEFT,Pz,Paleozoic,,388.41,1231,1559,https://kevinalexandr19.github.io/arabian-geology-3d/#9.2/23.2767/57.2936
+AG04489,undivided,LEFT,Pz,Paleozoic,,248.89,121,104,https://kevinalexandr19.github.io/arabian-geology-3d/#9.5/20.2688/57.7429
+AG06307,undivided,LEFT,Pz,Paleozoic,,171.43,467,703,https://kevinalexandr19.github.io/arabian-geology-3d/#9.8/14.3091/48.0034
+AG01068,undivided,LEFT,MzPz,Paleozoic,Paleozoic-Mesozoic,148.38,695,77,https://kevinalexandr19.github.io/arabian-geology-3d/#9.9/29.2661/39.8629
+AG06543,undivided,LEFT,Q,Neogene-Quaternary surficial deposits,,128.56,2196,193,https://kevinalexandr19.github.io/arabian-geology-3d/#10.0/13.9508/45.7738
+AG06324,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,120.72,1326,138,https://kevinalexandr19.github.io/arabian-geology-3d/#10.0/14.3255/46.8799
+AG06308,undivided,LEFT,Pz,Paleozoic,,98.11,452,605,https://kevinalexandr19.github.io/arabian-geology-3d/#10.2/14.3432/48.7042
+AG06542,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,92.61,2224,214,https://kevinalexandr19.github.io/arabian-geology-3d/#10.2/13.9817/45.7395
+AG05713,undivided,LEFT,Pz,Paleozoic,,91.04,31,328,https://kevinalexandr19.github.io/arabian-geology-3d/#10.2/17.0431/54.7171
+AG03612,undivided,LEFT,Q,Neogene-Quaternary surficial deposits,,89.24,215,22,https://kevinalexandr19.github.io/arabian-geology-3d/#10.3/22.4391/56.671
+AG06311,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,71.03,1271,249,https://kevinalexandr19.github.io/arabian-geology-3d/#10.4/14.3877/46.4317
+AG03393,undivided,LEFT,Q,Neogene-Quaternary surficial deposits,,68.96,166,8,https://kevinalexandr19.github.io/arabian-geology-3d/#10.4/23.2349/50.0006
+AG01058,undivided,LEFT,MzPz,Paleozoic,Paleozoic-Mesozoic,60.67,671,20,https://kevinalexandr19.github.io/arabian-geology-3d/#10.5/29.3562/40.0553
+AG02974,undivided,LEFT,Q,Neogene-Quaternary surficial deposits,,52.03,209,29,https://kevinalexandr19.github.io/arabian-geology-3d/#10.6/23.9465/55.6263
+AG06315,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,49.71,86,272,https://kevinalexandr19.github.io/arabian-geology-3d/#10.7/14.3617/48.9679
+AG06488,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,40.34,537,235,https://kevinalexandr19.github.io/arabian-geology-3d/#10.8/13.3142/44.8295
+AG06283,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,38.69,1586,349,https://kevinalexandr19.github.io/arabian-geology-3d/#10.9/14.4908/45.6059
+AG06546,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,32.87,976,323,https://kevinalexandr19.github.io/arabian-geology-3d/#11.0/13.9083/45.936
+AG06170,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,32.04,1399,373,https://kevinalexandr19.github.io/arabian-geology-3d/#11.0/14.9354/45.8337
+AG05801,undivided,LEFT,Pz,Paleozoic,,26.95,-1260,759,https://kevinalexandr19.github.io/arabian-geology-3d/#11.1/16.7012/53.5297
+AG04481,undivided,LEFT,Pz,Paleozoic,,26.43,64,39,https://kevinalexandr19.github.io/arabian-geology-3d/#11.1/20.4313/57.903
+AG06424,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,21.98,860,106,https://kevinalexandr19.github.io/arabian-geology-3d/#11.3/13.8935/46.0405
+AG00906,undivided,LEFT,MzPz,Paleozoic,Paleozoic-Mesozoic,21.45,673,29,https://kevinalexandr19.github.io/arabian-geology-3d/#11.3/29.8649/39.6623
+AG05993,undivided,LEFT,Q,Neogene-Quaternary surficial deposits,,18.72,665,272,https://kevinalexandr19.github.io/arabian-geology-3d/#11.4/15.8283/49.014
+AG01022,undivided,LEFT,MzPz,Paleozoic,Paleozoic-Mesozoic,18.54,666,20,https://kevinalexandr19.github.io/arabian-geology-3d/#11.4/29.47/39.6146
+AG00939,undivided,LEFT,MzPz,Paleozoic,Paleozoic-Mesozoic,18.08,620,42,https://kevinalexandr19.github.io/arabian-geology-3d/#11.4/29.7938/39.8506
+AG06407,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,16.94,424,76,https://kevinalexandr19.github.io/arabian-geology-3d/#11.5/13.9309/47.2195
+AG01038,undivided,LEFT,MzPz,Paleozoic,Paleozoic-Mesozoic,16.8,660,14,https://kevinalexandr19.github.io/arabian-geology-3d/#11.5/29.4395/39.968
+AG04819,undivided,LEFT,Pz,Paleozoic,,15.16,80,35,https://kevinalexandr19.github.io/arabian-geology-3d/#11.5/19.6595/57.4623
+AG03056,undivided,LEFT,Q,Neogene-Quaternary surficial deposits,,14.88,165,9,https://kevinalexandr19.github.io/arabian-geology-3d/#11.6/23.7831/55.4907
+AG03830,undivided,LEFT,Q,Neogene-Quaternary surficial deposits,,13.13,891,9,https://kevinalexandr19.github.io/arabian-geology-3d/#11.6/22.0124/43.2607
+AG06436,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,12.82,247,23,https://kevinalexandr19.github.io/arabian-geology-3d/#11.7/13.7759/47.2322
+AG00927,undivided,LEFT,MzPz,Paleozoic,Paleozoic-Mesozoic,12.23,676,23,https://kevinalexandr19.github.io/arabian-geology-3d/#11.7/29.8242/39.7708
+AG06149,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,11.31,1158,425,https://kevinalexandr19.github.io/arabian-geology-3d/#11.8/15.0316/45.5721
+AG06485,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,10.11,526,160,https://kevinalexandr19.github.io/arabian-geology-3d/#11.8/13.3693/44.7748
+AG06261,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,10.09,1475,316,https://kevinalexandr19.github.io/arabian-geology-3d/#11.8/14.5796/45.7037
+AG06405,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,9.67,2161,287,https://kevinalexandr19.github.io/arabian-geology-3d/#11.9/13.9286/45.5475
+AG06370,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,9.08,1804,89,https://kevinalexandr19.github.io/arabian-geology-3d/#11.9/14.1675/45.9233
+AG06350,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,8.66,1561,145,https://kevinalexandr19.github.io/arabian-geology-3d/#11.9/14.2647/45.9859
+AG06391,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,7.41,2177,55,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/14.0413/45.9522
+AG06497,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,7.31,533,34,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/13.2549/44.5639
+AG06264,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,7.2,132,90,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/14.5708/49.16
+AG06447,undivided,LEFT,Q,Neogene-Quaternary surficial deposits,,6.96,-8,25,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/13.6232/42.7528
+AG04582,undivided,LEFT,Pz,Paleozoic,,6.78,103,24,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/20.228/57.5711
+AG06540,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,6.52,1979,29,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/14.1009/45.9272
+AG06229,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,6.35,1342,165,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/14.7027/45.7276
+AG03955,undivided,LEFT,Pz,Paleozoic,,5.57,866,15,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/21.7655/43.1079
+AG06339,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,5.02,1543,48,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/14.3204/46.0821
+AG00669-c,undivided,LEFT,Q,Neogene-Quaternary surficial deposits,,4.12,1398,97,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/29.2553/35.5198
+AG04575,undivided,LEFT,Pz,Paleozoic,,4.05,94,3,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/20.2489/57.6098
+AG04560,undivided,LEFT,Pz,Paleozoic,,3.8,119,13,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/20.2781/57.6527
+AG03873,undivided,LEFT,Q,Neogene-Quaternary surficial deposits,,3.37,879,2,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/21.9418/43.2708
+AG06358,undivided,LEFT,PzpC,Precambrian basement,Paleozoic-Precambrian,3.2,358,141,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/14.2387/48.5997
+AG03086,offshore,LEFT,Qsk,Neogene-Quaternary surficial deposits,Sabkha,175.02,-13,7,https://kevinalexandr19.github.io/arabian-geology-3d/#9.8/23.8396/51.4588
+AG05440,offshore,LEFT,T,Paleogene-Neogene sedimentary,,156.53,-65,153,https://kevinalexandr19.github.io/arabian-geology-3d/#9.9/17.918/56.1466
+AG05793,offshore,LEFT,K,Cretaceous,,127.05,-222,838,https://kevinalexandr19.github.io/arabian-geology-3d/#10.0/16.6913/53.3712
+AG02259,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Alluvium and gravel,99.75,-6,15,https://kevinalexandr19.github.io/arabian-geology-3d/#10.2/25.4919/36.7543
+AG05811,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Reef limestone,43.06,-10,26,https://kevinalexandr19.github.io/arabian-geology-3d/#10.8/16.6746/41.7703
+AG05801,offshore,LEFT,Pz,Paleozoic,,26.95,-1260,759,https://kevinalexandr19.github.io/arabian-geology-3d/#11.1/16.7012/53.5297
+AG05820,offshore,LEFT,K,Cretaceous,,24.09,-684,793,https://kevinalexandr19.github.io/arabian-geology-3d/#11.2/16.5966/53.0148
+AG05828,offshore,LEFT,K,Cretaceous,,18.23,-18,332,https://kevinalexandr19.github.io/arabian-geology-3d/#11.4/16.5542/52.8319
+AG05841,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Alluvium and gravel,10.81,-14,18,https://kevinalexandr19.github.io/arabian-geology-3d/#11.8/16.5647/42.3502
+AG01643,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Alluvium and gravel,10.49,-58,53,https://kevinalexandr19.github.io/arabian-geology-3d/#11.8/27.1037/35.7417
+AG01489,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Alluvium and gravel,10.44,-33,104,https://kevinalexandr19.github.io/arabian-geology-3d/#11.8/27.6669/35.2699
+AG05568,offshore,LEFT,pC,Precambrian basement,,10.02,-350,610,https://kevinalexandr19.github.io/arabian-geology-3d/#11.8/17.4758/55.8448
+AG05791,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Reef limestone,8.43,-11,24,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/16.8052/42.1809
+AG05834,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Reef limestone,7.74,-12,18,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/16.5817/42.2757
+AG05770,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Reef limestone,7.64,-17,26,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/16.9412/41.7921
+AG05753,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Reef limestone,7.44,-16,14,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/17.0408/41.7282
+AG05768,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Alluvium and gravel,7.1,-15,12,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/16.9813/42.3997
+AG06447,offshore,LEFT,Q,Neogene-Quaternary surficial deposits,,6.96,-8,25,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/13.6232/42.7528
+AG05797,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Reef limestone,6.17,-8,2,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/16.7643/41.7326
+AG05728,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Reef limestone,6.15,-12,11,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/17.1608/42.2119
+AG02277,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Alluvium and gravel,5.84,-35,227,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/25.5197/36.6338
+AG05830,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Reef limestone,4.25,-34,9,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/16.5915/41.9042
+AG01808,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Alluvium and gravel,3.95,-23,20,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/26.673/36.0715
+AG04942,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Alluvium and gravel,3.82,-23,14,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/19.4903/40.7778
+AG05757,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Reef limestone,3.63,-10,6,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/17.043/42.3007
+AG04775,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Alluvium and gravel,3.38,-25,24,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/20.0349/40.3551
+AG02379,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Alluvium and gravel,2.71,-39,2,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/25.2874/37.0462
+AG01365,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Alluvium and gravel,2.19,-25,40,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/28.0412/34.729

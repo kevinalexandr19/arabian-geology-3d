@@ -2,7 +2,7 @@
  "source": "AWS Terrain Tiles (Terrarium), z7, EPSG:3857 grid, ~1.2 km/px",
  "method": "per-pixel statistics of all pixels whose centre falls inside the polygons",
  "level1": {
-  "Precambrian basement (Arabian Shield)": {
+  "Precambrian basement": {
    "min": -882,
    "p10": 367,
    "median": 957,
@@ -17,7 +17,7 @@
    "median": 925,
    "p90": 1221,
    "max": 2775,
-   "n_px": 127621,
+   "n_px": 127637,
    "n_neg": 56
   },
   "Triassic": {
@@ -56,7 +56,7 @@
    "n_px": 446446,
    "n_neg": 1155
   },
-  "Cenozoic volcanics": {
+  "Cenozoic igneous rocks": {
    "min": -405,
    "p10": 586,
    "median": 1053,
@@ -71,28 +71,28 @@
    "median": 311,
    "p90": 903,
    "max": 2992,
-   "n_px": 919574,
+   "n_px": 919558,
    "n_neg": 3445
   }
  },
  "level2": {
   "Alluvium and gravel": {
    "min": -3740,
-   "p10": 38,
-   "median": 500,
-   "p90": 971,
+   "p10": 39,
+   "median": 503,
+   "p90": 972,
    "max": 2992,
-   "n_px": 310266,
-   "n_neg": 2542
+   "n_px": 309663,
+   "n_neg": 2236
   },
   "Cambrian-Ordovician": {
-   "min": -9,
-   "p10": 780,
+   "min": 511,
+   "p10": 782,
    "median": 1003,
    "p90": 1208,
    "max": 1754,
-   "n_px": 37645,
-   "n_neg": 13
+   "n_px": 37569,
+   "n_neg": 0
   },
   "Carboniferous-Permian": {
    "min": 588,
@@ -119,6 +119,15 @@
    "p90": 872,
    "max": 2401,
    "n_px": 1081,
+   "n_neg": 0
+  },
+  "Devonian and Cretaceous sandstone": {
+   "min": 547,
+   "p10": 584,
+   "median": 626,
+   "p90": 688,
+   "max": 817,
+   "n_px": 1867,
    "n_neg": 0
   },
   "Eolian sand": {
@@ -148,6 +157,15 @@
    "n_px": 6768,
    "n_neg": 46
   },
+  "Hormuz salt dome": {
+   "min": -9,
+   "p10": -1,
+   "median": 16,
+   "p90": 65,
+   "max": 122,
+   "n_px": 92,
+   "n_neg": 13
+  },
   "Jurassic-Cretaceous": {
    "min": -60,
    "p10": 29,
@@ -156,6 +174,15 @@
    "max": 2003,
    "n_px": 939,
    "n_neg": 38
+  },
+  "Masirah ophiolite": {
+   "min": -5,
+   "p10": 4,
+   "median": 27,
+   "p90": 72,
+   "max": 212,
+   "n_px": 525,
+   "n_neg": 27
   },
   "Neogene-Quaternary gravels": {
    "min": 2,
@@ -176,12 +203,12 @@
    "n_neg": 0
   },
   "Paleozoic-Mesozoic": {
-   "min": 547,
-   "p10": 585,
-   "median": 634,
-   "p90": 700,
+   "min": 601,
+   "p10": 658,
+   "median": 681,
+   "p90": 715,
    "max": 891,
-   "n_px": 2130,
+   "n_px": 263,
    "n_neg": 0
   },
   "Paleozoic-Precambrian": {
@@ -202,13 +229,22 @@
    "n_px": 2478,
    "n_neg": 19
   },
+  "Reef limestone": {
+   "min": -159,
+   "p10": -28,
+   "median": 0,
+   "p90": 15,
+   "max": 51,
+   "n_px": 632,
+   "n_neg": 306
+  },
   "Sabkha": {
    "min": -93,
    "p10": 2,
    "median": 56,
-   "p90": 108,
-   "max": 1243,
-   "n_px": 21813,
+   "p90": 107,
+   "max": 1130,
+   "n_px": 21768,
    "n_neg": 619
   },
   "Triassic-Jurassic": {
@@ -228,6 +264,127 @@
    "max": 3567,
    "n_px": 21977,
    "n_neg": 0
+  }
+ },
+ "regions": {
+  "southwest": [
+   41.0,
+   12.0,
+   54.0,
+   17.5
+  ],
+  "hajar": [
+   55.5,
+   22.0,
+   60.0,
+   26.6
+  ],
+  "nafud": [
+   38.0,
+   26.5,
+   45.0,
+   30.5
+  ]
+ },
+ "regional": {
+  "Triassic": {
+   "southwest": null,
+   "hajar": {
+    "min": -795,
+    "p10": 139,
+    "median": 662,
+    "p90": 1665,
+    "max": 2802,
+    "n_px": 1696,
+    "n_neg": 19
+   },
+   "rest": {
+    "min": 536,
+    "p10": 595,
+    "median": 684,
+    "p90": 765,
+    "max": 1001,
+    "n_px": 6790,
+    "n_neg": 0
+   }
+  },
+  "Jurassic": {
+   "southwest": {
+    "min": 80,
+    "p10": 666,
+    "median": 1542,
+    "p90": 2235,
+    "max": 3272,
+    "n_px": 15735,
+    "n_neg": 0
+   },
+   "hajar": {
+    "min": 403,
+    "p10": 552,
+    "median": 1141,
+    "p90": 1911,
+    "max": 2372,
+    "n_px": 706,
+    "n_neg": 0
+   },
+   "rest": {
+    "min": 36,
+    "p10": 620,
+    "median": 752,
+    "p90": 935,
+    "max": 1943,
+    "n_px": 41043,
+    "n_neg": 0
+   }
+  },
+  "Cretaceous": {
+   "southwest": {
+    "min": -1128,
+    "p10": 372,
+    "median": 918,
+    "p90": 1901,
+    "max": 3055,
+    "n_px": 12184,
+    "n_neg": 126
+   },
+   "hajar": {
+    "min": -393,
+    "p10": 166,
+    "median": 477,
+    "p90": 917,
+    "max": 2662,
+    "n_px": 34374,
+    "n_neg": 105
+   },
+   "rest": {
+    "min": -5,
+    "p10": 476,
+    "median": 606,
+    "p90": 748,
+    "max": 1096,
+    "n_px": 98450,
+    "n_neg": 28
+   }
+  },
+  "Eolian sand": {
+   "nafud": {
+    "min": 407,
+    "p10": 600,
+    "median": 772,
+    "p90": 968,
+    "max": 1253,
+    "n_px": 72377,
+    "n_neg": 0
+   },
+   "rest": {
+    "min": -49,
+    "p10": 89,
+    "median": 225,
+    "p90": 769,
+    "max": 1491,
+    "n_px": 482541,
+    "n_neg": 280
+   }
   }
  }
 }

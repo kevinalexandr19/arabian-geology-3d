@@ -18,20 +18,20 @@ OUT = ROOT / "docs" / "data" / "units.json"
 
 # Legend order: oldest to youngest, then volcanics, then surficial.
 L1_ORDER = [
-    "Precambrian basement (Arabian Shield)",
+    "Precambrian basement",
     "Paleozoic",
     "Triassic",
     "Jurassic",
     "Cretaceous",
     "Paleogene-Neogene sedimentary",
-    "Cenozoic volcanics",
+    "Cenozoic igneous rocks",
     "Neogene-Quaternary surficial deposits",
 ]
 
 # GLG -> (age, generalized lithology). Codes present in the peninsula clip only.
 UNITS = {
     "pC": ("Precambrian (mainly Neoproterozoic, ~870–540 Ma)",
-           "Arc volcanic and volcaniclastic rocks, gneiss, ophiolite belts and granitoid plutons of the Arabian Shield"),
+           "Arc volcanic and volcaniclastic rocks, gneiss, ophiolite belts and granitoid plutons; most of it forms the Arabian Shield"),
     "PzpC": ("Late Precambrian – early Paleozoic",
              "Late Neoproterozoic to early Paleozoic sedimentary and volcanic rocks and post-orogenic granites, undivided"),
     "Cm": ("Cambrian",
@@ -87,6 +87,26 @@ UNITS = {
 }
 
 
+# Level 2 labels set in polygon_overrides.csv whose rocks differ from the note of their GLG code: (age, lithology).
+LABELS = {   # key: label, or "GLG|label" where the label is also a normal unit label
+    "Reef limestone": ("Quaternary",
+                       "Uplifted coral-reef limestone and lagoonal deposits"),
+    "Hormuz salt dome": ("Ediacaran – Cambrian (the salt rose to the surface much later)",
+                         "Salt, gypsum and anhydrite with blocks of dolomite, shale and volcanic rock, brought up by a salt dome"),
+    # Same text as Qf, so that a polygon relabelled from another code (Qsk near AlUla) does not keep the old rock note
+    "Alluvium and gravel": UNITS["Qf"],
+    # AG01889 near AlUla: hills mapped as sabkha, moved to the class of the Cm polygons beside it
+    "Qsk|Cambrian-Ordovician": ("Cambrian – Ordovician",
+                                "Probably sandstone, like the units beside it (the source maps a sabkha here, but imagery shows hills)"),
+    # Masirah: K-Ar 126-158 Ma on gabbros (Semail: 90-95 Ma)
+    "Masirah ophiolite": ("Late Jurassic – Early Cretaceous",
+                          "Ocean-floor rocks (peridotite, gabbro, dykes and basalt); older than the Semail ophiolite and separate from it"),
+    # Sakakah: Meissner and others, USGS OFR 89-342 (Al Jubah and Wasia formations)
+    "Devonian and Cretaceous sandstone": ("Devonian in the west, probably Middle Cretaceous in the east",
+                                          "Sandstone with shale and siltstone; the two ages look alike and their contact is hard to trace (USGS OFR 89-342)"),
+}
+
+
 def main():
     rows = list(csv.DictReader(CLASSES_CSV.open(encoding="utf-8")))
     classes = {}
@@ -118,6 +138,7 @@ def main():
     out = {
         "classes": [classes[n] for n in L1_ORDER],
         "units": units,
+        "labels": {k: {"age": a, "lithology": l} for k, (a, l) in LABELS.items()},
         "lithology_note": "Generalized regional summary compiled for this map; geo2bg itself has only the age code.",
         "source": {
             "citation": "Pollastro, R.M., Karshbaum, A.S., and Viger, R.J., 1999, Maps showing the geology, oil and gas fields and geologic provinces of the Arabian Peninsula: USGS Open-File Report 97-470B",

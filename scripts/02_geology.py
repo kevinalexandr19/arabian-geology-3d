@@ -2,6 +2,7 @@
 
 Input:  data/interim/geology_peninsula.gpkg   (from 01_download.py; one row per pid)
 Output: docs/data/geology.geojson             (EPSG:4326; pid, GLG, level1_class, level1_colour, level2_label)
+        docs/data/contacts.geojson            (boundary lines the viewer draws from zoom 8, see contact_lines)
 
 Steps
 1. coverage_clean: geo2bg's neighbouring polygons share edges geometrically but not vertex-for-vertex,
@@ -35,6 +36,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "data" / "interim" / "geology_peninsula.gpkg"
 POLY_TABLE = ROOT / "data" / "geology_polygons.csv"
 OUT = ROOT / "docs" / "data" / "geology.geojson"
+LINES = ROOT / "docs" / "data" / "contacts.geojson"
+OVERRIDES = ROOT / "scripts/polygon_overrides.csv"
 UNADJUSTED = ROOT / "data" / "interim" / "geology_web_unadjusted.gpkg"   # before/after maps
 
 TOLERANCE = 0.004  # deg (~400 m); coverage_simplify tolerance
@@ -56,6 +59,42 @@ def round_coords(geoms: np.ndarray, decimals: int) -> np.ndarray:
 
 def area_km2(geoms) -> np.ndarray:
     return gpd.GeoSeries(geoms, crs=4326).to_crs(EQUAL_AREA).area.to_numpy() / 1e6
+
+
+def contact_lines(geoms, gdf) -> dict:
+    """Boundaries that mean something: between polygons with a different code or label, plus the outer edge.
+
+    geo2bg merged many 1963 units, so about a third of the shared boundary separates two polygons with the same
+    code and label; drawn, it looks like a geological contact. The polygons keep their pids; only the lines go.
+    One MultiLineString per pair of Level 1 classes (a, b), so the legend toggles can filter it."""
+    rings, poly = shapely.get_rings(geoms, return_index=True)
+    xy, r = shapely.get_coordinates(rings, return_index=True)
+    k = np.flatnonzero(r[1:] == r[:-1])
+    ij = np.round(xy * 10**PRECISION).astype(np.int64)
+    p, q = ij[k], ij[k + 1]
+    swap = (p[:, 0] > q[:, 0]) | ((p[:, 0] == q[:, 0]) & (p[:, 1] > q[:, 1]))
+    p[swap], q[swap] = q[swap], p[swap].copy()
+    s = pd.DataFrame(np.hstack([p, q]), columns=["x0", "y0", "x1", "y1"])
+    s["i"] = poly[r[k]]
+    s = s[(s.x0 != s.x1) | (s.y0 != s.y1)]
+    e = s.groupby(["x0", "y0", "x1", "y1"]).i.agg(["min", "max", "size"]).reset_index()
+    assert e["size"].max() <= 2, "a boundary segment is shared by more than two polygons"
+    unit = (gdf["GLG"] + "|" + gdf["level2_label"].fillna("")).to_numpy()
+    cls = gdf["level1_class"].to_numpy()
+    lo, hi = e["min"].to_numpy(), e["max"].to_numpy()
+    # A polygon corrected by hand keeps its source code, so compare it with its neighbours by class and label only.
+    named = (gdf["level1_class"] + "|" + gdf["level2_label"].fillna("")).to_numpy()
+    fixed = gdf["pid"].isin(pd.read_csv(OVERRIDES)["pid"]).to_numpy()
+    same = (unit[lo] == unit[hi]) | ((fixed[lo] | fixed[hi]) & (named[lo] == named[hi]) & gdf["level2_label"].fillna("").ne("").to_numpy()[lo])
+    keep = (e["size"].to_numpy() == 1) | ~same
+    seg = shapely.linestrings(e[["x0", "y0", "x1", "y1"]].to_numpy().reshape(-1, 2, 2) / 10**PRECISION)
+    print(f"Contact lines: {keep.sum():,} of {len(e):,} boundary segments kept (the rest separate identical units)")
+    pairs = pd.Series([tuple(sorted(c)) for c in zip(cls[lo], cls[hi])])
+    feats = []
+    for (a, b), idx in pairs[keep].groupby(pairs[keep]).groups.items():
+        line = shapely.line_merge(shapely.multilinestrings(seg[idx]))
+        feats.append({"type": "Feature", "properties": {"a": a, "b": b}, "geometry": shapely.geometry.mapping(line)})
+    return {"type": "FeatureCollection", "features": feats}
 
 
 def main() -> None:
@@ -118,6 +157,9 @@ def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, "w") as f:
         json.dump({"type": "FeatureCollection", "features": feats}, f, separators=(",", ":"))
+
+    LINES.write_text(json.dumps(contact_lines(simple, gdf), separators=(",", ":")))
+    print(f"Wrote {LINES.relative_to(ROOT)}: {LINES.stat().st_size / 1e6:.2f} MB")
 
     mb = OUT.stat().st_size / 1e6
     n_out = shapely.get_num_coordinates(simple).sum()

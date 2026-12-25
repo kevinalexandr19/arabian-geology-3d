@@ -11,8 +11,8 @@ Arabia 3D is an interactive 3D map of the generalized bedrock geology of the Ara
 - **3D terrain with scale-aware vertical exaggeration.** Relief is tiny next to regional distances: with the whole peninsula on screen, 3,000 m is about one pixel at true scale. So by default the exaggeration follows the zoom, as on a raised-relief map: 16× for the whole peninsula, 5.7× at zoom 8 (a mountain range), 1.5× from zoom 11.5 inwards. A slider (0–20×) sets a fixed factor instead. The factor in force is always shown beside the scale bar.
 - **Relief shading from four lights** (multidirectional hillshade), so an escarpment is shaded whichever way it faces. Strength and light direction are adjustable. **Sky and distance haze** give depth to oblique views.
 - **2D / 3D and Orbit buttons** on the map: look straight down, tilt, or turn slowly around the centre of the view (one turn per minute).
-- **Geology in eight classes** (Precambrian basement to Neogene-Quaternary surficial deposits), with adjustable opacity. Each class can be switched on or off in the legend.
-- **Elevation statistics window.** **Elevation statistics** in the side panel opens a window with box plots of the terrain beneath each class and selected features (harrats, Yemen traps, eolian sand, sabkha), a table of values and short observations on the geology–relief correlation.
+- **Geology in eight classes** (Precambrian basement to Neogene-Quaternary surficial deposits), with adjustable opacity. Each class can be switched on or off in the legend; the geo2bg source codes are in the popups.
+- **Elevation statistics window.** **Elevation statistics** in the side panel opens a window with box plots of the terrain beneath each class and selected features (harrats, Yemen traps, eolian sand, sabkha), a table of values and a plain-language explanation of what the numbers show.
 - **Guided tour** of eleven stops (the Arabian Shield, the Hijaz–Asir escarpment, Harrat Rahat and Khaybar, the Arabian Platform, the Tuwaiq escarpment, the Rub' al Khali, Highway 10 (the world's longest straight road, 240 km, Guinness World Records), the Hajar Mountains, the Yemen highlands, Dhofar, the UAE sabkhas and Musandam). Each stop has a camera preset, a two-sentence caption, flags on key summits, area labels, outlines of the featured units and, where relevant, a traced escarpment. The two overview stops (Shield, Platform) fade every other class. **◀ Prev / Next ▶** in the caption step through the stops by hand.
 - **Elevation profile tool.** The **Profile** button (top right) opens a window at the bottom of the map: click two points and get the terrain profile in true metres, filled with the Level 1 colour of the geology underneath, with the vertical exaggeration of the chart and the share of each class. Hover (or drag a finger) along the profile to see distance, elevation and unit, with a matching dot on the map.
 - **Stratigraphic column window.** A generalized column of the Arabian Platform (Saq Sandstone to the Hofuf Formation) in the Level 1 colours, with lithology patterns, approximate thicknesses and the escarpment-forming units (Khuff, Tuwaiq Mountain, Jubaila, Aruma, Umm er Radhuma).
@@ -47,16 +47,16 @@ Source: USGS Open-File Report 97-470-B (geo2bg), whose only geological attribute
 
 | Class | Colour | geo2bg codes |
 |---|---|---|
-| Precambrian basement (Arabian Shield) | `#E8456B` | pC, PzpC |
+| Precambrian basement | `#E8456B` | pC, PzpC |
 | Paleozoic | `#9DBF95` | Cm, OCm, DSO, D, P, Pz, MzPz |
 | Triassic | `#8B3A9A` | Tr, TrP |
 | Jurassic | `#2BA6C9` | J, JTr |
-| Cretaceous | `#6DBE45` | K, KJ, TK |
+| Cretaceous | `#097F08` | K, KJ, TK |
 | Paleogene-Neogene sedimentary | `#EE8E4A` | T |
-| Cenozoic volcanics | `#D9B400` | QTv, Qv, TKv, TKi, Czi |
+| Cenozoic igneous rocks | `#D9B400` | QTv, Qv, TKv, TKi, Czi |
 | Neogene-Quaternary surficial deposits | `#F5EFAA` | Qe, Qf, Q, Qsk, QT |
 
-**Level 2** is an optional label shown in popups, not a colour. It gives a finer age range from the source code (for example Cambrian-Ordovician, Permian-Triassic) or a named feature (Harrats, Yemen traps, Sabkha, Eolian sand, Alluvium and gravel, Neogene-Quaternary gravels, Cenozoic intrusives).
+**Level 2** is an optional label shown in popups, not a colour. It gives a finer age range from the source code (for example Cambrian-Ordovician, Permian-Triassic) or a named feature (Harrats, Yemen traps, Sabkha, Eolian sand, Alluvium and gravel, Neogene-Quaternary gravels, Cenozoic intrusives, Reef limestone, Hormuz salt dome, Masirah ophiolite, Devonian and Cretaceous sandstone).
 
 Limits of the source data:
 - geo2bg does not subdivide its "Tertiary" unit (T), so Paleocene–Eocene, Oligocene and Miocene–Pliocene are mapped together as Paleogene-Neogene. "Tertiary" is not a formal ICS unit, so it is not used in class names.
@@ -114,6 +114,8 @@ Screenshots written by `ui_check.py`, `view3d_check.py`, `m4_screenshots.py` and
 | `python notebooks/contacts_before_after.py` | before/after maps of the contact adjustment → `notebooks/contacts/*.png` |
 | `python notebooks/make_preview.py` | renders the 1200×630 link-preview card → `docs/preview.png` |
 | `python notebooks/ui_check.py` | interface check, desktop and phone: loading message, cursor readout against the terrain tile, legend toggles, the three windows (statistics against `elev_stats.json`), overlay toggles, popup, Explore cards, tour and profile tool → PASS/FAIL lines and `notebooks/ui_*.png` |
+| `python notebooks/colour_blind_check.py` | the eight class colours under protanopia, deuteranopia and tritanopia → `notebooks/colour_blind_check.csv` and `.png` |
+| `python notebooks/polygon_audit.py` | status of the geology polygons → `data/geology_polygons_report.md` and `data/geology_polygons_flags.csv` |
 | `python notebooks/view3d_check.py` | 3D-view check: exaggeration against zoom, Display sliders, 2D / 3D, Orbit, flags on the terrain, popups against point-in-polygon and the profile tool on the exaggerated terrain → PASS/FAIL lines and `notebooks/view3d_*.png` |
 | `python notebooks/view3d_before_after.py` | the same three views on an earlier commit (served on port 8001, see the script) and on the current site → `notebooks/view3d_before_after.png` |
 | `python notebooks/m4_screenshots.py` | one screenshot per tour stop → `notebooks/m4_*.png` |
@@ -166,7 +168,7 @@ Dedicated to King Fahd University of Petroleum and Minerals (KFUPM) and its Coll
 
 `01_download.py` downloads the Natural Earth layers into `data/raw/naturalearth/`, reads the OpenStreetMap road extracts in `data/raw/osm/`, clips everything with the peninsula mask and writes the clipped layers to `data/interim/`. The mask is the Natural Earth 10m admin-0 polygons of the seven states, buffered 0.2° seaward, minus all other countries (median line against neighbours' coasts), minus Socotra. It regenerates `data/geology_polygons.csv` and prints a summary.
 
-`02_geology.py` cleans the polygon coverage (GEOS CoverageCleaner, so shared edges match vertex-for-vertex), applies topology-preserving coverage simplification (tolerance 0.004°, no dissolve, every `pid` kept), adjusts mountain-front contacts (below), rounds coordinates to 4 decimals and writes `docs/data/geology.geojson` (~7.0 MB, ~1.9 MB gzipped as served). It stops if the pid set differs from `data/geology_polygons.csv`, if any geometry is empty or invalid, or if gaps or overlaps appear. Shapely ≥ 2.2 (GEOS ≥ 3.14) is needed for `coverage_clean`.
+`02_geology.py` cleans the polygon coverage (GEOS CoverageCleaner, so shared edges match vertex-for-vertex), applies topology-preserving coverage simplification (tolerance 0.004°, no dissolve, every `pid` kept), adjusts mountain-front contacts (below), rounds coordinates to 4 decimals and writes `docs/data/geology.geojson` (~7.0 MB, ~1.9 MB gzipped as served). It also writes `docs/data/contacts.geojson` (~2.1 MB, ~0.7 MB gzipped), the boundary lines between different units; the viewer loads it only when zooming in. It stops if the pid set differs from `data/geology_polygons.csv`, if any geometry is empty or invalid, or if gaps or overlaps appear. Shapely ≥ 2.2 (GEOS ≥ 3.14) is needed for `coverage_clean`.
 
 ### Mountain-front contact adjustment
 

@@ -65,6 +65,8 @@ const style = {
     'dem-hillshade': demSource(),
     'dem-relief': demSource(),
     geology: { type: 'geojson', data: 'data/geology.geojson', attribution: GEO_ATTR },
+    // Contacts between different units (no lines inside a unit). Drawn from zoom 8, so loaded only when needed.
+    contacts: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
     roads: { type: 'geojson', data: 'data/roads.geojson', attribution: OSM_ATTR },
     cities: { type: 'geojson', data: 'data/cities.geojson', attribution: NE_ATTR },
     tour: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
@@ -101,7 +103,7 @@ const style = {
       },
     },
     {
-      id: 'geology-line', type: 'line', source: 'geology', minzoom: 8,
+      id: 'geology-line', type: 'line', source: 'contacts', minzoom: 8,
       paint: {
         'line-color': 'rgba(40, 40, 40, 0.55)',
         'line-width': ['interpolate', ['linear'], ['zoom'], 8, 0.3, 12, 1],
@@ -344,19 +346,28 @@ map.on('sourcedata', () => {
 
 // ---- Legend and class toggles ----
 let units = {};
+let labelNotes = {};   // age and lithology of Level 2 labels that differ from their GLG code
 let source = {};
 const enabled = new Set();
 
 function applyClassFilter() {
-  const f = ['in', ['get', 'level1_class'], ['literal', [...enabled]]];
-  map.setFilter('geology-fill', f);
-  map.setFilter('geology-line', f);
+  const on = ['literal', [...enabled]];
+  map.setFilter('geology-fill', ['in', ['get', 'level1_class'], on]);
+  map.setFilter('geology-line', ['any', ['in', ['get', 'a'], on], ['in', ['get', 'b'], on]]);
   document.querySelectorAll('#legend li').forEach((li) => {
     const on = enabled.has(li.dataset.cls);
     li.classList.toggle('off', !on);
     li.querySelector('input').checked = on;
   });
 }
+
+// The contact lines are fetched the first time the map comes near the zoom that shows them.
+function loadContacts() {
+  if (map.getZoom() < 7) return;
+  map.off('zoom', loadContacts);
+  map.getSource('contacts').setData('data/contacts.geojson');
+}
+map.on('load', () => { map.on('zoom', loadContacts); loadContacts(); });
 
 const fmt = (v) => v.toLocaleString('en-US').replace('-', '−');
 
@@ -369,7 +380,7 @@ function buildLegend(classes) {
     li.innerHTML =
       `<label><input type="checkbox" checked>` +
       `<span class="swatch" style="background:${c.colour}"></span>` +
-      `<span class="text"><span class="name">${c.name}</span><br><span class="codes">${c.codes.join(', ')}</span></span></label>`;
+      `<span class="name">${c.name}</span></label>`;
     li.querySelector('input').addEventListener('change', (e) => {
       if (e.target.checked) enabled.add(c.name); else enabled.delete(c.name);
       applyClassFilter();
@@ -384,17 +395,17 @@ const getJSON = (url) => fetch(url).then((r) => r.json());
 const unitsReady = Promise.all([
   getJSON('data/units.json'),
   getJSON('data/elev_stats.json').catch(() => null),
-]).then(([j, e]) => { units = j.units; source = j.source; buildLegend(j.classes); if (e) buildStats(j.classes, e); });
+]).then(([j, e]) => { units = j.units; labelNotes = j.labels; source = j.source; buildLegend(j.classes); if (e) buildStats(j.classes, e); });
 
 Promise.all([unitsReady, new Promise((res) => map.once('load', res))]).then(applyClassFilter);
 
 // ---- Elevation statistics window ----
 // Box plots on a shared 0..ELEV_MAX m axis; values below 0 (coastal pixels on bathymetry) clip to 0.
 const ELEV_MAX = 3700;
-const SHIELD = 'Precambrian basement (Arabian Shield)';
+const BASEMENT = 'Precambrian basement';
 const L2_FEATURES = [  // [L2 label in elev_stats.json, short name, parent L1 class]
-  ['Yemen traps (Oligocene-Miocene)', 'Yemen traps', 'Cenozoic volcanics'],
-  ['Harrats (Oligocene-Quaternary)', 'Harrats (Oligocene–Quaternary)', 'Cenozoic volcanics'],
+  ['Yemen traps (Oligocene-Miocene)', 'Yemen traps', 'Cenozoic igneous rocks'],
+  ['Harrats (Oligocene-Quaternary)', 'Harrats (Oligocene–Quaternary)', 'Cenozoic igneous rocks'],
   ['Alluvium and gravel', 'Alluvium and gravel', 'Neogene-Quaternary surficial deposits'],
   ['Eolian sand', 'Eolian sand', 'Neogene-Quaternary surficial deposits'],
   ['Neogene-Quaternary gravels', 'Neogene-Quaternary gravels', 'Neogene-Quaternary surficial deposits'],
@@ -422,40 +433,42 @@ function chart(rows) {
 function buildStats(classes, e) {
   const L1 = e.level1, L2 = e.level2 || {};
   const colour = Object.fromEntries(classes.map((c) => [c.name, c.colour]));
-  const short = (n) => (n === SHIELD ? 'Precambrian basement' : n);
-  const rows1 = classes.filter((c) => L1[c.name]).map((c) => [short(c.name), L1[c.name], c.colour])
+  const rows1 = classes.filter((c) => L1[c.name]).map((c) => [c.name, L1[c.name], c.colour])
     .sort((a, b) => b[1].median - a[1].median);
   document.getElementById('stats-chart').innerHTML = chart(rows1);
   const rows2 = L2_FEATURES.filter(([k]) => L2[k]).map(([k, name, parent]) => [name, L2[k], colour[parent]])
     .sort((a, b) => b[1].median - a[1].median);
   document.getElementById('stats-chart-l2').innerHTML = chart(rows2);
 
-  // Observations: wording fixed, numbers read from elev_stats.json.
-  const m = (n) => `${fmt(L1[n].median)} m`;
-  const r = (n) => `${fmt(L1[n].p10)}–${fmt(L1[n].p90)} m`;
-  const notes = [];
-  const V = 'Cenozoic volcanics', traps = L2['Yemen traps (Oligocene-Miocene)'];
-  notes.push(`<b>The highest ground is volcanic or basement.</b> Cenozoic volcanics (median ${m(V)}) and the Precambrian basement (median ${m(SHIELD)}) top the ranking. Both sit on the shoulder of the Red Sea rift, uplifted since the Oligocene` +
-    (traps ? `; the Yemen traps alone have a median of ${fmt(traps.median)} m and reach ${fmt(traps.max)} m near Jabal an-Nabi Shu'ayb.` : '.'));
-  notes.push(`<b>The Shield is a tilted block.</b> Its 10th–90th percentile range spans ${r(SHIELD)}, one of the widest of any class: about 3,000 m along the Hijaz–Asir escarpment, falling gently east to a few hundred metres where the basement passes beneath the sedimentary cover.`);
-  const chain = ['Paleozoic', 'Cretaceous', 'Paleogene-Neogene sedimentary', 'Neogene-Quaternary surficial deposits'].filter((n) => L1[n]);
-  notes.push(`<b>Across the Arabian Platform, younger means lower.</b> Medians fall from ${chain.map((n) => `${short(n)} (${m(n)})`).join(' to ')}. The cover dips gently east and north-east off the Shield, so successively younger units crop out closer to the Gulf, where the land surface reaches sea level.`);
-  if (L1.Jurassic && L1.Triassic && L1.Jurassic.median > L1.Triassic.median) {
-    notes.push(`<b>The Jurassic breaks the trend.</b> Its median (${m('Jurassic')}) is above the Triassic (${m('Triassic')}) and its 90th percentile reaches ${fmt(L1.Jurassic.p90)} m: resistant Tuwaiq limestones hold up the highest cuesta of central Arabia, and Jurassic strata also crop out in the Yemen highlands and the Hajar windows. The Triassic outcrop is small (a narrow cuesta belt), so its numbers are less robust.`);
-  }
-  if (L1.Cretaceous) {
-    notes.push(`<b>Cretaceous: low median, high maximum.</b> Most Cretaceous outcrop is low cuesta country in central and eastern Arabia (median ${m('Cretaceous')}), but the class also contains the Semail ophiolite and Hawasina nappes of the Hajar Mountains, which reach ${fmt(L1.Cretaceous.max)} m.`);
-  }
-  const sab = L2.Sabkha, sand = L2['Eolian sand'];
-  if (sab && sand) {
-    notes.push(`<b>Surficial deposits fill the lows.</b> Sabkhas have a median of ${fmt(sab.median)} m (10th percentile ${fmt(sab.p10)} m): coastal flats at sea level plus inland sabkhas in closed depressions. Eolian sand (median ${fmt(sand.median)} m) mantles the low eastern half of the platform, from the Rub' al Khali to the Dahna and Nafud.`);
-  }
-  document.getElementById('stats-notes').innerHTML = notes.map((n) => `<li>${n}</li>`).join('');
+  // What the numbers show: wording fixed, numbers read from elev_stats.json. Plain language, descriptive only: no
+  // significance claims (neighbouring pixels are not independent). Each note: [L1 classes for the swatches, title, text].
+  const V = 'Cenozoic igneous rocks', PG = 'Paleogene-Neogene sedimentary', SURF = 'Neogene-Quaternary surficial deposits';
+  const m = (st) => `<b>${fmt(st.median)} m</b>`;
+  const J = e.regional.Jurassic, TR = e.regional.Triassic, K = e.regional.Cretaceous;
+  const traps = L2['Yemen traps (Oligocene-Miocene)'], sab = L2.Sabkha, sand = L2['Eolian sand'], nafud = e.regional['Eolian sand'].nafud;
+  const notes = [
+    [[BASEMENT, V], 'The oldest rocks and the youngest lavas share the high ground',
+      `The Precambrian basement (typically ${m(L1[BASEMENT])}) and the Cenozoic igneous rocks (${m(L1[V])}), nearly all of them lava, are more than half a billion years apart in age, yet they have the two highest typical elevations on the map. They are neighbours: most of both lies along the western side of Arabia, which was pushed up as the Red Sea opened over roughly the last 30 million years.`],
+    [[V], 'Yemen is the roof of Arabia, and it is built of lava',
+      `About 30 million years ago, huge eruptions stacked lava flow upon lava flow across Yemen. What is left of that pile, the Yemen traps, typically stands at ${m(traps)}. Its highest point here, ${fmt(traps.max)} m, is on Jabal an-Nabi Shu'ayb, the highest mountain of the Arabian Peninsula.`],
+    [[BASEMENT], 'The Shield is a tilted tabletop',
+      `Come from the Red Sea and the Hijaz–Asir escarpment is a wall, with a crest near 3,000 m in Asir. Come from the east and you barely notice the climb, because the top slopes gently down towards the interior until younger layers cover it. That tilt is why the Shield has such a long bar: the middle 80% of it lies anywhere from ${fmt(L1[BASEMENT].p10)} to ${fmt(L1[BASEMENT].p90)} m.`],
+    [['Paleozoic', 'Cretaceous', PG, SURF], 'Walk east towards the Gulf and you walk downhill through time',
+      `The layers beside the Shield lie like a stack of slightly tilted pages. Heading east, each page you step onto is younger, and usually lower: Paleozoic (${m(L1.Paleozoic)}), Cretaceous (${m(L1.Cretaceous)}), Paleogene–Neogene (${m(L1[PG])}), and finally the loose sand and gravel on top (${m(L1[SURF])}).`],
+    [['Jurassic', 'Triassic'], 'The Jurassic breaks the pattern',
+      `It is younger than the Triassic, so it should sit lower. Instead it is higher: ${m(L1.Jurassic)} against ${m(L1.Triassic)}. Part of the answer is Yemen, where Jurassic rocks are carried up into the highlands (${m(J.southwest)}). Leave out the south-west and the Hajar Mountains and the gap shrinks to ${fmt(J.rest.median - TR.rest.median)} m, but it is still there. In central Arabia, hard Jurassic limestone forms the Tuwaiq escarpment, the long cliff west of Riyadh.`],
+    [['Cretaceous'], 'The Cretaceous leads a double life',
+      `Most of it is modest, open country, typically ${m(L1.Cretaceous)}. But it also climbs to ${fmt(K.southwest.max)} m in the Yemen highlands and ${fmt(K.hajar.max)} m in the Hajar Mountains. In the Hajar, this class includes a slab of ancient ocean floor, the Semail ophiolite, that was pushed up onto Arabia in the Late Cretaceous.`],
+    [[SURF], 'Salt flats hug sea level, but sand climbs',
+      `Sabkhas, the salt flats of the coast and of closed inland basins, are the lowest ground here: half of their area lies below ${m(sab)}. Dune sand is less predictable. Its typical elevation is ${m(sand)}, but the sands of the An Nafud area in the north lie on a plateau at about ${m(nafud)}.`],
+  ];
+  document.getElementById('stats-notes').innerHTML = notes.map(([cls, title, text]) =>
+    `<li><h4><span class="note-sw" aria-hidden="true">${cls.map((c) => `<span class="sw" style="background:${colour[c]}"></span>`).join('')}</span>${title}</h4><p>${text}</p></li>`).join('');
 
   const head = '<tr><th>Class</th><th>min</th><th>p10</th><th>median</th><th>p90</th><th>max</th><th>pixels</th></tr>';
   const body = classes.filter((c) => L1[c.name]).map((c) => {
     const st = L1[c.name];
-    return `<tr><td><span class="sw" style="background:${c.colour}"></span>${esc(short(c.name))}</td>` +
+    return `<tr><td><span class="sw" style="background:${c.colour}"></span>${esc(c.name)}</td>` +
       [st.min, st.p10, st.median, st.p90, st.max, st.n_px].map((v) => `<td>${fmt(v)}</td>`).join('') + '</tr>';
   }).join('');
   document.getElementById('stats-table').innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
@@ -592,7 +605,7 @@ map.on('click', (e) => {
   const geo = map.queryRenderedFeatures(e.point, { layers: ['geology-fill'] })[0];
   if (!geo) return;
   const p = geo.properties;
-  const u = units[p.GLG] || {};
+  const u = { ...units[p.GLG], ...(labelNotes[`${p.GLG}|${p.level2_label}`] || labelNotes[p.level2_label]) };
   const box = [[e.point.x - 4, e.point.y - 4], [e.point.x + 4, e.point.y + 4]];
   const road = map.queryRenderedFeatures(box, { layers: ROAD_LAYERS.filter((l) => map.getLayer(l)) })[0];
   const html =
@@ -642,7 +655,7 @@ const STOPS = [
     bounds: [[35.0, 13.4], [46.4, 29.6]], pitch: 35, bearing: -15,
     marks: {
       areas: [['Arabian Shield', 42.4, 23.6], ['Red Sea', 37.7, 21.2], ['Arabian Platform', 46.6, 27.4]],
-      dim: ['Precambrian basement (Arabian Shield)'],
+      dim: ['Precambrian basement'],
     },
     caption: 'The Arabian Shield is the exposed Neoproterozoic basement of the Arabian Plate: island arcs, ophiolite belts and granites accreted during the East African Orogeny and stabilized by about 550 Ma, now cropping out over some 500,000 km² along the Red Sea. ' +
       'It is a block tilted to the east, highest on the uplifted rift shoulder of the Hijaz and Asir (2,000–3,000 m) and descending eastward to a few hundred metres, where it passes beneath the sedimentary cover.',
@@ -1462,10 +1475,12 @@ const STRAT = [
     { n: 'Qasim Fm', age: 'Ordovician', lith: 'mixed', th: 500, res: 2, note: 'Sandstone and shale, incl. Late Ordovician glacial deposits (Sarah)' },
     { n: 'Saq Sandstone', age: 'Cambrian–Ordovician', lith: 'sand', th: 600, res: 3, esc: 'cliffs (AlUla, Tabuk)', note: 'Fluvial to shallow-marine sandstone; major aquifer' },
   ] },
-  { cls: 'Precambrian basement (Arabian Shield)', period: 'Precambrian', units: [
+  { cls: 'Precambrian basement', period: 'Precambrian', units: [
     { n: 'Arabian Shield', age: 'Neoproterozoic (c. 870–550 Ma)', lith: 'base', th: 0, res: 3, note: 'Island-arc volcanic and sedimentary rocks, ophiolites, gneiss and granites' },
   ] },
 ];
+
+const DARK_FILL = new Set(['Cretaceous', 'Triassic']);   // period labels in white on these
 
 function stratSVG() {
   const colour = {};
@@ -1497,7 +1512,7 @@ function stratSVG() {
     }
     const lines = g.period.includes('–') && y - y0 >= 40 ? g.period.replace('–', '–\n').split('\n') : [g.period];
     per += `<rect x="${perX}" y="${y0}" width="${perW}" height="${y - y0}" fill="${c}" stroke="rgba(0,0,0,.45)"/>` +
-      `<text x="${perX + perW / 2}" y="${(y0 + y) / 2 + 4 - (lines.length - 1) * 6}" text-anchor="middle" class="per">` +
+      `<text x="${perX + perW / 2}" y="${(y0 + y) / 2 + 4 - (lines.length - 1) * 6}" text-anchor="middle" class="per${DARK_FILL.has(g.cls) ? ' on-dark' : ''}">` +
       lines.map((t, k) => `<tspan x="${perX + perW / 2}" dy="${k ? 12 : 0}">${esc(t)}</tspan>`).join('') + `</text>`;
   }
   const pat = `<defs>
@@ -1511,7 +1526,7 @@ function stratSVG() {
   return `<svg viewBox="0 0 ${W} ${y + 10}" class="strat-svg" role="img" aria-label="Generalized stratigraphic column of the Arabian Platform">${pat}${per}${body}</svg>` +
     `<div class="strat-key"><span><i class="k-sand"></i>Sandstone</span><span><i class="k-lime"></i>Limestone / dolomite</span><span><i class="k-shale"></i>Shale</span>` +
     `<span><i class="k-anhy"></i>Anhydrite / gypsum</span><span><i class="k-mixed"></i>Mixed carbonate–clastic</span><span><i class="k-base"></i>Crystalline basement</span><span>▲ escarpment-former</span></div>` +
-    `<p class="strat-vol"><i style="background:${colour['Cenozoic volcanics'] || '#D9B400'}"></i><span><b>Cenozoic volcanics</b> are not part of the layered platform succession: the Yemen traps (flood basalts and silicic volcanics, c. 31–29 Ma) cap the Yemen highlands, and the harrats (alkali basalt fields, Miocene–Holocene) lie directly on the Shield.</span></p>`;
+    `<p class="strat-vol"><i style="background:${colour['Cenozoic igneous rocks'] || '#D9B400'}"></i><span><b>Cenozoic volcanics</b> are not part of the layered platform succession: the Yemen traps (flood basalts and silicic volcanics, c. 31–29 Ma) cap the Yemen highlands, and the harrats (alkali basalt fields, Miocene–Holocene) lie directly on the Shield.</span></p>`;
 }
 document.querySelector('[data-open="strat-win"]').addEventListener('click', () => {
   const box = document.getElementById('strat-col');

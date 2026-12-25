@@ -44,18 +44,21 @@ body { display: flex; }
 .legend { list-style: none; margin: 0; padding: 0; }
 .legend li label {
   display: flex; align-items: center; gap: 8px;
-  padding: 4px 0; cursor: pointer; user-select: none;
+  padding: 3px 0; line-height: 18px; font-size: 13px; cursor: pointer; user-select: none;
 }
+.legend li label:hover .name { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
 .legend input { margin: 0; accent-color: var(--accent); }
 .legend .swatch {
-  flex: none; width: 22px; height: 14px; border-radius: 2px;
+  flex: none; width: 20px; height: 13px; border-radius: 2px;
   border: 1px solid rgba(0,0,0,.25);
 }
-.legend .codes { color: var(--muted); font-size: 11px; }
+.legend .name { flex: 1; min-width: 0; }
 .legend li.off .swatch { opacity: .25; }
 .legend li.off .name { color: var(--muted); }
 
-.legend-actions { display: flex; gap: 6px; margin-top: 6px; }
+/* Beside the section title, left of its arrow, so the buttons take no row of their own. */
+.geology { position: relative; }
+.legend-actions { position: absolute; top: 7px; right: 22px; display: flex; gap: 6px; }
 .legend-actions button {
   font: inherit; font-size: 12px; padding: 2px 8px;
   border: 1px solid var(--line); background: #f6f8fa; border-radius: 4px; cursor: pointer;
@@ -117,7 +120,11 @@ body { display: flex; }
   body.panel-visible .panel-open { display: none; }
 }
 
-.legend .text { flex: 1; min-width: 0; }
+@media (max-width: 700px) {   /* finger-sized rows and buttons */
+  .legend li label { padding: 7px 0; }
+  .legend-actions { top: 3px; right: 26px; }
+  .legend-actions button { padding: 5px 12px; }
+}
 
 /* ---- Bookmarks and tour ---- */
 .bookmarks { display: grid; grid-template-columns: 1fr; gap: 4px; }
@@ -332,12 +339,13 @@ body { display: flex; }
 .sticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .sticks span:first-child { transform: none; }
 
-.snotes { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.snotes li {
-  font-size: 13px; line-height: 1.5; padding: 8px 12px;
-  background: #f7f9fb; border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0;
-}
-.snotes b { color: var(--ink); }
+.snotes { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+.snotes li { max-width: 68ch; }
+.snotes h4 { margin: 0 0 3px; font-size: 15px; line-height: 1.35; display: flex; align-items: baseline; gap: 8px; }
+.snotes p { margin: 0; font-size: 14px; line-height: 1.55; }
+.snotes b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.note-sw { flex: none; display: inline-flex; gap: 2px; }
+.note-sw .sw { vertical-align: -1px; }
 
 .stable-wrap { margin-top: 14px; }
 .stable-wrap > summary { cursor: pointer; font-size: 12px; color: var(--accent); font-weight: 600; }
@@ -492,6 +500,7 @@ body.profiling .readout, body.profiling .intro { display: none; }
 .win-strat { max-width: 760px; }
 .strat-svg { width: 100%; height: auto; display: block; }
 .strat-svg .per { font: 700 10.5px system-ui, sans-serif; fill: #1d232a; }
+.strat-svg .per.on-dark { fill: #fff; }
 .strat-svg .un { font: 600 12px system-ui, sans-serif; fill: #1d232a; }
 .strat-svg .th { font-weight: 400; fill: #5d6873; }
 .strat-svg .ua { font: 11px system-ui, sans-serif; fill: #5d6873; }
@@ -548,7 +557,7 @@ body.profiling .readout, body.profiling .intro { display: none; }
 .tool svg .ridge { stroke: #E8456B; }
 .tool svg .l1 { fill: #F5EFAA; stroke: rgba(0,0,0,.35); stroke-width: .6; }
 .tool svg .l2 { fill: #EE8E4A; stroke: rgba(0,0,0,.35); stroke-width: .6; }
-.tool svg .l3 { fill: #6DBE45; stroke: rgba(0,0,0,.35); stroke-width: .6; }
+.tool svg .l3 { fill: #097F08; stroke: rgba(0,0,0,.35); stroke-width: .6; }
 .tool svg .l4 { fill: #2BA6C9; stroke: rgba(0,0,0,.35); stroke-width: .6; }
 .tool svg .l5 { fill: #E8456B; stroke: rgba(0,0,0,.35); stroke-width: .6; }
 

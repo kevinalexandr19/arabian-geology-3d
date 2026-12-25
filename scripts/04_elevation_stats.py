@@ -6,6 +6,9 @@ rasterizes the geology polygons onto the same grid and computes per-pixel
 statistics (min, p10, median, p90, max, pixel count, negative-pixel count)
 per Level 1 class and per Level 2 label. Writes docs/data/elev_stats.json.
 
+The "regional" block splits a few classes by area (REGIONS, lon/lat boxes) because the explanations in the
+Elevation statistics window name places: a class maximum or a high median must be credited to the right one.
+
 Pixel weighting: every ~1.2 km pixel counts once (no per-polygon averaging).
 Note that EPSG:3857 pixels shrink in ground area towards the north
 (cos(lat): 0.97 at 13°N, 0.85 at 32°N); this is ignored.
@@ -38,6 +41,19 @@ Z = 7
 TILE = 256
 URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 HALF = 20037508.342789244  # EPSG:3857 half-extent, m
+
+# lon_min, lat_min, lon_max, lat_max. "rest" = every pixel of the class outside the boxes listed for it.
+REGIONS = {
+    "southwest": (41.0, 12.0, 54.0, 17.5),   # Yemen and the adjoining Saudi border ranges
+    "hajar": (55.5, 22.0, 60.0, 26.6),       # Hajar Mountains and Musandam
+    "nafud": (38.0, 26.5, 45.0, 30.5),       # An Nafud and the sands joining it to the Dahna
+}
+REGIONAL = [  # (level, class or label, regions to split off)
+    ("level1", "Triassic", ("southwest", "hajar")),
+    ("level1", "Jurassic", ("southwest", "hajar")),
+    ("level1", "Cretaceous", ("southwest", "hajar")),
+    ("level2", "Eolian sand", ("nafud",)),
+]
 
 
 def lonlat_to_tile(lon, lat, z):
@@ -111,6 +127,22 @@ def main():
         out["level1"][c] = stats(dem[r1 == i])
     for i, l in enumerate(labels, 1):
         out["level2"][l] = stats(dem[r2 == i])
+    # Longitude of each column and latitude of each row (pixel centres)
+    lon = (transform.c + (np.arange(dem.shape[1]) + 0.5) * res) / HALF * 180
+    lat = np.degrees(np.arctan(np.sinh((transform.f - (np.arange(dem.shape[0]) + 0.5) * res) / HALF * np.pi)))
+    LON, LAT = np.meshgrid(lon, lat)
+    out["regions"] = REGIONS
+    out["regional"] = {}
+    for level, name, regions in REGIONAL:
+        m = r1 == classes.index(name) + 1 if level == "level1" else r2 == labels.index(name) + 1
+        rest, split = m.copy(), {}
+        for reg in regions:
+            a, b, c, d = REGIONS[reg]
+            box = (LON >= a) & (LON < c) & (LAT >= b) & (LAT < d)
+            split[reg] = stats(dem[m & box])
+            rest &= ~box
+        split["rest"] = stats(dem[rest])
+        out["regional"][name] = split
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     print(f"wrote {OUT.relative_to(ROOT)}\n")
 
@@ -122,15 +154,17 @@ def main():
 
     table("Level 1 class", out["level1"])
     table("Level 2 label", out["level2"])
+    for name, split in out["regional"].items():
+        table(f"{name}, by region", {k: s for k, s in split.items() if s})
 
     # Sanity checks.
     L1, L2 = out["level1"], out["level2"]
     pg = L1["Paleogene-Neogene sedimentary"]["median"]
     checks = [
         ("Precambrian median > Paleogene-Neogene median + 300 m",
-         L1["Precambrian basement (Arabian Shield)"]["median"] > pg + 300),
-        ("Cenozoic volcanics median > Paleogene-Neogene median + 300 m",
-         L1["Cenozoic volcanics"]["median"] > pg + 300),
+         L1["Precambrian basement"]["median"] > pg + 300),
+        ("Cenozoic igneous median > Paleogene-Neogene median + 300 m",
+         L1["Cenozoic igneous rocks"]["median"] > pg + 300),
         ("Sabkha median within ±30 m of 0", abs(L2["Sabkha"]["median"]) <= 30),
     ]
     for name, ok in checks:
