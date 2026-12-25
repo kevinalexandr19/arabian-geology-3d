@@ -162,9 +162,9 @@ def main():
     pg = L1["Paleogene-Neogene sedimentary"]["median"]
     checks = [
         ("Precambrian median > Paleogene-Neogene median + 300 m",
-         L1["Precambrian basement (Arabian Shield)"]["median"] > pg + 300),
-        ("Cenozoic volcanics median > Paleogene-Neogene median + 300 m",
-         L1["Cenozoic volcanics"]["median"] > pg + 300),
+         L1["Precambrian basement"]["median"] > pg + 300),
+        ("Cenozoic igneous median > Paleogene-Neogene median + 300 m",
+         L1["Cenozoic igneous rocks"]["median"] > pg + 300),
         ("Sabkha median within ±30 m of 0", abs(L2["Sabkha"]["median"]) <= 30),
     ]
     for name, ok in checks:

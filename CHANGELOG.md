@@ -4,6 +4,8 @@ Versions follow [semantic versioning](https://semver.org/): major for a change i
 
 ## [Unreleased]
 
+- Polygon fixes from the audit: class "Precambrian basement (Arabian Shield)" renamed "Precambrian basement", class "Cenozoic volcanics" renamed "Cenozoic igneous rocks"; 21 Farasan polygons relabelled "Reef limestone" and 2 Gulf polygons "Hormuz salt dome", with their own popup notes. No polygon changed shape or moved to another class.
+- Boundary lines are drawn only between different units (new file `docs/data/contacts.geojson`, loaded when zooming in).
 - Legend: one line per class, without the source codes (they stay in the popups); All on / All off moved beside the section title.
 - Cretaceous is now a darker green (`#097F08`, was `#6DBE45`), so readers with red-green colour blindness can tell it from the Paleogene-Neogene orange. Icons and link preview redrawn to match.
 - Stratigraphic column: white period labels on the Cretaceous and Triassic blocks.

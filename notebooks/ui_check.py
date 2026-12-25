@@ -38,16 +38,16 @@ errors, results, not_idle = [], [], []
 
 # Level 1 classes and colours as decided by the owner (CLAUDE.md), in legend order.
 CLASSES = [
-    ("Precambrian basement (Arabian Shield)", "#E8456B"),
+    ("Precambrian basement", "#E8456B"),
     ("Paleozoic", "#9DBF95"),
     ("Triassic", "#8B3A9A"),
     ("Jurassic", "#2BA6C9"),
     ("Cretaceous", "#097F08"),
     ("Paleogene-Neogene sedimentary", "#EE8E4A"),
-    ("Cenozoic volcanics", "#D9B400"),
+    ("Cenozoic igneous rocks", "#D9B400"),
     ("Neogene-Quaternary surficial deposits", "#F5EFAA"),
 ]
-VOLCANICS = "Cenozoic volcanics"
+VOLCANICS = "Cenozoic igneous rocks"
 # Level 2 features drawn in the second chart of the statistics window (keys of elev_stats.json).
 L2_KEYS = ["Yemen traps (Oligocene-Miocene)", "Harrats (Oligocene-Quaternary)", "Alluvium and gravel", "Eolian sand",
            "Neogene-Quaternary gravels", "Sabkha"]

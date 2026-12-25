@@ -1,7 +1,7 @@
 {
  "classes": [
   {
-   "name": "Precambrian basement (Arabian Shield)",
+   "name": "Precambrian basement",
    "colour": "#E8456B",
    "codes": [
     "pC",
@@ -54,7 +54,7 @@
    ]
   },
   {
-   "name": "Cenozoic volcanics",
+   "name": "Cenozoic igneous rocks",
    "colour": "#D9B400",
    "codes": [
     "TKv",
@@ -79,13 +79,13 @@
  "units": {
   "pC": {
    "description": "preCambrian undifferentiated",
-   "level1_class": "Precambrian basement (Arabian Shield)",
+   "level1_class": "Precambrian basement",
    "age": "Precambrian (mainly Neoproterozoic, ~870–540 Ma)",
-   "lithology": "Arc volcanic and volcaniclastic rocks, gneiss, ophiolite belts and granitoid plutons of the Arabian Shield"
+   "lithology": "Arc volcanic and volcaniclastic rocks, gneiss, ophiolite belts and granitoid plutons; most of it forms the Arabian Shield"
   },
   "PzpC": {
    "description": "Paleozoic-preCambrian",
-   "level1_class": "Precambrian basement (Arabian Shield)",
+   "level1_class": "Precambrian basement",
    "age": "Late Precambrian – early Paleozoic",
    "lithology": "Late Neoproterozoic to early Paleozoic sedimentary and volcanic rocks and post-orogenic granites, undivided"
   },
@@ -181,31 +181,31 @@
   },
   "TKv": {
    "description": "Tertiary-Cretaceous volcanics",
-   "level1_class": "Cenozoic volcanics",
+   "level1_class": "Cenozoic igneous rocks",
    "age": "Oligocene – Miocene (source code: Tertiary–Cretaceous)",
    "lithology": "Yemen Volcanic Group: flood basalts and rhyolitic ignimbrites (Yemen traps)"
   },
   "QTv": {
    "description": "Quaternary-Tertiary volcanics",
-   "level1_class": "Cenozoic volcanics",
+   "level1_class": "Cenozoic igneous rocks",
    "age": "Oligocene – Quaternary",
    "lithology": "Alkali olivine basalt lava fields with scoria cones (harrats)"
   },
   "Qv": {
    "description": "Quaternary volcanics",
-   "level1_class": "Cenozoic volcanics",
+   "level1_class": "Cenozoic igneous rocks",
    "age": "Quaternary",
    "lithology": "Basalt lava flows and scoria cones"
   },
   "TKi": {
    "description": "Tertiary-Cretaceous intrusives",
-   "level1_class": "Cenozoic volcanics",
+   "level1_class": "Cenozoic igneous rocks",
    "age": "Cenozoic (source code: Tertiary–Cretaceous)",
    "lithology": "Granite, gabbro and dyke swarms related to Red Sea rifting"
   },
   "Czi": {
    "description": "Cenozoic intrusives",
-   "level1_class": "Cenozoic volcanics",
+   "level1_class": "Cenozoic igneous rocks",
    "age": "Cenozoic",
    "lithology": "Granite, gabbro and dyke swarms related to Red Sea rifting"
   },
@@ -238,6 +238,16 @@
    "level1_class": "Neogene-Quaternary surficial deposits",
    "age": "Neogene – Quaternary",
    "lithology": "Gravel plains, conglomerate and silt"
+  }
+ },
+ "labels": {
+  "Reef limestone": {
+   "age": "Quaternary",
+   "lithology": "Uplifted coral-reef limestone and lagoonal deposits"
+  },
+  "Hormuz salt dome": {
+   "age": "Ediacaran – Cambrian (the salt rose to the surface much later)",
+   "lithology": "Salt, gypsum and anhydrite with blocks of dolomite, shale and volcanic rock, brought up by a salt dome"
   }
  },
  "lithology_note": "Generalized regional summary compiled for this map; geo2bg itself has only the age code.",

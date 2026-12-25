@@ -48,18 +48,20 @@ geo2bg has a single age attribute, `GLG`. In the peninsula area it contains 27 c
 
 | Class | Colour | geo2bg units |
 |---|---|---|
-| Precambrian basement (Arabian Shield) | #E8456B | pC, PzpC |
+| Precambrian basement | #E8456B | pC, PzpC |
 | Paleozoic | #9DBF95 | Cm, OCm, DSO, D, P, Pz, MzPz |
 | Triassic | #8B3A9A | Tr, TrP |
 | Jurassic | #2BA6C9 | J, JTr |
 | Cretaceous | #097F08 (was #6DBE45; owner decision 2026-12-24, for colour-blind readers) | K, KJ, TK |
 | Paleogene-Neogene sedimentary | #EE8E4A | T (Paleocene–Eocene / Oligocene / Miocene–Pliocene are not separable in geo2bg) |
-| Cenozoic volcanics | #D9B400 | QTv, Qv, TKv (Yemen traps), TKi, Czi |
+| Cenozoic igneous rocks | #D9B400 | QTv, Qv, TKv (Yemen traps), TKi, Czi |
 | Neogene-Quaternary surficial deposits | #F5EFAA | Qe, Qf, Q, Qsk, QT |
+
+Renamed 2026-12-25 after the polygon audit: "Precambrian basement (Arabian Shield)" → "Precambrian basement" (it also crops out in Oman), "Cenozoic volcanics" → "Cenozoic igneous rocks" (it includes intrusives).
 
 Class names follow the ICS: "Tertiary" is not used (renamed 2026-11-04 from "Tertiary sedimentary" and "Cenozoic eolian sand and gravel").
 
-**Level 2 is an optional label, not a fill.** It records either a finer age range from the source code (Cambrian-Ordovician, Ordovician-Devonian, Carboniferous-Permian, Permian-Triassic, Triassic-Jurassic, Jurassic-Cretaceous, Cretaceous-Paleogene, Paleozoic-Mesozoic) or a special feature (Harrats, Yemen traps, Sabkha, Eolian sand, Alluvium and gravel, Neogene-Quaternary gravels, Cenozoic intrusives). Polygons with no label have it blank.
+**Level 2 is an optional label, not a fill.** It records either a finer age range from the source code (Cambrian-Ordovician, Ordovician-Devonian, Carboniferous-Permian, Permian-Triassic, Triassic-Jurassic, Jurassic-Cretaceous, Cretaceous-Paleogene, Paleozoic-Mesozoic) or a special feature (Harrats, Yemen traps, Sabkha, Eolian sand, Alluvium and gravel, Neogene-Quaternary gravels, Cenozoic intrusives; by override: Reef limestone, Hormuz salt dome). Polygons with no label have it blank.
 
 **Polygon IDs.** Every polygon has a stable `pid` = `AG` + 5-digit `GEO2BG_ID`. Where the peninsula clip splits a source polygon, the parts get `-a`, `-b`, … (largest first). `01_download.py` writes the committed table `data/geology_polygons.csv` (pid, GEO2BG_ID, GLG, level1_class, level1_colour, level2_label, label_source, area_km2, lon, lat) for review. **pids must survive every later step:** M2 does not dissolve.
 

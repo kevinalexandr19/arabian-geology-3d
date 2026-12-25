@@ -47,16 +47,16 @@ Source: USGS Open-File Report 97-470-B (geo2bg), whose only geological attribute
 
 | Class | Colour | geo2bg codes |
 |---|---|---|
-| Precambrian basement (Arabian Shield) | `#E8456B` | pC, PzpC |
+| Precambrian basement | `#E8456B` | pC, PzpC |
 | Paleozoic | `#9DBF95` | Cm, OCm, DSO, D, P, Pz, MzPz |
 | Triassic | `#8B3A9A` | Tr, TrP |
 | Jurassic | `#2BA6C9` | J, JTr |
 | Cretaceous | `#097F08` | K, KJ, TK |
 | Paleogene-Neogene sedimentary | `#EE8E4A` | T |
-| Cenozoic volcanics | `#D9B400` | QTv, Qv, TKv, TKi, Czi |
+| Cenozoic igneous rocks | `#D9B400` | QTv, Qv, TKv, TKi, Czi |
 | Neogene-Quaternary surficial deposits | `#F5EFAA` | Qe, Qf, Q, Qsk, QT |
 
-**Level 2** is an optional label shown in popups, not a colour. It gives a finer age range from the source code (for example Cambrian-Ordovician, Permian-Triassic) or a named feature (Harrats, Yemen traps, Sabkha, Eolian sand, Alluvium and gravel, Neogene-Quaternary gravels, Cenozoic intrusives).
+**Level 2** is an optional label shown in popups, not a colour. It gives a finer age range from the source code (for example Cambrian-Ordovician, Permian-Triassic) or a named feature (Harrats, Yemen traps, Sabkha, Eolian sand, Alluvium and gravel, Neogene-Quaternary gravels, Cenozoic intrusives, Reef limestone, Hormuz salt dome).
 
 Limits of the source data:
 - geo2bg does not subdivide its "Tertiary" unit (T), so Paleocene–Eocene, Oligocene and Miocene–Pliocene are mapped together as Paleogene-Neogene. "Tertiary" is not a formal ICS unit, so it is not used in class names.
@@ -168,7 +168,7 @@ Dedicated to King Fahd University of Petroleum and Minerals (KFUPM) and its Coll
 
 `01_download.py` downloads the Natural Earth layers into `data/raw/naturalearth/`, reads the OpenStreetMap road extracts in `data/raw/osm/`, clips everything with the peninsula mask and writes the clipped layers to `data/interim/`. The mask is the Natural Earth 10m admin-0 polygons of the seven states, buffered 0.2° seaward, minus all other countries (median line against neighbours' coasts), minus Socotra. It regenerates `data/geology_polygons.csv` and prints a summary.
 
-`02_geology.py` cleans the polygon coverage (GEOS CoverageCleaner, so shared edges match vertex-for-vertex), applies topology-preserving coverage simplification (tolerance 0.004°, no dissolve, every `pid` kept), adjusts mountain-front contacts (below), rounds coordinates to 4 decimals and writes `docs/data/geology.geojson` (~7.0 MB, ~1.9 MB gzipped as served). It stops if the pid set differs from `data/geology_polygons.csv`, if any geometry is empty or invalid, or if gaps or overlaps appear. Shapely ≥ 2.2 (GEOS ≥ 3.14) is needed for `coverage_clean`.
+`02_geology.py` cleans the polygon coverage (GEOS CoverageCleaner, so shared edges match vertex-for-vertex), applies topology-preserving coverage simplification (tolerance 0.004°, no dissolve, every `pid` kept), adjusts mountain-front contacts (below), rounds coordinates to 4 decimals and writes `docs/data/geology.geojson` (~7.0 MB, ~1.9 MB gzipped as served). It also writes `docs/data/contacts.geojson` (~2.1 MB, ~0.7 MB gzipped), the boundary lines between different units; the viewer loads it only when zooming in. It stops if the pid set differs from `data/geology_polygons.csv`, if any geometry is empty or invalid, or if gaps or overlaps appear. Shapely ≥ 2.2 (GEOS ≥ 3.14) is needed for `coverage_clean`.
 
 ### Mountain-front contact adjustment
 

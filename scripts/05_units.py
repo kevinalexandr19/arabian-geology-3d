@@ -18,20 +18,20 @@ OUT = ROOT / "docs" / "data" / "units.json"
 
 # Legend order: oldest to youngest, then volcanics, then surficial.
 L1_ORDER = [
-    "Precambrian basement (Arabian Shield)",
+    "Precambrian basement",
     "Paleozoic",
     "Triassic",
     "Jurassic",
     "Cretaceous",
     "Paleogene-Neogene sedimentary",
-    "Cenozoic volcanics",
+    "Cenozoic igneous rocks",
     "Neogene-Quaternary surficial deposits",
 ]
 
 # GLG -> (age, generalized lithology). Codes present in the peninsula clip only.
 UNITS = {
     "pC": ("Precambrian (mainly Neoproterozoic, ~870–540 Ma)",
-           "Arc volcanic and volcaniclastic rocks, gneiss, ophiolite belts and granitoid plutons of the Arabian Shield"),
+           "Arc volcanic and volcaniclastic rocks, gneiss, ophiolite belts and granitoid plutons; most of it forms the Arabian Shield"),
     "PzpC": ("Late Precambrian – early Paleozoic",
              "Late Neoproterozoic to early Paleozoic sedimentary and volcanic rocks and post-orogenic granites, undivided"),
     "Cm": ("Cambrian",
@@ -87,6 +87,15 @@ UNITS = {
 }
 
 
+# Level 2 labels set in polygon_overrides.csv whose rocks differ from the note of their GLG code: (age, lithology).
+LABELS = {
+    "Reef limestone": ("Quaternary",
+                       "Uplifted coral-reef limestone and lagoonal deposits"),
+    "Hormuz salt dome": ("Ediacaran – Cambrian (the salt rose to the surface much later)",
+                         "Salt, gypsum and anhydrite with blocks of dolomite, shale and volcanic rock, brought up by a salt dome"),
+}
+
+
 def main():
     rows = list(csv.DictReader(CLASSES_CSV.open(encoding="utf-8")))
     classes = {}
@@ -118,6 +127,7 @@ def main():
     out = {
         "classes": [classes[n] for n in L1_ORDER],
         "units": units,
+        "labels": {k: {"age": a, "lithology": l} for k, (a, l) in LABELS.items()},
         "lithology_note": "Generalized regional summary compiled for this map; geo2bg itself has only the age code.",
         "source": {
             "citation": "Pollastro, R.M., Karshbaum, A.S., and Viger, R.J., 1999, Maps showing the geology, oil and gas fields and geologic provinces of the Arabian Peninsula: USGS Open-File Report 97-470B",

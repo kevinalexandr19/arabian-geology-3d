@@ -128,7 +128,7 @@ def volcanoes():
 
     gj = get(GVP_WFS, "gvp_votw.json")
     geo = json.loads((OUT / "geology.geojson").read_text())["features"]
-    vidx = [i for i, f in enumerate(geo) if f["properties"]["level1_class"] == "Cenozoic volcanics"]
+    vidx = [i for i, f in enumerate(geo) if f["properties"]["level1_class"] == "Cenozoic igneous rocks"]
     vpolys = [shape(geo[i]["geometry"]) for i in vidx]
     vtree = STRtree(vpolys)
     vprops = [geo[i]["properties"] for i in vidx]
