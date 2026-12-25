@@ -248,6 +248,18 @@
   "Hormuz salt dome": {
    "age": "Ediacaran – Cambrian (the salt rose to the surface much later)",
    "lithology": "Salt, gypsum and anhydrite with blocks of dolomite, shale and volcanic rock, brought up by a salt dome"
+  },
+  "Alluvium and gravel": {
+   "age": "Quaternary",
+   "lithology": "Alluvial gravel, sand and silt of wadis and fans"
+  },
+  "Masirah ophiolite": {
+   "age": "Late Jurassic – Early Cretaceous",
+   "lithology": "Ocean-floor rocks (peridotite, gabbro, dykes and basalt); older than the Semail ophiolite and separate from it"
+  },
+  "Devonian and Cretaceous sandstone": {
+   "age": "Devonian in the west, probably Middle Cretaceous in the east",
+   "lithology": "Sandstone with shale and siltstone; the two ages look alike and their contact is hard to trace (USGS OFR 89-342)"
   }
  },
  "lithology_note": "Generalized regional summary compiled for this map; geo2bg itself has only the age code.",

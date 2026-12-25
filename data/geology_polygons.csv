@@ -153,7 +153,7 @@ AG00818,818,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,46.05,41.917,30.4071
 AG00819,819,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,23.4,42.0553,30.442
 AG00821,821,QTv,Cenozoic igneous rocks,#D9B400,Harrats (Oligocene-Quaternary),unit,7.33,39.3843,30.3196
 AG00824,824,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,14.89,39.5212,30.2879
-AG00825,825,MzPz,Paleozoic,#9DBF95,Paleozoic-Mesozoic,unit,2087.3,40.1617,30.0489
+AG00825,825,MzPz,Paleozoic,#9DBF95,Devonian and Cretaceous sandstone,override,2087.3,40.1617,30.0489
 AG00826,826,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,79.51,42.0876,30.3337
 AG00828,828,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,47.92,41.7583,30.3607
 AG00829,829,QTv,Cenozoic igneous rocks,#D9B400,Harrats (Oligocene-Quaternary),unit,8.29,39.4116,30.2741
@@ -1019,7 +1019,7 @@ AG01834,1834,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,2
 AG01835,1835,pC,Precambrian basement,#E8456B,,unit,351.84,36.5909,26.5166
 AG01836,1836,Cm,Paleozoic,#9DBF95,Cambrian-Ordovician,unit,2271.6,38.6798,26.5137
 AG01837,1837,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,649.24,48.4972,26.7423
-AG01838,1838,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,21.02,37.8459,26.6832
+AG01838,1838,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,override,21.02,37.8459,26.6832
 AG01839,1839,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,190.22,45.3091,26.8575
 AG01841,1841,Qv,Cenozoic igneous rocks,#D9B400,Harrats (Quaternary),unit,10.8,42.2665,26.8818
 AG01842,1842,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,140.73,47.644,26.9009
@@ -1056,7 +1056,7 @@ AG01873,1873,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and grave
 AG01874,1874,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,20.91,45.1982,26.8439
 AG01875,1875,Cm,Paleozoic,#9DBF95,Cambrian-Ordovician,unit,178.47,39.7432,26.5856
 AG01876,1876,Qv,Cenozoic igneous rocks,#D9B400,Harrats (Quaternary),unit,19.34,42.2377,26.7796
-AG01877,1877,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,11.71,37.9234,26.5909
+AG01877,1877,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,override,11.71,37.9234,26.5909
 AG01878,1878,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,97.22,42.8282,26.757
 AG01879,1879,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,94.45,49.9904,26.7793
 AG01880,1880,pC,Precambrian basement,#E8456B,,unit,45.15,36.6002,26.4523
@@ -3491,7 +3491,7 @@ AG04316,4316,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,22.68
 AG04317,4317,pC,Precambrian basement,#E8456B,,unit,46.4,44.2765,21.101
 AG04318,4318,pC,Precambrian basement,#E8456B,,unit,9.07,43.9608,21.1355
 AG04319,4319,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,59.93,55.0469,20.9335
-AG04320,4320,K,Cretaceous,#097F08,,unit,684.26,58.7616,20.4297
+AG04320,4320,K,Cretaceous,#097F08,Masirah ophiolite,override,684.26,58.7616,20.4297
 AG04321,4321,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,376.29,43.1457,20.9123
 AG04322,4322,pC,Precambrian basement,#E8456B,,unit,176.85,42.674,21.0275
 AG04323,4323,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,46.52,45.0971,21.127

@@ -56,7 +56,7 @@ Source: USGS Open-File Report 97-470-B (geo2bg), whose only geological attribute
 | Cenozoic igneous rocks | `#D9B400` | QTv, Qv, TKv, TKi, Czi |
 | Neogene-Quaternary surficial deposits | `#F5EFAA` | Qe, Qf, Q, Qsk, QT |
 
-**Level 2** is an optional label shown in popups, not a colour. It gives a finer age range from the source code (for example Cambrian-Ordovician, Permian-Triassic) or a named feature (Harrats, Yemen traps, Sabkha, Eolian sand, Alluvium and gravel, Neogene-Quaternary gravels, Cenozoic intrusives, Reef limestone, Hormuz salt dome).
+**Level 2** is an optional label shown in popups, not a colour. It gives a finer age range from the source code (for example Cambrian-Ordovician, Permian-Triassic) or a named feature (Harrats, Yemen traps, Sabkha, Eolian sand, Alluvium and gravel, Neogene-Quaternary gravels, Cenozoic intrusives, Reef limestone, Hormuz salt dome, Masirah ophiolite, Devonian and Cretaceous sandstone).
 
 Limits of the source data:
 - geo2bg does not subdivide its "Tertiary" unit (T), so Paleocene–Eocene, Oligocene and Miocene–Pliocene are mapped together as Paleogene-Neogene. "Tertiary" is not a formal ICS unit, so it is not used in class names.

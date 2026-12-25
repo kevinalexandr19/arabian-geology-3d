@@ -3,7 +3,7 @@
 Status (2026-12-24): milestones M1–M5 are done. Open items, grouped by area.
 
 ## Data and science
-- [ ] Owner review of `data/geology_polygons.csv`: start from `data/geology_polygons_report.md` (2026-12-24) and its flag list. The clear fixes were applied on 2026-12-25 (two class names, 23 label overrides); the open questions wait for a decision in the report.
+- [ ] Owner review of `data/geology_polygons.csv`: start from `data/geology_polygons_report.md` (2026-12-24) and its flag list. The clear fixes were applied on 2026-12-25 (two class names, 23 label overrides), then the owner's decisions (4 more labels). One polygon, AG01889, is still open in the report.
 - [x] Sensitivity of the elevation stats to sampling (2026-12-17, `notebooks/elev_sensitivity.py`). z6, z7 and z8 compared; z7 kept.
   Across all eight L1 classes and the Harrats and Sabkha labels, the median moves by at most 13 m (Harrats (Quaternary), z6) and the IQR by at most 14 m (Jurassic, z6).
   Only Sabkha at z6 passes a flag threshold (IQR +9 m, +13.8 % of 65 m); at z8 no median moves by more than 7 m and no IQR by more than 1 m. The observation notes hold at z6 and z8.

@@ -61,7 +61,7 @@ Renamed 2026-12-25 after the polygon audit: "Precambrian basement (Arabian Shiel
 
 Class names follow the ICS: "Tertiary" is not used (renamed 2026-11-04 from "Tertiary sedimentary" and "Cenozoic eolian sand and gravel").
 
-**Level 2 is an optional label, not a fill.** It records either a finer age range from the source code (Cambrian-Ordovician, Ordovician-Devonian, Carboniferous-Permian, Permian-Triassic, Triassic-Jurassic, Jurassic-Cretaceous, Cretaceous-Paleogene, Paleozoic-Mesozoic) or a special feature (Harrats, Yemen traps, Sabkha, Eolian sand, Alluvium and gravel, Neogene-Quaternary gravels, Cenozoic intrusives; by override: Reef limestone, Hormuz salt dome). Polygons with no label have it blank.
+**Level 2 is an optional label, not a fill.** It records either a finer age range from the source code (Cambrian-Ordovician, Ordovician-Devonian, Carboniferous-Permian, Permian-Triassic, Triassic-Jurassic, Jurassic-Cretaceous, Cretaceous-Paleogene, Paleozoic-Mesozoic) or a special feature (Harrats, Yemen traps, Sabkha, Eolian sand, Alluvium and gravel, Neogene-Quaternary gravels, Cenozoic intrusives; by override: Reef limestone, Hormuz salt dome, Masirah ophiolite, Devonian and Cretaceous sandstone). Polygons with no label have it blank.
 
 **Polygon IDs.** Every polygon has a stable `pid` = `AG` + 5-digit `GEO2BG_ID`. Where the peninsula clip splits a source polygon, the parts get `-a`, `-b`, … (largest first). `01_download.py` writes the committed table `data/geology_polygons.csv` (pid, GEO2BG_ID, GLG, level1_class, level1_colour, level2_label, label_source, area_km2, lon, lat) for review. **pids must survive every later step:** M2 does not dissolve.
 

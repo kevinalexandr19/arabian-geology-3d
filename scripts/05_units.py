@@ -93,6 +93,14 @@ LABELS = {
                        "Uplifted coral-reef limestone and lagoonal deposits"),
     "Hormuz salt dome": ("Ediacaran – Cambrian (the salt rose to the surface much later)",
                          "Salt, gypsum and anhydrite with blocks of dolomite, shale and volcanic rock, brought up by a salt dome"),
+    # Same text as Qf, so that a polygon relabelled from another code (Qsk near AlUla) does not keep the old rock note
+    "Alluvium and gravel": UNITS["Qf"],
+    # Masirah: K-Ar 126-158 Ma on gabbros (Semail: 90-95 Ma)
+    "Masirah ophiolite": ("Late Jurassic – Early Cretaceous",
+                          "Ocean-floor rocks (peridotite, gabbro, dykes and basalt); older than the Semail ophiolite and separate from it"),
+    # Sakakah: Meissner and others, USGS OFR 89-342 (Al Jubah and Wasia formations)
+    "Devonian and Cretaceous sandstone": ("Devonian in the west, probably Middle Cretaceous in the east",
+                                          "Sandstone with shale and siltstone; the two ages look alike and their contact is hard to trace (USGS OFR 89-342)"),
 }
 
 

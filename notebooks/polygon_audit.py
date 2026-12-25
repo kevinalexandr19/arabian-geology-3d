@@ -2,7 +2,7 @@
 
 Reads data/geology_polygons.csv, docs/data/geology.geojson and the z7 Terrarium tiles, and writes
   data/geology_polygons_report.md   the report (every number in it is computed here)
-  data/geology_polygons_flags.csv   one row per flagged polygon: pid, issue, status (FIXED, DECIDE, or OPEN = a fix came undone), map link
+  data/geology_polygons_flags.csv   one row per flagged polygon: pid, issue, status (FIXED, LEFT = owner chose to keep it, DECIDE, or OPEN = a fix came undone), map link
 Changes nothing in the map. Corrections go into scripts/polygon_overrides.csv. Text the owner writes after
 "**Your decision:**" in the report is kept when the report is written again.
 The lon/lat boxes and the expected geology in FIXED and DECIDE are the reviewer's regional knowledge, not computed.
@@ -67,7 +67,7 @@ L = shapely.length(shapely.intersection(bd[i], bd[j])) / 1e3
 same = (g.GLG.values[i] == g.GLG.values[j]) & (g.level2_label.values[i] == g.level2_label.values[j]) & (L > 0)
 km_all, km_same = L.sum(), L[same].sum()
 
-# ---- 4. Issues. FIXED ones carry a test on the current data, so the report says so if one comes undone.
+# ---- 4. Issues. FIXED and DECIDED ones carry a test on the current data, so the report says so if one comes undone.
 def box(a, b_, c, d):
     return (t.lon >= a) & (t.lat >= b_) & (t.lon < c) & (t.lat < d)
 
@@ -93,40 +93,36 @@ FIXED = [  # key, polygons, still fixed?, problem, what was done
      "Sir Bani Yas and Jebel Dhanna salt domes were described as sandstone",
      "Relabelled \"Hormuz salt dome\", with its own age and rock note; class unchanged"),
 ]
-DECIDE = [  # key, polygons, title, why, options, recommendation
-    ("akhdar-core", t.pid.isin(["AG03222", "AG03203", "AG03178"]),
-     "The core of Jabal Akhdar is too simple",
-     "The source draws three neat rings (Jurassic, Permian-Triassic, Paleozoic) and puts the Jabal Shams summit in the Paleozoic one. "
-     "The summit is capped by Cretaceous limestone. A label cannot fix this, because the outlines themselves are wrong.",
-     ["Leave it, as a limit of a 1:2,000,000 map.", "Redraw the three outlines from a larger-scale map of Oman, which you would choose."],
-     "B if you have a suitable map, because a tour stop shows this area. Otherwise A."),
-    ("sabkha-relief", sab & ~RUB & (t.relief > 100),
-     "Sabkhas on ground that is not flat",
-     "A salt flat should be nearly level. In these polygons the middle 80% of the ground spans more than 100 m, so the outline is "
-     f"misplaced or the unit is something else. Another {n_dune} sabkhas in the Rub' al Khali look uneven (more than 50 m) but are not "
-     "listed: they are narrow flats between large dunes, and the 1.2 km terrain cells mix the two.",
-     ["Leave them as sabkha.", "Relabel them \"Alluvium and gravel\"."],
-     "B for AG01838, AG01889 and AG01877, which lie among sandstone hills near AlUla, if imagery shows no salt crust. "
-     "A for AG04197, on the Red Sea coast, where a sabkha is plausible."),
-    ("masirah", t.pid == "AG04320",
-     "Masirah is shown as plain Cretaceous",
-     "The Masirah ophiolite is older (Late Jurassic) and separate from the Semail ophiolite, so your decision to keep Semail in the "
-     "Cretaceous does not clearly cover it.",
-     ["Leave it generalized, like Semail.", "Keep the Cretaceous colour and add the label \"Masirah ophiolite\".",
-      "Move it to the Jurassic class and add the label."],
-     "B. It says what the island is without changing the generalized map."),
-    ("undivided", t.GLG.isin(["Pz", "Q", "MzPz", "PzpC"]),
-     "Units with a very broad age",
-     "`Pz` and `Q` fall inside one class, so only their detail is missing. `MzPz` and `PzpC` span two classes, and the map had to pick one.",
-     ["Leave all of them.", "Check the largest and give a class or label for each."],
-     "A for `Pz` and `Q`. B for AG00825 alone, by far the largest polygon of the two mixed codes."),
-    ("offshore", (t.px >= 3) & (t.below > 0.5),
-     "Polygons lying mostly over the sea",
-     "More than half of the terrain beneath them is below -5 m, so the 1963 coastline and the terrain disagree there. Most are small islands.",
-     ["Leave them.", "Remove the ones that look wrong on screen."],
-     "A. Removing them would drop real islands."),
+one = lambda pid, label: relabelled(t.pid.isin([pid] if isinstance(pid, str) else pid), label)
+broad = t.GLG.isin(["Pz", "Q", "MzPz", "PzpC"]) & (t.pid != "AG00825")
+DECIDED = [  # owner decisions of 2026-12-25: key, polygons, still true?, question, decision, reason
+    ("masirah", t.pid == "AG04320", one("AG04320", "Masirah ophiolite"), "Masirah shown as plain Cretaceous",
+     "Labelled \"Masirah ophiolite\"; colour unchanged",
+     "Published K-Ar ages of its gabbros are 126-158 Ma, against 90-95 Ma for Semail ([source](https://www.osti.gov/scitech/biblio/5667595))"),
+    ("sabkha-alula", t.pid.isin(["AG01838", "AG01877"]), one(["AG01838", "AG01877"], "Alluvium and gravel"),
+     "Two uneven sabkhas near AlUla", "Relabelled \"Alluvium and gravel\"",
+     "Imagery shows no salt crust. The outlines cover wadi floor and also sandstone hills, so the label is still approximate"),
+    ("sakakah", t.pid == "AG00825", one("AG00825", "Devonian and Cretaceous sandstone"), "Largest mixed-age polygon (AG00825, Sakakah)",
+     "Labelled \"Devonian and Cretaceous sandstone\"; class stays Paleozoic",
+     "[USGS OFR 89-342](https://pubs.usgs.gov/publication/ofr89342) maps Devonian rocks in the west and Middle Cretaceous(?) in the east, with a contact that is hard to trace"),
+    ("akhdar-core", t.pid.isin(["AG03222", "AG03203", "AG03178"]), True, "Core of Jabal Akhdar too simple", "Left as it is",
+     "New outlines need a larger-scale map. The Jabal Shams summit still shows as Paleozoic, although Cretaceous limestone caps it"),
+    ("sabkha-coast", t.pid == "AG04197", True, "Uneven sabkha on the Red Sea coast", "Left as it is", "A sabkha is plausible there"),
+    ("undivided", broad, True, "Other units with a very broad age (`Pz`, `Q`, `MzPz`, `PzpC`)", "Left as they are", "The source gives no finer age"),
+    ("offshore", (t.px >= 3) & (t.below > 0.5), True, "Polygons lying mostly over the sea", "Left as they are",
+     "Mostly small islands; the 1963 coastline and the terrain disagree there"),
 ]
-rows, fixed, blocks = [], [], []
+settled = t.pid.isin([p for d in DECIDED for p in t[d[1]].pid])
+DECIDE = [  # key, polygons, title, why, options, recommendation
+    ("sabkha-relief", sab & ~RUB & (t.relief > 100) & ~settled,
+     "A \"sabkha\" that is really hills",
+     "This polygon is southwest of AlUla. I had suggested \"Alluvium and gravel\", but satellite imagery (Sentinel-2 and Esri) shows "
+     "rugged bedrock hills with no salt crust and no broad valley floor, so that label would also be wrong. The source maps "
+     "Cambrian-Ordovician sandstone on both sides.",
+     ["Leave it as sabkha.", "Relabel it \"Alluvium and gravel\".", "Move it to the Paleozoic class, labelled \"Cambrian-Ordovician\", like its neighbours."],
+     "C. It changes the colour of the polygon, so it needs your approval."),
+]
+rows, fixed, decided, blocks = [], [], [], []
 
 
 def add(key, status, f):
@@ -144,6 +140,11 @@ for key, mask, ok, title, how in FIXED:
     assert len(f), key
     add(key, "FIXED" if ok else "OPEN", f)
     fixed.append((title, how, ok, f))
+for key, mask, ok, title, how, why in DECIDED:
+    f = t[mask].sort_values("area_km2", ascending=False)
+    assert len(f), key
+    add(key, ("LEFT" if how.startswith("Left") else "FIXED") if ok else "OPEN", f)
+    decided.append((title, how, why, ok, f))
 for key, mask, title, why, options, advice in DECIDE:
     f = t[mask].sort_values("area_km2", ascending=False)
     if len(f):   # a question disappears once its polygons no longer match
@@ -166,8 +167,7 @@ codes = t.groupby(["level1_class", "GLG"]).area_km2.sum()
 link = lambda r: f"[{r.pid}]({flags[flags.pid == r.pid]['map'].iloc[0]})"
 small = t.area_km2 < 10
 big = t.sort_values("area_km2", ascending=False).iloc[0]
-fx, dc = flags[flags.status == "FIXED"], flags[flags.status == "DECIDE"]
-both = len(set(fx.pid) & set(dc.pid))
+lf, dc = flags[flags.status == "LEFT"], flags[flags.status == "DECIDE"]
 BROKEN = "**No longer holds: check**"
 out = [f"""# Status of the geology polygons
 
@@ -175,8 +175,9 @@ Written by `notebooks/polygon_audit.py`; rerun it after any change. Anything you
 
 ## In short
 
-- **The clear mistakes are fixed.** {fx.pid.nunique()} polygons had a wrong or misleading name. Two classes were renamed and {n(len(ov))} polygons relabelled. No shape changed, and no polygon moved to another class.
-- **{len(blocks)} questions are left for you**, about {dc.pid.nunique()} polygons ({n(A(t.pid.isin(dc.pid)))} km², {pct(A(t.pid.isin(dc.pid)))} of the mapped area). {both} of them also had a name fixed.
+- **The clear mistakes are fixed.** Two classes were renamed and {n(len(ov))} polygons relabelled. No shape changed, and no polygon moved to another class.
+- **Your decisions of 25 December are applied.** {n(len(lf.pid.unique()))} polygons with known doubts were left as they are, on purpose.
+- **{len(blocks)} question{'s are' if len(blocks) != 1 else ' is'} still open**, about {n(dc.pid.nunique())} polygon{'s' if dc.pid.nunique() != 1 else ''} ({n(A(t.pid.isin(dc.pid)))} km²).
 - **The biggest limit is detail, not error.** Two source codes, `pC` (Precambrian) and `T` ("Tertiary"), cover {pct(A(t.GLG.isin(['pC', 'T'])))} of the map with no subdivision.
 
 ## For you to decide
@@ -186,15 +187,13 @@ The expected geology is general regional knowledge, not taken from a second map,
 for q, (key, title, why, options, advice, f) in enumerate(blocks, 1):
     top = ", ".join(f"{link(r)} ({n(r.area_km2)} km²" + (f", {n(r.relief)} m relief" if key == "sabkha-relief" else "") + ")"
                     for r in f.head(5).itertuples())
-    table = ""
-    if key == "undivided":
-        table = "| Code | Polygons | Area (km²) | Class on the map |\n|---|---:|---:|---|\n" + "\n".join(
-            f"| {k} | {len(x)} | {n(x.area_km2.sum())} | {x.level1_class.iloc[0]} |" for k, x in f.groupby("GLG")) + "\n\n"
     out.append(f"<!-- {key} -->\n### {q}. {title}\n\n{len(f)} polygon{'s' if len(f) > 1 else ''}, {n(f.area_km2.sum())} km². "
-               f"{'Largest: ' if len(f) > 5 else ''}{top}\n\n{why}\n\n{table}"
+               f"{'Largest: ' if len(f) > 5 else ''}{top}\n\n{why}\n\n"
                + "\n".join(f"- **{chr(65 + k)}.** {o}" for k, o in enumerate(options))
                + f"\n\n*Recommendation:* {advice}\n\n**Your decision:** {kept.get(key, '')}\n")
-out.append("## Fixed on 25 December 2026\n\n| Problem | Polygons | Area (km²) | What was done |\n|---|---:|---:|---|")
+out.append("## Your decisions of 25 December 2026\n\n| Question | Polygons | Area (km²) | Decision | Why |\n|---|---:|---:|---|---|")
+out += [f"| {title} | {', '.join(link(r) for r in f.itertuples()) if len(f) < 4 else len(f)} | {n(f.area_km2.sum())} | {how if ok else BROKEN} | {why} |" for title, how, why, ok, f in decided]
+out.append("\n## Fixed on 25 December 2026\n\n| Problem | Polygons | Area (km²) | What was done |\n|---|---:|---:|---|")
 out += [f"| {title} | {len(f)} | {n(f.area_km2.sum())} | {how if ok else BROKEN} |" for title, how, ok, f in fixed]
 drawn = (f"Only boundaries between different units, and the coast, are drawn now. {n(km_same)} km of the {n(km_all)} km of shared "
          f"boundary ({100 * km_same / km_all:.0f}%) are hidden")
@@ -224,5 +223,5 @@ out.append(f"""
 The full list, one row per polygon with a map link, is in [`geology_polygons_flags.csv`](geology_polygons_flags.csv).
 """)
 REPORT.write_text("\n".join(out), encoding="utf-8")
-print("\n".join(f"{'PASS' if ok else 'FAIL'} {k}" for k, ok in [*checks.items(), *((f"fixed: {x[0]}", x[2]) for x in fixed)]))
+print("\n".join(f"{'PASS' if ok else 'FAIL'} {k}" for k, ok in [*checks.items(), *((f"fixed: {x[0]}", x[2]) for x in fixed), *((f"decided: {x[0]}", x[3]) for x in decided)]))
 print(flags.groupby(["status", "issue"]).agg(n=("pid", "size"), km2=("area_km2", "sum")).round(0).to_string())

@@ -82,7 +82,7 @@
    "median": 503,
    "p90": 972,
    "max": 2992,
-   "n_px": 309634,
+   "n_px": 309663,
    "n_neg": 2236
   },
   "Cambrian-Ordovician": {
@@ -119,6 +119,15 @@
    "p90": 872,
    "max": 2401,
    "n_px": 1081,
+   "n_neg": 0
+  },
+  "Devonian and Cretaceous sandstone": {
+   "min": 547,
+   "p10": 584,
+   "median": 626,
+   "p90": 688,
+   "max": 817,
+   "n_px": 1867,
    "n_neg": 0
   },
   "Eolian sand": {
@@ -166,6 +175,15 @@
    "n_px": 939,
    "n_neg": 38
   },
+  "Masirah ophiolite": {
+   "min": -5,
+   "p10": 4,
+   "median": 27,
+   "p90": 72,
+   "max": 212,
+   "n_px": 525,
+   "n_neg": 27
+  },
   "Neogene-Quaternary gravels": {
    "min": 2,
    "p10": 104,
@@ -185,12 +203,12 @@
    "n_neg": 0
   },
   "Paleozoic-Mesozoic": {
-   "min": 547,
-   "p10": 585,
-   "median": 634,
-   "p90": 700,
+   "min": 601,
+   "p10": 658,
+   "median": 681,
+   "p90": 715,
    "max": 891,
-   "n_px": 2130,
+   "n_px": 263,
    "n_neg": 0
   },
   "Paleozoic-Precambrian": {
@@ -224,9 +242,9 @@
    "min": -93,
    "p10": 2,
    "median": 56,
-   "p90": 108,
-   "max": 1243,
-   "n_px": 21813,
+   "p90": 107,
+   "max": 1130,
+   "n_px": 21784,
    "n_neg": 619
   },
   "Triassic-Jurassic": {
