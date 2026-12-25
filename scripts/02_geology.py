@@ -37,6 +37,7 @@ SRC = ROOT / "data" / "interim" / "geology_peninsula.gpkg"
 POLY_TABLE = ROOT / "data" / "geology_polygons.csv"
 OUT = ROOT / "docs" / "data" / "geology.geojson"
 LINES = ROOT / "docs" / "data" / "contacts.geojson"
+OVERRIDES = ROOT / "scripts/polygon_overrides.csv"
 UNADJUSTED = ROOT / "data" / "interim" / "geology_web_unadjusted.gpkg"   # before/after maps
 
 TOLERANCE = 0.004  # deg (~400 m); coverage_simplify tolerance
@@ -81,7 +82,11 @@ def contact_lines(geoms, gdf) -> dict:
     unit = (gdf["GLG"] + "|" + gdf["level2_label"].fillna("")).to_numpy()
     cls = gdf["level1_class"].to_numpy()
     lo, hi = e["min"].to_numpy(), e["max"].to_numpy()
-    keep = (e["size"].to_numpy() == 1) | (unit[lo] != unit[hi])
+    # A polygon corrected by hand keeps its source code, so compare it with its neighbours by class and label only.
+    named = (gdf["level1_class"] + "|" + gdf["level2_label"].fillna("")).to_numpy()
+    fixed = gdf["pid"].isin(pd.read_csv(OVERRIDES)["pid"]).to_numpy()
+    same = (unit[lo] == unit[hi]) | ((fixed[lo] | fixed[hi]) & (named[lo] == named[hi]) & gdf["level2_label"].fillna("").ne("").to_numpy()[lo])
+    keep = (e["size"].to_numpy() == 1) | ~same
     seg = shapely.linestrings(e[["x0", "y0", "x1", "y1"]].to_numpy().reshape(-1, 2, 2) / 10**PRECISION)
     print(f"Contact lines: {keep.sum():,} of {len(e):,} boundary segments kept (the rest separate identical units)")
     pairs = pd.Series([tuple(sorted(c)) for c in zip(cls[lo], cls[hi])])

@@ -64,7 +64,11 @@ i, j = shapely.STRtree(v).query(v, predicate="intersects")
 i, j = i[i < j], j[i < j]
 bd = shapely.boundary(v)
 L = shapely.length(shapely.intersection(bd[i], bd[j])) / 1e3
-same = (g.GLG.values[i] == g.GLG.values[j]) & (g.level2_label.values[i] == g.level2_label.values[j]) & (L > 0)
+same = (g.GLG.values[i] == g.GLG.values[j]) & (g.level2_label.values[i] == g.level2_label.values[j])
+# as in 02_geology.py: a polygon corrected by hand is compared by class and label only
+hand = g.pid.isin(ov.pid).values
+lab, cl = g.level2_label.fillna("").values, g.level1_class.values
+same = (same | ((hand[i] | hand[j]) & (cl[i] == cl[j]) & (lab[i] == lab[j]) & (lab[i] != ""))) & (L > 0)
 km_all, km_same = L.sum(), L[same].sum()
 
 # ---- 4. Issues. FIXED and DECIDED ones carry a test on the current data, so the report says so if one comes undone.
@@ -93,7 +97,8 @@ FIXED = [  # key, polygons, still fixed?, problem, what was done
      "Sir Bani Yas and Jebel Dhanna salt domes were described as sandstone",
      "Relabelled \"Hormuz salt dome\", with its own age and rock note; class unchanged"),
 ]
-one = lambda pid, label: relabelled(t.pid.isin([pid] if isinstance(pid, str) else pid), label)
+one = lambda pid, label, known=False: (lambda m: bool((t[m].level2_label == label).all()) if known else relabelled(m, label))(
+    t.pid.isin([pid] if isinstance(pid, str) else pid))
 broad = t.GLG.isin(["Pz", "Q", "MzPz", "PzpC"]) & (t.pid != "AG00825")
 DECIDED = [  # owner decisions of 2026-12-25: key, polygons, still true?, question, decision, reason
     ("masirah", t.pid == "AG04320", one("AG04320", "Masirah ophiolite"), "Masirah shown as plain Cretaceous",
@@ -102,6 +107,9 @@ DECIDED = [  # owner decisions of 2026-12-25: key, polygons, still true?, questi
     ("sabkha-alula", t.pid.isin(["AG01838", "AG01877"]), one(["AG01838", "AG01877"], "Alluvium and gravel"),
      "Two uneven sabkhas near AlUla", "Relabelled \"Alluvium and gravel\"",
      "Imagery shows no salt crust. The outlines cover wadi floor and also sandstone hills, so the label is still approximate"),
+    ("sabkha-hills", t.pid == "AG01889", one("AG01889", "Cambrian-Ordovician", known=True) and bool((t[t.pid == "AG01889"].level1_class == "Paleozoic").all()),
+     "A \"sabkha\" near AlUla that is really hills", "Moved to the Paleozoic class, labelled \"Cambrian-Ordovician\"",
+     "Imagery shows bedrock hills and no salt crust, and the source maps Cambrian sandstone on both sides. No detailed map was checked"),
     ("sakakah", t.pid == "AG00825", one("AG00825", "Devonian and Cretaceous sandstone"), "Largest mixed-age polygon (AG00825, Sakakah)",
      "Labelled \"Devonian and Cretaceous sandstone\"; class stays Paleozoic",
      "[USGS OFR 89-342](https://pubs.usgs.gov/publication/ofr89342) maps Devonian rocks in the west and Middle Cretaceous(?) in the east, with a contact that is hard to trace"),
@@ -114,13 +122,10 @@ DECIDED = [  # owner decisions of 2026-12-25: key, polygons, still true?, questi
 ]
 settled = t.pid.isin([p for d in DECIDED for p in t[d[1]].pid])
 DECIDE = [  # key, polygons, title, why, options, recommendation
-    ("sabkha-relief", sab & ~RUB & (t.relief > 100) & ~settled,
-     "A \"sabkha\" that is really hills",
-     "This polygon is southwest of AlUla. I had suggested \"Alluvium and gravel\", but satellite imagery (Sentinel-2 and Esri) shows "
-     "rugged bedrock hills with no salt crust and no broad valley floor, so that label would also be wrong. The source maps "
-     "Cambrian-Ordovician sandstone on both sides.",
-     ["Leave it as sabkha.", "Relabel it \"Alluvium and gravel\".", "Move it to the Paleozoic class, labelled \"Cambrian-Ordovician\", like its neighbours."],
-     "C. It changes the colour of the polygon, so it needs your approval."),
+    # a new uneven sabkha would show up here
+    ("sabkha-relief", sab & ~RUB & (t.relief > 100) & ~settled, "Sabkhas on ground that is not flat",
+     "A salt flat should be nearly level. The middle 80% of the ground here spans more than 100 m.",
+     ["Leave them as sabkha.", "Relabel them after checking imagery."], "B."),
 ]
 rows, fixed, decided, blocks = [], [], [], []
 
@@ -167,6 +172,7 @@ codes = t.groupby(["level1_class", "GLG"]).area_km2.sum()
 link = lambda r: f"[{r.pid}]({flags[flags.pid == r.pid]['map'].iloc[0]})"
 small = t.area_km2 < 10
 big = t.sort_values("area_km2", ascending=False).iloc[0]
+moved = int(ov.level1_class.fillna("").ne("").sum())
 lf, dc = flags[flags.status == "LEFT"], flags[flags.status == "DECIDE"]
 BROKEN = "**No longer holds: check**"
 out = [f"""# Status of the geology polygons
@@ -175,15 +181,14 @@ Written by `notebooks/polygon_audit.py`; rerun it after any change. Anything you
 
 ## In short
 
-- **The clear mistakes are fixed.** Two classes were renamed and {n(len(ov))} polygons relabelled. No shape changed, and no polygon moved to another class.
+- **The clear mistakes are fixed.** Two classes were renamed and {n(len(ov))} polygons relabelled. No shape changed. {n(moved)} polygon moved to another class.
 - **Your decisions of 25 December are applied.** {n(len(lf.pid.unique()))} polygons with known doubts were left as they are, on purpose.
-- **{len(blocks)} question{'s are' if len(blocks) != 1 else ' is'} still open**, about {n(dc.pid.nunique())} polygon{'s' if dc.pid.nunique() != 1 else ''} ({n(A(t.pid.isin(dc.pid)))} km²).
+- {f"**Still open:** {len(blocks)} question(s), about {n(dc.pid.nunique())} polygon(s) ({n(A(t.pid.isin(dc.pid)))} km²)." if blocks else "**Nothing is waiting for you.**"}
 - **The biggest limit is detail, not error.** Two source codes, `pC` (Precambrian) and `T` ("Tertiary"), cover {pct(A(t.GLG.isin(['pC', 'T'])))} of the map with no subdivision.
 
-## For you to decide
-
-The expected geology is general regional knowledge, not taken from a second map, so confirm it before changing anything. Polygon links open the live map at that spot.
 """]
+if blocks:
+    out.append("## For you to decide\n\nThe expected geology is general regional knowledge, not taken from a second map, so confirm it before changing anything. Polygon links open the live map at that spot.\n")
 for q, (key, title, why, options, advice, f) in enumerate(blocks, 1):
     top = ", ".join(f"{link(r)} ({n(r.area_km2)} km²" + (f", {n(r.relief)} m relief" if key == "sabkha-relief" else "") + ")"
                     for r in f.head(5).itertuples())

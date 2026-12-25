@@ -605,7 +605,7 @@ map.on('click', (e) => {
   const geo = map.queryRenderedFeatures(e.point, { layers: ['geology-fill'] })[0];
   if (!geo) return;
   const p = geo.properties;
-  const u = { ...units[p.GLG], ...labelNotes[p.level2_label] };
+  const u = { ...units[p.GLG], ...(labelNotes[`${p.GLG}|${p.level2_label}`] || labelNotes[p.level2_label]) };
   const box = [[e.point.x - 4, e.point.y - 4], [e.point.x + 4, e.point.y + 4]];
   const road = map.queryRenderedFeatures(box, { layers: ROAD_LAYERS.filter((l) => map.getLayer(l)) })[0];
   const html =

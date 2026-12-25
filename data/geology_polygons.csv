@@ -1068,7 +1068,7 @@ AG01885,1885,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,187.91,45.6248,26.734
 AG01886,1886,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,561.7,45.4562,26.5676
 AG01887,1887,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,86.74,49.9129,26.749
 AG01888,1888,pC,Precambrian basement,#E8456B,,unit,630.46,36.5987,26.2685
-AG01889,1889,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,17.32,37.8666,26.5296
+AG01889,1889,Qsk,Paleozoic,#9DBF95,Cambrian-Ordovician,override,17.32,37.8666,26.5296
 AG01890,1890,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,13.99,44.2356,26.7959
 AG01891,1891,pC,Precambrian basement,#E8456B,,unit,159.88,42.4016,26.7014
 AG01893,1893,pC,Precambrian basement,#E8456B,,unit,422.5,36.8427,26.3083

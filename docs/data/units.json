@@ -253,6 +253,10 @@
    "age": "Quaternary",
    "lithology": "Alluvial gravel, sand and silt of wadis and fans"
   },
+  "Qsk|Cambrian-Ordovician": {
+   "age": "Cambrian – Ordovician",
+   "lithology": "Probably sandstone, like the units beside it (the source maps a sabkha here, but imagery shows hills)"
+  },
   "Masirah ophiolite": {
    "age": "Late Jurassic – Early Cretaceous",
    "lithology": "Ocean-floor rocks (peridotite, gabbro, dykes and basalt); older than the Semail ophiolite and separate from it"

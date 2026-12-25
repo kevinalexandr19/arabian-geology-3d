@@ -48,6 +48,7 @@ AG02927,salt-dome,FIXED,Cm,Paleozoic,Hormuz salt dome,39.48,18,72,https://kevina
 AG04320,masirah,FIXED,K,Cretaceous,Masirah ophiolite,684.26,27,68,https://kevinalexandr19.github.io/arabian-geology-3d/#8.8/20.4297/58.7616
 AG01838,sabkha-alula,FIXED,Qsk,Neogene-Quaternary surficial deposits,Alluvium and gravel,21.02,896,427,https://kevinalexandr19.github.io/arabian-geology-3d/#11.3/26.6832/37.8459
 AG01877,sabkha-alula,FIXED,Qsk,Neogene-Quaternary surficial deposits,Alluvium and gravel,11.71,813,251,https://kevinalexandr19.github.io/arabian-geology-3d/#11.7/26.5909/37.9234
+AG01889,sabkha-hills,FIXED,Qsk,Paleozoic,Cambrian-Ordovician,17.32,926,186,https://kevinalexandr19.github.io/arabian-geology-3d/#11.4/26.5296/37.8666
 AG00825,sakakah,FIXED,MzPz,Paleozoic,Devonian and Cretaceous sandstone,2087.3,626,104,https://kevinalexandr19.github.io/arabian-geology-3d/#8.0/30.0489/40.1617
 AG03178,akhdar-core,LEFT,J,Jurassic,,898.87,1141,1360,https://kevinalexandr19.github.io/arabian-geology-3d/#8.6/23.251/57.6432
 AG03203,akhdar-core,LEFT,TrP,Triassic,Permian-Triassic,511.75,1451,1341,https://kevinalexandr19.github.io/arabian-geology-3d/#9.0/23.2767/57.486
@@ -140,4 +141,3 @@ AG05757,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Reef limestone,3.
 AG04775,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Alluvium and gravel,3.38,-25,24,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/20.0349/40.3551
 AG02379,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Alluvium and gravel,2.71,-39,2,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/25.2874/37.0462
 AG01365,offshore,LEFT,Qf,Neogene-Quaternary surficial deposits,Alluvium and gravel,2.19,-25,40,https://kevinalexandr19.github.io/arabian-geology-3d/#12.0/28.0412/34.729
-AG01889,sabkha-relief,DECIDE,Qsk,Neogene-Quaternary surficial deposits,Sabkha,17.32,926,186,https://kevinalexandr19.github.io/arabian-geology-3d/#11.4/26.5296/37.8666

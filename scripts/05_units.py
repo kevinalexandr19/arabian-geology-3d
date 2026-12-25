@@ -88,13 +88,16 @@ UNITS = {
 
 
 # Level 2 labels set in polygon_overrides.csv whose rocks differ from the note of their GLG code: (age, lithology).
-LABELS = {
+LABELS = {   # key: label, or "GLG|label" where the label is also a normal unit label
     "Reef limestone": ("Quaternary",
                        "Uplifted coral-reef limestone and lagoonal deposits"),
     "Hormuz salt dome": ("Ediacaran – Cambrian (the salt rose to the surface much later)",
                          "Salt, gypsum and anhydrite with blocks of dolomite, shale and volcanic rock, brought up by a salt dome"),
     # Same text as Qf, so that a polygon relabelled from another code (Qsk near AlUla) does not keep the old rock note
     "Alluvium and gravel": UNITS["Qf"],
+    # AG01889 near AlUla: hills mapped as sabkha, moved to the class of the Cm polygons beside it
+    "Qsk|Cambrian-Ordovician": ("Cambrian – Ordovician",
+                                "Probably sandstone, like the units beside it (the source maps a sabkha here, but imagery shows hills)"),
     # Masirah: K-Ar 126-158 Ma on gabbros (Semail: 90-95 Ma)
     "Masirah ophiolite": ("Late Jurassic – Early Cretaceous",
                           "Ocean-floor rocks (peridotite, gabbro, dykes and basalt); older than the Semail ophiolite and separate from it"),

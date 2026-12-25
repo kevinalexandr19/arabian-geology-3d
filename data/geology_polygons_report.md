@@ -4,29 +4,11 @@ Written by `notebooks/polygon_audit.py`; rerun it after any change. Anything you
 
 ## In short
 
-- **The clear mistakes are fixed.** Two classes were renamed and 27 polygons relabelled. No shape changed, and no polygon moved to another class.
+- **The clear mistakes are fixed.** Two classes were renamed and 28 polygons relabelled. No shape changed. 1 polygon moved to another class.
 - **Your decisions of 25 December are applied.** 88 polygons with known doubts were left as they are, on purpose.
-- **1 question is still open**, about 1 polygon (17 km²).
+- **Nothing is waiting for you.**
 - **The biggest limit is detail, not error.** Two source codes, `pC` (Precambrian) and `T` ("Tertiary"), cover 38.5% of the map with no subdivision.
 
-## For you to decide
-
-The expected geology is general regional knowledge, not taken from a second map, so confirm it before changing anything. Polygon links open the live map at that spot.
-
-<!-- sabkha-relief -->
-### 1. A "sabkha" that is really hills
-
-1 polygon, 17 km². [AG01889](https://kevinalexandr19.github.io/arabian-geology-3d/#11.4/26.5296/37.8666) (17 km², 186 m relief)
-
-This polygon is southwest of AlUla. I had suggested "Alluvium and gravel", but satellite imagery (Sentinel-2 and Esri) shows rugged bedrock hills with no salt crust and no broad valley floor, so that label would also be wrong. The source maps Cambrian-Ordovician sandstone on both sides.
-
-- **A.** Leave it as sabkha.
-- **B.** Relabel it "Alluvium and gravel".
-- **C.** Move it to the Paleozoic class, labelled "Cambrian-Ordovician", like its neighbours.
-
-*Recommendation:* C. It changes the colour of the polygon, so it needs your approval.
-
-**Your decision:** 
 
 ## Your decisions of 25 December 2026
 
@@ -34,6 +16,7 @@ This polygon is southwest of AlUla. I had suggested "Alluvium and gravel", but s
 |---|---:|---:|---|---|
 | Masirah shown as plain Cretaceous | [AG04320](https://kevinalexandr19.github.io/arabian-geology-3d/#8.8/20.4297/58.7616) | 684 | Labelled "Masirah ophiolite"; colour unchanged | Published K-Ar ages of its gabbros are 126-158 Ma, against 90-95 Ma for Semail ([source](https://www.osti.gov/scitech/biblio/5667595)) |
 | Two uneven sabkhas near AlUla | [AG01838](https://kevinalexandr19.github.io/arabian-geology-3d/#11.3/26.6832/37.8459), [AG01877](https://kevinalexandr19.github.io/arabian-geology-3d/#11.7/26.5909/37.9234) | 33 | Relabelled "Alluvium and gravel" | Imagery shows no salt crust. The outlines cover wadi floor and also sandstone hills, so the label is still approximate |
+| A "sabkha" near AlUla that is really hills | [AG01889](https://kevinalexandr19.github.io/arabian-geology-3d/#11.4/26.5296/37.8666) | 17 | Moved to the Paleozoic class, labelled "Cambrian-Ordovician" | Imagery shows bedrock hills and no salt crust, and the source maps Cambrian sandstone on both sides. No detailed map was checked |
 | Largest mixed-age polygon (AG00825, Sakakah) | [AG00825](https://kevinalexandr19.github.io/arabian-geology-3d/#8.0/30.0489/40.1617) | 2,087 | Labelled "Devonian and Cretaceous sandstone"; class stays Paleozoic | [USGS OFR 89-342](https://pubs.usgs.gov/publication/ofr89342) maps Devonian rocks in the west and Middle Cretaceous(?) in the east, with a contact that is hard to trace |
 | Core of Jabal Akhdar too simple | [AG03178](https://kevinalexandr19.github.io/arabian-geology-3d/#8.6/23.251/57.6432), [AG03203](https://kevinalexandr19.github.io/arabian-geology-3d/#9.0/23.2767/57.486), [AG03222](https://kevinalexandr19.github.io/arabian-geology-3d/#9.2/23.2767/57.2936) | 1,799 | Left as it is | New outlines need a larger-scale map. The Jabal Shams summit still shows as Paleozoic, although Cretaceous limestone caps it |
 | Uneven sabkha on the Red Sea coast | [AG04197](https://kevinalexandr19.github.io/arabian-geology-3d/#11.7/21.1585/39.1876) | 12 | Left as it is | A sabkha is plausible there |
@@ -48,7 +31,7 @@ This polygon is southwest of AlUla. I had suggested "Alluvium and gravel", but s
 | Intrusive rocks sat in a class called volcanics | 19 | 871 | Class renamed "Cenozoic igneous rocks" |
 | Farasan Islands were labelled alluvium and gravel | 21 | 872 | Relabelled "Reef limestone", with its own popup note; class unchanged |
 | Sir Bani Yas and Jebel Dhanna salt domes were described as sandstone | 2 | 114 | Relabelled "Hormuz salt dome", with its own age and rock note; class unchanged |
-| Lines between identical units looked like real contacts | - | - | Only boundaries between different units, and the coast, are drawn now. 88,937 km of the 277,322 km of shared boundary (32%) are hidden |
+| Lines between identical units looked like real contacts | - | - | Only boundaries between different units, and the coast, are drawn now. 88,970 km of the 277,322 km of shared boundary (32%) are hidden |
 
 ## What is in there
 
@@ -56,11 +39,11 @@ This polygon is southwest of AlUla. I had suggested "Alluvium and gravel", but s
 
 | Class | Polygons | Area (km²) | Share | Source codes, largest first |
 |---|---:|---:|---:|---|
-| Neogene-Quaternary surficial deposits | 2,033 | 1,167,349 | 41.9% | Qe, Qf, QT, Qsk, Q |
+| Neogene-Quaternary surficial deposits | 2,032 | 1,167,331 | 41.9% | Qe, Qf, QT, Qsk, Q |
 | Paleogene-Neogene sedimentary | 972 | 566,763 | 20.3% | T |
 | Precambrian basement | 1,612 | 507,611 | 18.2% | pC, PzpC |
 | Cretaceous | 272 | 176,042 | 6.3% | K, TK, KJ |
-| Paleozoic | 313 | 152,914 | 5.5% | DSO, P, OCm, D, Cm, Pz, MzPz |
+| Paleozoic | 314 | 152,931 | 5.5% | DSO, P, OCm, D, Cm, Pz, MzPz, Qsk |
 | Cenozoic igneous rocks | 177 | 131,773 | 4.7% | QTv, TKv, Qv, TKi, Czi |
 | Jurassic | 251 | 74,073 | 2.7% | J, JTr |
 | Triassic | 25 | 10,352 | 0.4% | Tr, TrP |
