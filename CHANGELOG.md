@@ -4,6 +4,10 @@ Versions follow [semantic versioning](https://semver.org/): major for a change i
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-26
+
+Polygon corrections, two class renames and a clearer legend. Numbered as a minor release (owner decision): the eight-class scheme and the map extent are unchanged.
+
 - Polygon fixes from the audit: class "Precambrian basement (Arabian Shield)" renamed "Precambrian basement", class "Cenozoic volcanics" renamed "Cenozoic igneous rocks"; 21 Farasan polygons relabelled "Reef limestone" and 2 Gulf polygons "Hormuz salt dome", with their own popup notes. No polygon changed shape.
 - Polygon decisions: Masirah labelled "Masirah ophiolite" (colour unchanged); two sabkhas near AlUla relabelled "Alluvium and gravel"; AG00825 near Sakakah labelled "Devonian and Cretaceous sandstone". Jabal Akhdar, the other broad-age units and the offshore polygons stay as they are. AG01889 near AlUla, mapped as sabkha but hilly on imagery, moved to Paleozoic ("Cambrian-Ordovician").
 - Boundary lines are drawn only between different units (new file `docs/data/contacts.geojson`, loaded when zooming in).
@@ -13,6 +17,7 @@ Versions follow [semantic versioning](https://semver.org/): major for a change i
 - Elevation statistics window rewritten in plain language.
 - Fixed: the window credited the highest Cretaceous ground (3,055 m) to the Semail and Hawasina nappes of the Hajar Mountains. It is in the Yemen highlands; the Hajar maximum is 2,662 m. The high Jurassic 90th percentile was credited mainly to the Tuwaiq escarpment, but it comes largely from Yemen.
 - `elev_stats.json` has a `regional` block that splits four units by area. The existing values are unchanged.
+- The interface and 3D-view checks run on every pull request (`.github/workflows/checks.yml`).
 - New checks: `notebooks/colour_blind_check.py` and `notebooks/polygon_audit.py` (report in `data/geology_polygons_report.md`).
 
 ## [1.0.0] — 2026-12-17
@@ -37,4 +42,5 @@ First tagged release. It covers all the work from 2026-11-04 to 2026-12-17.
 - README with rebuild steps, sources and licences; published on GitHub Pages from `/docs`.
 - `TODO.md` with open items; `CITATION.cff`.
 
+[1.1.0]: https://github.com/kevinalexandr19/arabian-geology-3d/releases/tag/v1.1.0
 [1.0.0]: https://github.com/kevinalexandr19/arabian-geology-3d/releases/tag/v1.0.0

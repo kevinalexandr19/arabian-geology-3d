@@ -1,6 +1,6 @@
 # TODO
 
-Status (2026-12-24): milestones M1–M5 are done. Open items, grouped by area.
+Status (2026-12-26): milestones M1–M5 are done. Open items, grouped by area.
 
 ## Data and science
 - [ ] Owner review of `data/geology_polygons.csv`: start from `data/geology_polygons_report.md` (2026-12-24) and its flag list. The clear fixes were applied on 2026-12-25 (two class names, 23 label overrides), then the owner's decisions (4 more labels, and AG01889 moved to Paleozoic). Nothing is open in the report; Jabal Akhdar would need a larger-scale map.
@@ -26,7 +26,7 @@ Status (2026-12-24): milestones M1–M5 are done. Open items, grouped by area.
 
 ## Repository and publishing
 - [x] Repo size (2026-12-17): check-script screenshots untracked and gitignored, checkout about 60 MB smaller. History was not rewritten (owner decision), so `.git` stays about 104 MB.
-- [ ] CI: a GitHub Action that runs `notebooks/view3d_check.py` and `notebooks/ui_check.py` with Playwright on each PR.
+- [x] CI (2026-12-26): `.github/workflows/checks.yml` runs `notebooks/view3d_check.py` and `notebooks/ui_check.py` with Playwright on each PR.
 - [x] Versioning (v1.0.0, 2026-12-17): tag `v1.0.0` with a GitHub release, add `CHANGELOG.md` and `CITATION.cff`, and show the version in the About window.
   No Zenodo DOI: the map is an educational tool, not a research output (owner decision, 2026-12-17). Revisit only if it is cited in a publication.
 - [ ] Accessibility: keyboard navigation of the panel and the windows.
