@@ -1,0 +1,53 @@
+name: Viewer checks
+
+# Runs the two Playwright check scripts on every pull request, in three parallel jobs.
+# They need no secrets, but they do load live terrain tiles, MapLibre and label glyphs.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: ui-desktop, command: notebooks/ui_check.py desktop }
+          - { name: ui-phone, command: notebooks/ui_check.py phone }
+          - { name: view3d, command: notebooks/view3d_check.py }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Playwright and Chromium
+        run: |
+          pip install playwright==1.66.1
+          python -m playwright install --with-deps chromium
+      - name: Serve the site
+        run: |
+          python -m http.server -d docs 8000 > /dev/null 2>&1 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -sSf -o /dev/null http://localhost:8000/
+      - name: Run the check
+        run: python -u ${{ matrix.command }}
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-${{ matrix.name }}
+          path: |
+            notebooks/ui_*.png
+            notebooks/view3d_*.png
+            !notebooks/view3d_before_after.png
+          if-no-files-found: ignore
+          retention-days: 7

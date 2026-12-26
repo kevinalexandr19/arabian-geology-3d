@@ -121,11 +121,14 @@ Screenshots written by `ui_check.py`, `view3d_check.py`, `m4_screenshots.py` and
 | `python notebooks/m4_screenshots.py` | one screenshot per tour stop → `notebooks/m4_*.png` |
 | `python notebooks/live_check.py` | the same kind of check against the live Pages URL → `notebooks/m5_*.png` |
 
+GitHub Actions runs `ui_check.py` (desktop and phone) and `view3d_check.py` on every pull request ([`checks.yml`](.github/workflows/checks.yml)); the screenshots are attached to the run for seven days.
+
 When you publish changes, update the version and the "Last updated" date in `docs/index.html` by hand, add an entry to [`CHANGELOG.md`](CHANGELOG.md), update `version` and `date-released` in [`CITATION.cff`](CITATION.cff), and tag the release (`vMAJOR.MINOR.PATCH`). Versions follow semantic versioning: major for a change in the classification or extent, minor for new features, patch for fixes.
 
 ## Repository layout
 
 ```
+.github/       workflows/checks.yml: the viewer checks on each pull request
 docs/          the published site: index.html, app.js, style.css, favicons, preview.png, .nojekyll
 docs/img/      photos/*.jpg: credited Commons photos for the geosite, capital and tour cards
 docs/data/     web layers: geology.geojson, cities.geojson, roads.geojson, units.json, elev_stats.json,
