@@ -13,6 +13,7 @@ formula, not against itself.
 import json
 import math
 import sys
+import urllib.request
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -21,7 +22,7 @@ URL = "http://localhost:8000/"
 OUT = Path(__file__).resolve().parent
 CHROMIUM = "/opt/pw-browsers/chromium" if Path("/opt/pw-browsers/chromium").is_file() else None
 ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
-errors, results, not_idle = [], [], []
+errors, dropped, results, not_idle = [], [], [], []
 
 
 def LAW(z):
@@ -29,9 +30,25 @@ def LAW(z):
     return min(16.0, max(1.5, 1.5 * 2 ** (0.55 * (11.5 - z))))
 
 
+def is_dropped(m):
+    """A download from another server (tiles, glyphs, MapLibre) cut off by the network, not refused with an HTTP status."""
+    return m.text.startswith("Failed to load resource: net::ERR_") and not m.location["url"].startswith(URL)
+
+
+def still_failing(urls):
+    """Dropped downloads are tried again: a passing network fault is only reported, a dead address is an error."""
+    bad = []
+    for u in dict.fromkeys(urls):
+        try:
+            urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).close()
+        except OSError as e:
+            bad.append(f"{u}: {e}")
+    return bad
+
+
 def watch(page):
     page.set_default_timeout(120_000)   # a click waits for rendered frames, which take seconds on a CI machine without a GPU
-    page.on("console", lambda m: m.type == "error" and errors.append(m.text))
+    page.on("console", lambda m: m.type == "error" and (dropped if is_dropped(m) else errors).append(m.location["url"] if is_dropped(m) else m.text))
     page.on("pageerror", lambda e: errors.append(str(e)))
 
 
@@ -422,7 +439,8 @@ with sync_playwright() as p:
     browser.close()
 
 check("the map reaches MapLibre's idle state after every step (map.loaded() not stuck)", not not_idle, not_idle=not_idle)
-check("no console errors", not errors, errors=errors[:6])
+errors += still_failing(dropped)
+check("no console errors", not errors, errors=errors[:6], dropped_downloads_that_work_on_retry=[] if errors else dropped[:6])
 failed = [n for n, ok in results if not ok]
 print(f"SUMMARY {len(results) - len(failed)}/{len(results)} passed", json.dumps(failed, ensure_ascii=False))
 sys.exit(1 if failed else 0)
