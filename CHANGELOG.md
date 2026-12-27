@@ -5,7 +5,8 @@ Versions follow [semantic versioning](https://semver.org/): major for a change i
 ## [Unreleased]
 
 - On a phone, picking a capital, geosite or volcano now shows it in the middle of the map below its card. Before, it ended close to the card's lower edge or behind it.
-- Fixed on phone and desktop: flights to a place aimed at the ground level of the previous view, so close-up geosites such as Wabar ended low or off the screen.
+- On a phone, tour stops keep their flags and labels on screen below the caption; stops framed for a wide screen are shown from slightly further out.
+- Fixed on phone and desktop: flights to a place or tour stop aimed at the ground level of the previous view, so close-up geosites such as Wabar ended low or off the screen.
 
 ## [1.1.0] — 2026-12-26
 

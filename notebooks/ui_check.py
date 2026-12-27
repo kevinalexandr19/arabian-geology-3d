@@ -766,6 +766,16 @@ def phone_places(phone):
         else:
             check(f"phone: {name} is in the middle of the map below its card", near(r["y"], r["middle"], 60) and near(r["x"], 195, 10), **r)
         shot(phone, f"ui_phone_place_{kind}")
+    # Tour stops: every flag and area label below the card and on screen (Asir, Hajar, Dhofar: the widest ones).
+    for i in (1, 7, 9):
+        phone.evaluate("(i) => document.querySelectorAll('#bookmarks button')[i].click()", i)
+        phone.wait_for_timeout(300)
+        still(phone)
+        idle(phone, f"phone tour stop {i + 1}")
+        r = phone.evaluate("""(i) => { const m = STOPS[i].marks, c = document.getElementById('caption').getBoundingClientRect(), W = map.getContainer().clientWidth, H = map.getContainer().clientHeight;
+          const pts = [...(m.flags || []).map((f) => [f[0], [f[2], f[3]]]), ...(m.areas || []).map((a) => [a[0], [a[1], a[2]]])];
+          return { marks: pts.length, hidden: pts.filter(([, ll]) => { const p = map.project(ll); return p.x < 0 || p.x > W || p.y > H || p.y < c.bottom; }).map((p) => p[0]) }; }""", i)
+        check(f"phone: tour stop {i + 1}: flags and area labels on screen below the card", r["marks"] > 1 and not r["hidden"], **r)
     phone.locator("#cap-home").tap()
 
 
