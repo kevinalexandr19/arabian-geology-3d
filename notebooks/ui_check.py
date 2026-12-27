@@ -10,14 +10,15 @@ checked by view3d_check.py.
 Checked: loading message, intro card, sources and attribution, cursor readout against the terrain tile (at 16x
 and at 1.5x), legend toggles, the three windows (elevation statistics against data/elev_stats.json, stratigraphic
 column, about), overlay toggles, popup, Explore lists and cards, tour (start, automatic advance, stop,
-Prev / Next, bookmarks, Home), profile tool, and the same interface at phone width.
+Prev / Next, bookmarks, Home), profile tool, and the same interface at phone width, where a place must end in the
+middle of the map below its card.
 
 Expected values that do not come from the viewer are written out here: the eight Level 1 classes and colours
 (CLAUDE.md), the Terrarium decoding (TERRARIUM), the profile sampling zoom and two published elevations.
 
 Screenshots: ui_loading, ui_first_view, ui_panel_open, ui_stats_window, ui_strat_column, ui_about_window,
 ui_overlays_home, ui_tour_shield, ui_tour_platform, ui_explore_volcano, ui_profile_asir, ui_phone_first_view,
-ui_phone_panel, ui_phone_about, ui_phone_tour_prevnext, ui_phone_profile_hajar.
+ui_phone_panel, ui_phone_about, ui_phone_tour_prevnext, ui_phone_place_*, ui_phone_profile_hajar.
 """
 
 import json
@@ -745,6 +746,29 @@ def phone_tour(phone):
     check("phone: Next steps on and Home returns to the intro card", stepped and not s["caption"] and s["intro"], stepped=stepped, intro=s["intro"])
 
 
+def phone_places(phone):
+    """The card covers the top of the map: a place must end in the middle of the free part below it, whatever the
+    ground height, and a lava field must end wholly below the card."""
+    data = phone.evaluate("""async () => { const g = async (f) => (await (await fetch(f)).json()).features;
+      return { cap: await g('data/capitals.geojson'), site: await g('data/geoheritage.geojson'), volc: await g('data/volcanoes.geojson') }; }""")
+    # A plateau city, a zoom-13 site (off the bottom of the screen before v1.1.1), and a mapped lava field.
+    for kind, box, name in [("cap", "caps", "Riyadh"), ("site", "sites", "Wabar impact craters"), ("volc", "volcs", "Harrat Kishb")]:
+        f = next(f for f in data[kind] if f["properties"]["name"] == name)
+        phone.evaluate("([b, n]) => document.querySelector(`#${b} button[data-name=\"${n}\"]`).click()", [box, name])
+        phone.wait_for_timeout(300)
+        still(phone)
+        idle(phone, f"phone {name}")
+        r = phone.evaluate("""(ll) => { const p = map.project(ll), h = map.getContainer().clientHeight, b = document.getElementById('caption').getBoundingClientRect().bottom;
+          return { x: Math.round(p.x), y: Math.round(p.y), card: Math.round(b), middle: Math.round((b + h) / 2), h }; }""", f["geometry"]["coordinates"])
+        if kind == "volc":
+            v = phone.evaluate(FIELD, f["properties"]["pids"])
+            check(f"phone: {name}: the whole lava field is on screen below the card", v["vertices"] > 0 and v["onScreen"] == v["vertices"] and v["underCard"] == 0, **v)
+        else:
+            check(f"phone: {name} is in the middle of the map below its card", near(r["y"], r["middle"], 60) and near(r["x"], 195, 10), **r)
+        shot(phone, f"ui_phone_place_{kind}")
+    phone.locator("#cap-home").tap()
+
+
 def phone_profile(phone):
     phone.evaluate("map.jumpTo({ center: [57.28, 22.75], zoom: 7.3, pitch: 30, bearing: 0 })")
     idle(phone, "phone Hajar view")
@@ -778,7 +802,7 @@ with sync_playwright() as p:
 
     phone = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
     watch(phone)
-    for name, part in [("phone first view", phone_first_view), ("phone panel and windows", phone_panel), ("phone tour", phone_tour),
+    for name, part in [("phone first view", phone_first_view), ("phone panel and windows", phone_panel), ("phone tour", phone_tour), ("phone places", phone_places),
                        ("phone profile", phone_profile)] if HALF != "desktop" else []:
         run(name, part, phone)
     phone.close()
