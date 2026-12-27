@@ -4,9 +4,12 @@ Versions follow [semantic versioning](https://semver.org/): major for a change i
 
 ## [Unreleased]
 
+## [1.1.1] — 2026-12-27
+
 - On a phone, picking a capital, geosite or volcano now shows it in the middle of the map below its card. Before, it ended close to the card's lower edge or behind it.
 - On a phone, tour stops keep their flags and labels on screen below the caption; stops framed for a wide screen are shown from slightly further out.
 - Fixed on phone and desktop: flights to a place or tour stop aimed at the ground level of the previous view, so close-up geosites such as Wabar ended low or off the screen.
+- The pull-request checks now give reliable results on slow machines without a GPU.
 
 ## [1.1.0] — 2026-12-26
 
@@ -46,5 +49,6 @@ First tagged release. It covers all the work from 2026-11-04 to 2026-12-17.
 - README with rebuild steps, sources and licences; published on GitHub Pages from `/docs`.
 - `TODO.md` with open items; `CITATION.cff`.
 
+[1.1.1]: https://github.com/kevinalexandr19/arabian-geology-3d/releases/tag/v1.1.1
 [1.1.0]: https://github.com/kevinalexandr19/arabian-geology-3d/releases/tag/v1.1.0
 [1.0.0]: https://github.com/kevinalexandr19/arabian-geology-3d/releases/tag/v1.0.0
