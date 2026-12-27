@@ -864,11 +864,39 @@ function hideCaption() {
 }
 caption.querySelector('.caption-close').onclick = hideCaption;
 
+// Phone: the card covers the top of the map, so places and tour stops are framed in the free part below it.
+const cardBottom = () => caption.getBoundingClientRect().bottom - map.getContainer().getBoundingClientRect().top;
+// Middle of the free part, measured from the middle of the map: half the height of the covered part.
+const belowCard = () => [0, isPhone() ? cardBottom() / 2 : 0];
+
+// flyTo that ends with the camera centred on the ground at its target. MapLibre 5.6 works out the ground level
+// during a flight but then overwrites it with the level at the start, and leaves its updates off afterwards. From
+// the home view (16x) the camera thus aimed kilometres above the ground, and places ended low or off the screen.
+function flyToGround(options) {
+  map.flyTo({ ...options, essential: true });   // first: it ends a running flight, whose moveend is not ours
+  map.transformCameraUpdate = () => ({ elevation: map.transform.elevation });
+  map.once('moveend', () => {
+    map.transformCameraUpdate = null;
+    map._elevationFreeze = false;   // follow terrain tiles that load after the flight
+    map.triggerRepaint();
+  });
+}
+
 // Overview stops are fitted to the visible map area (leaving room for the caption).
 function stopCamera(st) {
-  if (st.camera) return st.camera;
+  if (st.camera) {
+    if (!isPhone()) return st.camera;
+    // Phone: these cameras were framed on a wide screen. Fit the stop's flags and labels into the free part below
+    // the card, never closer than on desktop. Wide side margins: the tilted view spreads out towards the bottom.
+    const m = st.marks, b = new maplibregl.LngLatBounds(st.camera.center, st.camera.center);
+    (m.flags || []).forEach((f) => b.extend([f[2], f[3]]));
+    (m.areas || []).forEach((a) => b.extend([a[1], a[2]]));
+    const v = cardBottom() / 2 + 20;
+    const { center, zoom } = map.cameraForBounds(b, { padding: { top: v, bottom: v, left: 80, right: 80 }, bearing: st.camera.bearing, maxZoom: st.camera.zoom });
+    return { ...st.camera, center, zoom, offset: belowCard() };
+  }
   // Desktop: keep the framed area clear of the caption card (top-left, ~460 px wide).
-  const padding = isPhone() ? { top: 220, bottom: 30, left: 10, right: 10 } : { top: 60, bottom: 40, left: 500, right: 60 };
+  const padding = isPhone() ? { top: cardBottom() + 15, bottom: 30, left: 10, right: 10 } : { top: 60, bottom: 40, left: 500, right: 60 };
   const cam = map.cameraForBounds(st.bounds, { padding, bearing: st.bearing || 0 });
   return { ...cam, pitch: st.pitch || 0, bearing: st.bearing || 0 };
 }
@@ -879,7 +907,7 @@ function goTo(i, duration) {
   showMarks(i);
   if (isPhone()) document.body.classList.remove('panel-visible');
   // Only pass duration when set: an explicit undefined overrides MapLibre's default and yields NaN frames.
-  map.flyTo({ ...stopCamera(STOPS[i]), ...(duration ? { duration } : {}), essential: true });
+  flyToGround({ ...stopCamera(STOPS[i]), ...(duration ? { duration } : {}) });
 }
 
 function stopTour() {
@@ -1079,15 +1107,15 @@ function showPlace(kind, p, coords) {
     }
   }
   if (bbox) {
-    const padding = isPhone() ? { top: 260, bottom: 30, left: 20, right: 20 } : { top: 60, bottom: 60, left: 520, right: 80 };
+    const padding = isPhone() ? { top: cardBottom() + 15, bottom: 30, left: 20, right: 20 } : { top: 60, bottom: 60, left: 520, right: 80 };
     const fit = map.cameraForBounds([[bbox[0], bbox[1]], [bbox[2], bbox[3]]], { padding, maxZoom: 11 });
-    map.flyTo({ ...fit, pitch: 45, bearing: 0, essential: true });
+    flyToGround({ ...fit, pitch: 45, bearing: 0 });
     return;
   }
   const cam = kind !== 'volc'
     ? { zoom: +p.zoom, pitch: +p.pitch, bearing: +p.bearing }
     : /field/i.test(p.type) ? { zoom: 8, pitch: 50, bearing: 0 } : { zoom: 10.5, pitch: 50, bearing: 0 };  // lava fields vs. single edifices
-  map.flyTo({ center: coords, ...cam, essential: true });
+  flyToGround({ center: coords, ...cam, offset: belowCard() });
 }
 
 function buildPlaceList(id, kind, feats) {

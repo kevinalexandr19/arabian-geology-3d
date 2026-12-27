@@ -13,6 +13,7 @@ formula, not against itself.
 import json
 import math
 import sys
+import urllib.request
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -21,7 +22,7 @@ URL = "http://localhost:8000/"
 OUT = Path(__file__).resolve().parent
 CHROMIUM = "/opt/pw-browsers/chromium" if Path("/opt/pw-browsers/chromium").is_file() else None
 ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
-errors, results, not_idle = [], [], []
+errors, dropped, results, not_idle = [], [], [], []
 
 
 def LAW(z):
@@ -29,8 +30,25 @@ def LAW(z):
     return min(16.0, max(1.5, 1.5 * 2 ** (0.55 * (11.5 - z))))
 
 
+def is_dropped(m):
+    """A download from another server (tiles, glyphs, MapLibre) cut off by the network, not refused with an HTTP status."""
+    return m.text.startswith("Failed to load resource: net::ERR_") and not m.location["url"].startswith(URL)
+
+
+def still_failing(urls):
+    """Dropped downloads are tried again: a passing network fault is only reported, a dead address is an error."""
+    bad = []
+    for u in dict.fromkeys(urls):
+        try:
+            urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).close()
+        except OSError as e:
+            bad.append(f"{u}: {e}")
+    return bad
+
+
 def watch(page):
-    page.on("console", lambda m: m.type == "error" and errors.append(m.text))
+    page.set_default_timeout(120_000)   # a click waits for rendered frames, which take seconds on a CI machine without a GPU
+    page.on("console", lambda m: m.type == "error" and (dropped if is_dropped(m) else errors).append(m.location["url"] if is_dropped(m) else m.text))
     page.on("pageerror", lambda e: errors.append(str(e)))
 
 
@@ -92,16 +110,30 @@ def still(page):
     page.wait_for_timeout(500)
 
 
-# Bearing change in degrees per second over `ms`, sampled on the map's own move events (0 if it does not move).
+# Bearing change in degrees per second over at least `ms`, sampled on the map's own move events (0 if it does not
+# move). Two things distort it when a frame takes seconds (no GPU), and are kept out:
+# - the recorder goes first in the listener list, because the listeners before it (markers reading the depth
+#   buffer) can block for a second or more and make the clock late;
+# - only samples of one orbit leg are compared (`orbit.until` is the end of the leg), because the orbit waits one
+#   frame between two legs. Sampling goes on, up to 40 s, until one leg has given three samples.
 RATE = """(ms) => new Promise((res) => {
-  const S = [], rec = () => S.push([performance.now(), map.getBearing()]);
+  const S = [], t0 = performance.now(), rec = () => S.push([performance.now(), map.getBearing(), orbit.until]);
   map.on('move', rec);
-  setTimeout(() => {
+  const L = map._listeners.move; L.unshift(L.splice(L.indexOf(rec), 1)[0]);
+  const longest = () => {
+    const legs = new Map();
+    for (const s of S) if (s[0] < s[2]) legs.set(s[2], [...(legs.get(s[2]) || []), s]);
+    return [...legs.values()].sort((a, b) => b.length - a.length)[0] || [];
+  };
+  const poll = () => {
+    const t = performance.now() - t0, leg = longest();
+    if (t < ms || (S.length && leg.length < 3 && t < 40000 && map.isMoving())) return setTimeout(poll, 100);
     map.off('move', rec);
     if (S.length < 2) return res(0);
-    const a = S[0], b = S[S.length - 1];
+    const g = leg.length > 1 ? leg : S, a = g[0], b = g[g.length - 1];   // outside an orbit leg: any movement counts
     res((((b[1] - a[1]) % 360) + 360) % 360 / ((b[0] - a[0]) / 1000));
-  }, ms);
+  };
+  poll();
 })"""
 
 
@@ -264,7 +296,8 @@ with sync_playwright() as p:
     page.wait_for_timeout(1500)
     rate = turn_rate(page, 5000)
     check("orbit turns at 6 deg/s", page.evaluate(is_on) and near(rate, 6, 0.6), deg_per_s=round(rate, 2))
-    page.wait_for_timeout(17_000)   # past the first 120-degree leg (20 s)
+    first_leg = page.evaluate("orbit.until")
+    page.wait_for_function("(u) => orbit.until > u", arg=first_leg, polling=200)   # the first 120-degree leg (20 s) is over
     rate = turn_rate(page, 5000)
     check("orbit chains into the next leg", page.evaluate(is_on) and near(rate, 6, 0.6), deg_per_s=round(rate, 2))
     orbit.click()
@@ -406,7 +439,8 @@ with sync_playwright() as p:
     browser.close()
 
 check("the map reaches MapLibre's idle state after every step (map.loaded() not stuck)", not not_idle, not_idle=not_idle)
-check("no console errors", not errors, errors=errors[:6])
+errors += still_failing(dropped)
+check("no console errors", not errors, errors=errors[:6], dropped_downloads_that_work_on_retry=[] if errors else dropped[:6])
 failed = [n for n, ok in results if not ok]
 print(f"SUMMARY {len(results) - len(failed)}/{len(results)} passed", json.dumps(failed, ensure_ascii=False))
 sys.exit(1 if failed else 0)
