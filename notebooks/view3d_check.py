@@ -137,6 +137,15 @@ RATE = """(ms) => new Promise((res) => {
 })"""
 
 
+def orbit_stopped(page):
+    """Give a click, drag or wheel time to get through: without a GPU it can wait 8 s for a frame. An orbit that does
+    not stop within a minute is still turning when the check after this measures it, and fails there."""
+    try:
+        page.wait_for_function("!orbit.on && !map.isMoving()", timeout=60_000, polling=100)
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def turn_rate(page, wait_ms):
     return page.evaluate(RATE, wait_ms)
 
@@ -301,7 +310,7 @@ with sync_playwright() as p:
     rate = turn_rate(page, 5000)
     check("orbit chains into the next leg", page.evaluate(is_on) and near(rate, 6, 0.6), deg_per_s=round(rate, 2))
     orbit.click()
-    page.wait_for_timeout(400)
+    orbit_stopped(page)
     rate = turn_rate(page, 1200)
     check("second click stops the orbit", not page.evaluate(is_on) and near(rate, 0, 0.01), deg_per_s=round(rate, 3))
 
@@ -313,7 +322,7 @@ with sync_playwright() as p:
     page.mouse.down()
     page.mouse.move(px - 60, py - 20, steps=6)
     page.mouse.up()
-    page.wait_for_timeout(1500)
+    orbit_stopped(page)
     rate = turn_rate(page, 1200)
     check("a drag stops the orbit", not page.evaluate(is_on) and near(rate, 0, 0.01), deg_per_s=round(rate, 3))
 
@@ -321,7 +330,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(1500)
     page.mouse.move(px, py)
     page.mouse.wheel(0, -120)
-    page.wait_for_timeout(2500)
+    orbit_stopped(page)
     rate = turn_rate(page, 1200)
     check("a wheel zoom stops the orbit", not page.evaluate(is_on) and near(rate, 0, 0.01), deg_per_s=round(rate, 3))
 
