@@ -93,19 +93,30 @@ def still(page):
     page.wait_for_timeout(500)
 
 
-# Bearing change in degrees per second over `ms`, sampled on the map's own move events (0 if it does not move).
-# The recorder goes first in the listener list: the listeners before it (markers reading the depth buffer) can block
-# for a second or more without a GPU, and a late clock gave 9 or 4 deg/s for a steady 6.
+# Bearing change in degrees per second over at least `ms`, sampled on the map's own move events (0 if it does not
+# move). Two things distort it when a frame takes seconds (no GPU), and are kept out:
+# - the recorder goes first in the listener list, because the listeners before it (markers reading the depth
+#   buffer) can block for a second or more and make the clock late;
+# - only samples of one orbit leg are compared (`orbit.until` is the end of the leg), because the orbit waits one
+#   frame between two legs. Sampling goes on, up to 40 s, until one leg has given three samples.
 RATE = """(ms) => new Promise((res) => {
-  const S = [], rec = () => S.push([performance.now(), map.getBearing()]);
+  const S = [], t0 = performance.now(), rec = () => S.push([performance.now(), map.getBearing(), orbit.until]);
   map.on('move', rec);
   const L = map._listeners.move; L.unshift(L.splice(L.indexOf(rec), 1)[0]);
-  setTimeout(() => {
+  const longest = () => {
+    const legs = new Map();
+    for (const s of S) if (s[0] < s[2]) legs.set(s[2], [...(legs.get(s[2]) || []), s]);
+    return [...legs.values()].sort((a, b) => b.length - a.length)[0] || [];
+  };
+  const poll = () => {
+    const t = performance.now() - t0, leg = longest();
+    if (t < ms || (S.length && leg.length < 3 && t < 40000 && map.isMoving())) return setTimeout(poll, 100);
     map.off('move', rec);
     if (S.length < 2) return res(0);
-    const a = S[0], b = S[S.length - 1];
+    const g = leg.length > 1 ? leg : S, a = g[0], b = g[g.length - 1];   // outside an orbit leg: any movement counts
     res((((b[1] - a[1]) % 360) + 360) % 360 / ((b[0] - a[0]) / 1000));
-  }, ms);
+  };
+  poll();
 })"""
 
 
@@ -268,7 +279,8 @@ with sync_playwright() as p:
     page.wait_for_timeout(1500)
     rate = turn_rate(page, 5000)
     check("orbit turns at 6 deg/s", page.evaluate(is_on) and near(rate, 6, 0.6), deg_per_s=round(rate, 2))
-    page.wait_for_timeout(17_000)   # past the first 120-degree leg (20 s)
+    first_leg = page.evaluate("orbit.until")
+    page.wait_for_function("(u) => orbit.until > u", arg=first_leg, polling=200)   # the first 120-degree leg (20 s) is over
     rate = turn_rate(page, 5000)
     check("orbit chains into the next leg", page.evaluate(is_on) and near(rate, 6, 0.6), deg_per_s=round(rate, 2))
     orbit.click()
