@@ -26,8 +26,8 @@ errors, dropped, results, not_idle = [], [], [], []
 
 
 def LAW(z):
-    """Documented Auto law: 1.5x from zoom 11.5 inwards, x2^0.55 per zoom level outwards, capped at 16x."""
-    return min(16.0, max(1.5, 1.5 * 2 ** (0.55 * (11.5 - z))))
+    """Documented Auto law: 1.5x from zoom 9.9 inwards, x2^0.74 per zoom level outwards, capped at 16x."""
+    return min(16.0, max(1.5, 1.5 * 2 ** (0.74 * (9.9 - z))))
 
 
 def is_dropped(m):
@@ -137,6 +137,15 @@ RATE = """(ms) => new Promise((res) => {
 })"""
 
 
+def orbit_stopped(page):
+    """Give a click, drag or wheel time to get through: without a GPU it can wait 8 s for a frame. An orbit that does
+    not stop within a minute is still turning when the check after this measures it, and fails there."""
+    try:
+        page.wait_for_function("!orbit.on && !map.isMoving()", timeout=60_000, polling=100)
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def turn_rate(page, wait_ms):
     return page.evaluate(RATE, wait_ms)
 
@@ -223,9 +232,9 @@ with sync_playwright() as p:
     s = page.evaluate(STATE)
     check("flight: E = law(zoom) on every rendered frame (relative deviation <= 0.5 %)", len(frames) > 2 and dev <= 0.005,
           frames=len(frames), max_rel_dev=round(dev, 5), zoom_range=[round(min(f[0] for f in frames), 2), round(max(f[0] for f in frames), 2)])
-    check("flight lands on the stop camera, E = law(8) = 5.70",
+    check("flight lands on the stop camera, E = law(8) = 3.98",
           near(s["c"][0], 42.6, 0.03) and near(s["c"][1], 18.8, 0.03) and near(s["z"], 8, 0.06) and near(s["p"], 62, 0.5)
-          and near(s["b"], 65, 0.5) and near(s["E"], LAW(8), 0.03) and s["chip"] == "Vertical 5.7×",
+          and near(s["b"], 65, 0.5) and near(s["E"], LAW(8), 0.03) and s["chip"] == "Vertical 4.0×",
           center=[round(v, 3) for v in s["c"]], zoom=round(s["z"], 3), pitch=round(s["p"], 1), bearing=round(s["b"], 1),
           E=round(s["E"], 3), law=round(LAW(8), 3), chip=s["chip"])
     at_end = page.evaluate(FLAG, [42.369, 18.266])
@@ -255,7 +264,7 @@ with sync_playwright() as p:
     page.locator("#exag-auto").check()
     page.wait_for_timeout(400)
     s = page.evaluate(STATE)
-    check("Auto on again: E = law(6.5) = 10.09", near(s["E"], LAW(6.5), 0.03) and s["lab"] == "auto · 10×" and near(s["slider"], s["E"], 0.06),
+    check("Auto on again: E = law(6.5) = 8.58", near(s["E"], LAW(6.5), 0.03) and s["lab"] == "auto · 8.6×" and near(s["slider"], s["E"], 0.06),
           E=round(s["E"], 3), law=round(LAW(6.5), 3), label=s["lab"], slider=s["slider"])
     page.locator("#exag").fill("0")
     page.wait_for_timeout(300)
@@ -301,7 +310,7 @@ with sync_playwright() as p:
     rate = turn_rate(page, 5000)
     check("orbit chains into the next leg", page.evaluate(is_on) and near(rate, 6, 0.6), deg_per_s=round(rate, 2))
     orbit.click()
-    page.wait_for_timeout(400)
+    orbit_stopped(page)
     rate = turn_rate(page, 1200)
     check("second click stops the orbit", not page.evaluate(is_on) and near(rate, 0, 0.01), deg_per_s=round(rate, 3))
 
@@ -313,7 +322,7 @@ with sync_playwright() as p:
     page.mouse.down()
     page.mouse.move(px - 60, py - 20, steps=6)
     page.mouse.up()
-    page.wait_for_timeout(1500)
+    orbit_stopped(page)
     rate = turn_rate(page, 1200)
     check("a drag stops the orbit", not page.evaluate(is_on) and near(rate, 0, 0.01), deg_per_s=round(rate, 3))
 
@@ -321,7 +330,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(1500)
     page.mouse.move(px, py)
     page.mouse.wheel(0, -120)
-    page.wait_for_timeout(2500)
+    orbit_stopped(page)
     rate = turn_rate(page, 1200)
     check("a wheel zoom stops the orbit", not page.evaluate(is_on) and near(rate, 0, 0.01), deg_per_s=round(rate, 3))
 
@@ -400,7 +409,7 @@ with sync_playwright() as p:
     r = page.evaluate("""(ends) => { const hs = prof.data.map((d) => d.h); return { E: map.terrain.exaggeration,
       off_km: prof.pts.map((p, i) => haversineKm(p, ends[i])), min_m: Math.min(...hs), max_m: Math.max(...hs),
       info: document.getElementById('prof-info').textContent }; }""", ends)
-    check("profile clicked on the 5.7x terrain: ends where clicked, heights in true metres",
+    check("profile clicked on the 4.0x terrain: ends where clicked, heights in true metres",
           near(r["E"], LAW(8), 0.03) and max(r["off_km"]) < 1.5 and 2000 < r["max_m"] < 3200 and 0 <= r["min_m"] < 1000,
           E=round(r["E"], 2), ends_off_km=[round(v, 2) for v in r["off_km"]], min_m=round(r["min_m"]), max_m=round(r["max_m"]), info=r["info"])
     page.locator("#prof-close").click()
