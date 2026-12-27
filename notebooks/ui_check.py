@@ -65,6 +65,7 @@ PROFILE_INFO = re.compile(r"^([\d,.]+) km · (−?[\d,]+) to (−?[\d,]+) m · v
 
 
 def watch(page):
+    page.set_default_timeout(120_000)   # a click waits for rendered frames, which take seconds on a CI machine without a GPU
     page.on("console", lambda m: m.type == "error" and errors.append(m.text))
     page.on("pageerror", lambda e: errors.append(str(e)))
 
@@ -544,7 +545,7 @@ def tour(page):
     seconds = time.time() - t0
     s = page.evaluate(TOUR)
     check("the tour moves on to stop 2 by itself (3.5 s flight + 4.5 s pause)",
-          s["title"] == title(1) and s["bookmark"] == [1] and s["capStop"] and 7.9 <= seconds <= 30, seconds=round(seconds, 1), title=s["title"])
+          s["title"] == title(1) and s["bookmark"] == [1] and s["capStop"] and 7.9 <= seconds <= 90, seconds=round(seconds, 1), title=s["title"])
 
     # One wheel notch stops the tour. (A dragged mouse is no use here: in software rendering every mouse event waits
     # for a frame, the gesture takes tens of seconds and the tour flies on in the middle of it.)

@@ -30,6 +30,7 @@ def LAW(z):
 
 
 def watch(page):
+    page.set_default_timeout(120_000)   # a click waits for rendered frames, which take seconds on a CI machine without a GPU
     page.on("console", lambda m: m.type == "error" and errors.append(m.text))
     page.on("pageerror", lambda e: errors.append(str(e)))
 
@@ -93,9 +94,12 @@ def still(page):
 
 
 # Bearing change in degrees per second over `ms`, sampled on the map's own move events (0 if it does not move).
+# The recorder goes first in the listener list: the listeners before it (markers reading the depth buffer) can block
+# for a second or more without a GPU, and a late clock gave 9 or 4 deg/s for a steady 6.
 RATE = """(ms) => new Promise((res) => {
   const S = [], rec = () => S.push([performance.now(), map.getBearing()]);
   map.on('move', rec);
+  const L = map._listeners.move; L.unshift(L.splice(L.indexOf(rec), 1)[0]);
   setTimeout(() => {
     map.off('move', rec);
     if (S.length < 2) return res(0);
