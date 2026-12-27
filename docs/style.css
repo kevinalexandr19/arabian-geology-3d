@@ -82,6 +82,7 @@ body { display: flex; }
 .hint { color: var(--muted); font-size: 12px; }
 
 /* ---- Popups ---- */
+.maplibregl-popup { z-index: 3; }   /* above the map buttons (2), which covered the close button on phones */
 .maplibregl-popup-content { padding: 10px 12px; font-size: 13px; max-width: 300px; }
 .pop h3 { margin: 0 0 4px; font-size: 14px; display: flex; align-items: center; gap: 6px; }
 .pop .swatch { width: 12px; height: 12px; border-radius: 2px; border: 1px solid rgba(0,0,0,.3); flex: none; }
@@ -90,7 +91,20 @@ body { display: flex; }
 .pop td { padding: 1px 0; }
 .pop .pid { font-family: ui-monospace, Menlo, Consolas, monospace; user-select: all; }
 .pop .src { margin-top: 6px; font-size: 11px; color: var(--muted); }
-.pop .road { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); font-size: 12px; }
+.pop.geo { width: 236px; line-height: 1.4; }
+.pop.geo h3 { align-items: flex-start; gap: 8px; margin: 0; padding-right: 16px; line-height: 18px; }
+.pop.geo .swatch { margin-top: 3px; }
+.pop.geo p { margin: 0 0 0 20px; }   /* text lines up with the class name, right of the swatch */
+.pop.geo .label { font-weight: 600; }
+.pop.geo .age { color: var(--muted); }
+.pop.geo .lith { margin-top: 6px; }
+.pop.geo .road { margin-top: 6px; font-size: 12px; }
+.pop.geo details { margin: 8px 0 0 20px; font-size: 12px; }
+.pop.geo summary { width: max-content; padding: 2px 0; color: var(--accent); cursor: pointer; }
+.pop.geo summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pop.geo summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.pop.geo table { margin-top: 4px; }
+.pop.geo a { color: var(--accent); }
 .road-tip .maplibregl-popup-content { padding: 4px 8px; font-size: 12px; }
 
 /* ---- Phone ---- */

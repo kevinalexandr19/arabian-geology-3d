@@ -226,9 +226,9 @@ INSIDE = """async () => {
   return out.sort((a, b) => a.d - b.d)[0] ?? null;
 }"""
 POPUP = """() => { const p = document.querySelector('.maplibregl-popup:not(.road-tip) .pop'); if (!p) return null;
-  const a = p.querySelector('.src a'); return { cls: p.querySelector('h3').textContent, swatch: getComputedStyle(p.querySelector('h3 .swatch')).backgroundColor,
+  const a = p.querySelector('details a'), text = (s) => p.querySelector(s)?.textContent ?? null; return { label: text('.label'), age: text('.age'), lith: text('.lith'), closed: !p.querySelector('details').open, cls: p.querySelector('h3').textContent, swatch: getComputedStyle(p.querySelector('h3 .swatch')).backgroundColor,
     rows: Object.fromEntries([...p.querySelectorAll('tr')].map((tr) => [tr.cells[0].textContent, tr.cells[1].textContent])),
-    link: a ? [a.textContent, a.href] : null, src: p.querySelector('.src').textContent }; }"""
+    link: a ? [a.textContent, a.href] : null }; }"""
 POPUPS = "document.querySelectorAll('.maplibregl-popup:not(.road-tip)').length"
 # A volcano symbol on the bare map canvas with no geoheritage site within the click box.
 SYMBOL = """() => { const r = document.getElementById('map').getBoundingClientRect();
@@ -517,12 +517,12 @@ def overlays(page):
     page.mouse.click(q["x"], q["y"])
     page.wait_for_function(POPUPS + " === 1", timeout=30_000)
     p, g = page.evaluate(POPUP), q["p"]
-    rows = p["rows"]
-    check("popup shows pid, Level 1 class, Level 2 label if any, GLG unit, age, lithology and the source with its DOI",
-          rows.get("pid") == g["pid"] and p["cls"] == g["level1_class"] and p["swatch"] == rgb(dict(CLASSES)[g["level1_class"]])
-          and rows.get("GLG", "").startswith(g["GLG"] + " — ") and len(rows["GLG"]) > len(g["GLG"]) + 5 and len(rows.get("Age", "")) > 3 and len(rows.get("Lithology", "")) > 3
-          and rows.get("L2 label") == (g.get("level2_label") or None) and p["link"] == ["USGS OFR 97-470B (geo2bg)", "https://doi.org/10.3133/ofr97470B"]
-          and "doi:10.3133/ofr97470B" in p["src"], heading=p["cls"], rows=rows)
+    rows, l2 = p["rows"], g.get("level2_label") or ""
+    check("popup shows Level 1 class, Level 2 label (unless it repeats the age), age and rock type; ID, GLG unit and source with its DOI are folded under Details",
+          rows.get("ID") == g["pid"] and p["closed"] and p["cls"] == g["level1_class"] and p["swatch"] == rgb(dict(CLASSES)[g["level1_class"]])
+          and rows.get("Unit", "").startswith(g["GLG"] + " — ") and len(rows["Unit"]) > len(g["GLG"]) + 5 and len(p["age"] or "") > 3 and len(p["lith"] or "") > 3
+          and p["label"] == (None if l2.replace("-", " – ") == p["age"] else l2 or None) and p["link"] == ["USGS OFR 97-470B (geo2bg)", "https://doi.org/10.3133/ofr97470B"],
+          heading=p["cls"], label=p["label"], age=p["age"], lithology=p["lith"], rows=rows)
     page.locator(".maplibregl-popup:not(.road-tip) .maplibregl-popup-close-button").click()
 
     # A volcano symbol on the map opens its card; Home brings the first view back.

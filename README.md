@@ -19,7 +19,7 @@ Arabia 3D is an interactive 3D map of the generalized bedrock geology of the Ara
 - **Explore: tour, geoheritage sites, capitals and Holocene volcanoes.** One section in the side panel with four sub-lists: the tour, 21 curated geoheritage sites and geoparks (including the Dammam Dome and Al Naslaa rock), the seven capitals and 17 GVP volcanoes. A click flies to the place and opens a card with a photo (Wikimedia Commons, credited) and a short description; capitals get a general description with notes on the local geology; volcanoes show the last eruption, rock type and a link to the Smithsonian record. The two UNESCO Global Geoparks (Salma and North Riyadh, both designated in 2025) are marked with their designation year. The same points are on the map, and the capital squares are clickable too.
 - **Volcanoes drawn as their lava fields.** Each GVP volcanic field is matched to its Cenozoic-volcanics polygon; the map point sits at the polygon's most central interior point (Khaybar and Ithnayn, which share one polygon, split it between them), and opening a volcano outlines and frames the mapped field. Harrat Kishb's point is the owner-chosen crater chain (23.1415°N, 41.3340°E). Harras of Dhamar (inside the Oligocene Yemen traps), Bir Borhut (not mapped at 1:2,000,000) and the Red Sea islands keep their GVP position; the GVP coordinates stay in the data.
 - **Sea-floor depth and plate boundaries.** The sea is shaded by depth from the bathymetry in the terrain tiles, so the Red Sea axial trough and the Gulf of Aden ridge stand out. Plate boundaries (Bird 2003) are drawn as spreading, transform or convergent; click one for its relative velocity.
-- **Polygon popups:** click any polygon for its ID, class, finer age label, source age code, age range, lithology note and citation.
+- **Polygon popups:** click any polygon for its class, finer label, age and rock type. **Details** opens the polygon ID, source age code, formation names and citation.
 - **Cursor readout:** latitude, longitude and true elevation in metres (independent of the exaggeration), bottom left. On a phone, tap the map.
 - **Terrain-adjusted contacts.** At the Hajar, Musandam, Asir, Yemen and Dhofar mountain fronts, the 1963 bedrock/alluvium contacts have been moved to the foot of the slope in the modern terrain, so the colours don't spill onto the plain in 3D. Adjusted polygons say so in their popup.
 - **Overlays:** 73 cities with regional English names, and motorways, trunk and primary roads from OpenStreetMap.
@@ -67,7 +67,7 @@ Limits of the source data:
 
 ## Polygon IDs and corrections
 
-Every polygon has a stable ID, `pid` = `AG` + the 5-digit geo2bg `GEO2BG_ID`, shown in its popup. Where the clip mask cuts a source polygon, the pieces get `-a`, `-b`, and so on. All polygons and their labels are listed in [`data/geology_polygons.csv`](data/geology_polygons.csv).
+Every polygon has a stable ID, `pid` = `AG` + the 5-digit geo2bg `GEO2BG_ID`, shown in its popup under Details. Where the clip mask cuts a source polygon, the pieces get `-a`, `-b`, and so on. All polygons and their labels are listed in [`data/geology_polygons.csv`](data/geology_polygons.csv).
 
 To correct a single polygon, add a row to [`scripts/polygon_overrides.csv`](scripts/polygon_overrides.csv) and rebuild:
 
@@ -182,6 +182,7 @@ geo2bg was drawn at 1:2,000,000 in 1963. At mountain fronts the mapped bedrock/a
 - **Smoothing:** moves are smoothed along the contact, capped at 5 km, and fade to zero away from measured stretches and at junctions. Junctions never move.
 - **Safety:** a move that would cross or swallow another boundary is scaled down or dropped.
 - **Result:** polygons are rebuilt from their edges, so the coverage stays gap- and overlap-free and every pid is kept. 115 contacts moved in 108 polygons, and 1,241 km² reassigned between bedrock and alluvium (mostly bedrock → alluvium). In Asir the main escarpment lies inside the Precambrian in geo2bg, so only isolated ridges changed there.
+- **Redrawn ridge:** geo2bg places Jebel Hafeet (`AG02883`) beside the real ridge, which moving single contacts cannot fix. Its outline is redrawn along the foot of the slope (6° on the smoothed z10 slope; `REFIT` in `contacts.py`), and the surrounding alluvium (`AG02715`) takes up the difference. The outline is therefore a terrain fit, not a mapped contact. `python scripts/02_geology.py --refit-only` applies just this step to the published file.
 - **Not adjusted:** contacts between two bedrock units and harrat edges, because slope does not define them.
 - **Flag:** adjusted polygons carry `contact_adjusted: 1`. The unadjusted version is kept in `data/interim/geology_web_unadjusted.gpkg`. Run `python scripts/02_geology.py --no-adjust` to skip the step.
 - **Before/after maps:** `notebooks/contacts/*.png` — Before, After and Change panels on hillshade: red = bedrock → alluvium, blue = alluvium → bedrock, dashed = old contact, solid = new contact.

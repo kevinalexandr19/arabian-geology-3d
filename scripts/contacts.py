@@ -24,6 +24,9 @@ slope:
 5. Rebuild: polygons touching a moved edge are rebuilt from their edges, so shared edges stay identical
    and every pid keeps one polygon. 02_geology.py then re-checks the whole coverage.
 
+Isolated ridges whose whole outline is displaced (REFIT) are handled separately by refit(): moving single
+contacts cannot shift a polygon, so its outline is redrawn along the foot of the slope.
+
 Contacts between two bedrock units (e.g. Jurassic/Cretaceous) and harrat edges are not touched: slope
 does not define them.
 """
@@ -36,8 +39,10 @@ from pathlib import Path
 import numpy as np
 import requests
 import shapely
+from rasterio.features import shapes
 from rasterio.errors import NotGeoreferencedWarning
 from rasterio.io import MemoryFile
+from rasterio.transform import from_origin
 
 warnings.filterwarnings("ignore", category=NotGeoreferencedWarning)
 
@@ -74,6 +79,14 @@ TAPER_KM = 1.5
 MIN_EDGE_KM = 1.0
 SIMPLIFY_DEG = 0.0015   # moved edges are re-simplified (~150 m) to keep the GeoJSON small
 DECIMALS = 4
+
+# Isolated bedrock ridges, each lying inside one surficial polygon, whose mapped outline misses the ridge:
+# pid -> (pid of the surrounding polygon, box that holds the ridge and nothing else steep)
+REFIT = {
+    "AG02883": ("AG02715", (55.70, 23.93, 55.85, 24.17)),   # Jebel Hafeet (owner request 2026-12-27)
+}
+REFIT_SLOPE = 6.0       # deg; smoothed slope that separates the ridge from the plain (= MAX_LO)
+REFIT_SMOOTH_M = 300.0  # closes gaps (crest, valleys) and rounds the pixel outline
 
 
 # ---------------------------------------------------------------------------------------------
@@ -330,3 +343,47 @@ def adjust(geoms, level1, level2, log=print):
     adjusted = np.zeros(len(geoms), bool)
     adjusted[touched] = True
     return out, adjusted, report
+
+
+# ---------------------------------------------------------------------------------------------
+def ridge_outline(bbox):
+    """Outline (EPSG:4326) of the largest area in bbox steeper than REFIT_SLOPE: the ridge down to its foot."""
+    grid = SlopeGrid(bbox)
+    s = np.pad(grid.slope, 1, mode="edge")
+    s = sum(s[1 + i:s.shape[0] - 1 + i, 1 + j:s.shape[1] - 1 + j] for i in (-1, 0, 1) for j in (-1, 0, 1)) / 9
+    k = 1 / math.cos(math.radians((bbox[1] + bbox[3]) / 2))   # ground metres -> Web-Mercator metres
+    to_merc = lambda c: np.stack([HALF * c[:, 0] / 180, HALF * np.log(np.tan(np.pi / 4 + np.radians(c[:, 1]) / 2)) / np.pi], 1)  # noqa: E731
+    to_deg = lambda c: np.stack([c[:, 0] / HALF * 180, np.degrees(2 * np.arctan(np.exp(c[:, 1] / HALF * np.pi)) - np.pi / 2)], 1)  # noqa: E731
+    steep = (s > REFIT_SLOPE).astype(np.uint8)
+    cells = [shapely.geometry.shape(g) for g, v in
+             shapes(steep, mask=steep == 1, transform=from_origin(grid.ox, grid.oy, grid.res, grid.res))]
+    area = shapely.intersection(shapely.union_all(cells), shapely.transform(shapely.box(*bbox), to_merc))
+    r = REFIT_SMOOTH_M * k
+    area = area.buffer(r).buffer(-2 * r).buffer(r)            # close, then open
+    ridge = max(shapely.get_parts(area), key=shapely.area)
+    ridge = shapely.simplify(shapely.transform(shapely.Polygon(ridge.exterior), to_deg), SIMPLIFY_DEG / 2)
+    return shapely.transform(ridge, lambda c: np.round(c, DECIMALS))
+
+
+def refit(geoms, pids, log=print):
+    """Redraw the REFIT polygons along the foot of the slope; the surrounding polygon takes up the difference.
+
+    Depends only on the terrain and on the union of the two polygons, so repeating it changes nothing."""
+    out, pids = np.asarray(geoms, dtype=object).copy(), list(pids)
+    done = np.zeros(len(out), bool)
+    for pid, (host_pid, bbox) in REFIT.items():
+        i, h = pids.index(pid), pids.index(host_pid)
+        old, new = out[i], ridge_outline(bbox)
+        done[[i, h]] = True
+        if shapely.equals(old, new):
+            log(f"  {pid} is already at the foot of the slope")
+            continue
+        both = shapely.union(old, out[h])
+        assert new.is_valid and shapely.contains_properly(both, new), f"{pid}: new outline leaves {host_pid}"
+        out[i], out[h] = new, shapely.difference(both, new)
+        assert out[h].geom_type == "Polygon", f"{host_pid} was split"
+        a, b = old.centroid, new.centroid
+        kx = 111.32 * math.cos(math.radians(a.y))
+        log(f"  {pid} redrawn inside {host_pid}: {old.area * kx * 110.57:.1f} -> {new.area * kx * 110.57:.1f} km2, "
+            f"centre moved {math.hypot((b.x - a.x) * kx, (b.y - a.y) * 110.57):.1f} km")
+    return out, done

@@ -71,7 +71,8 @@ Simplify the geometry so that `docs/data/geology.geojson` is **under 8 MB**. Use
 
 **Viewer implications (M3/M4):**
 - The legend lists the eight L1 classes, one line each, with an on/off toggle and no source codes (owner decision, 2026-12-24; codes are in the popups). There is no L1/L2 switch.
-- **Popups** show the `pid` (so the owner can quote it in correction requests), the L1 class, the L2 label if present, the `GLG` code, age, lithology note and source citation.
+- **Popups** (reduced 2026-12-27, owner request) show the L1 class, the L2 label (unless it repeats the age), age and rock type. A folded "Details" holds the `pid` (so the owner can quote it in correction requests), the `GLG` code, formation names, the terrain-fit note and the source.
+- **Jebel Hafeet** (`AG02883`) is redrawn along the foot of the slope (2026-12-27, owner request; `REFIT` in `scripts/contacts.py`), because geo2bg places it beside the ridge.
 - **Elevation stats** are computed per L1 class. Per-L2-label stats are optional, for labelled features such as harrats and sabkha.
 
 ## "Geology × topography" features
