@@ -22,7 +22,7 @@ Status (2026-12-26): milestones M1–M5 are done. Open items, grouped by area.
 - [ ] `docs/data/geology.geojson` is 7.0 MB against the 8 MB limit. Recheck the size after any overrides or a change to the simplification.
 - [ ] Self-host the label glyph PBFs if `demotiles.maplibre.org` proves unreliable.
 - [ ] Periodic check of the Wikimedia Commons photo links in `scripts/photos.csv`.
-- [ ] Auto exaggeration: one long, uninterrupted zoom-in to z11–12 over high ground ends 0.75–0.92 of a zoom level short of what the wheel asked for (see README, 3D view).
+- [ ] Auto exaggeration: one long, uninterrupted zoom-in to z11–12 over high ground ends 0.75–0.92 of a zoom level short of what the wheel asked for (see README, 3D view). Measured with the exaggeration curve used until v1.1.0; not remeasured since.
 
 ## Repository and publishing
 - [x] Repo size (2026-12-17): check-script screenshots untracked and gitignored, checkout about 60 MB smaller. History was not rewritten (owner decision), so `.git` stays about 104 MB.

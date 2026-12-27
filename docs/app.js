@@ -18,8 +18,9 @@ const DEFAULT_OPACITY = 0.75;
 // ---- 3D view settings ----
 // Scale-aware vertical exaggeration. Relief is tiny next to regional distances (with the whole peninsula on
 // screen, 3,000 m is about one pixel), so in Auto mode the factor grows as the map zooms out, as on a
-// raised-relief map: 1.5x from zoom 11.5 inwards, x1.46 per zoom level outwards, capped at 16x (zoom <= 5.3).
-const EXAG_FAR = 16, EXAG_Z0 = 11.5, EXAG_RATE = 0.55;
+// raised-relief map: 1.5x from zoom 9.9 inwards, x1.67 per zoom level outwards, capped at 16x (zoom <= 5.3).
+// Until v1.1.0 it fell more slowly (1.5x only from zoom 11.5), which made close-up ranges such as the Hajar spiky.
+const EXAG_FAR = 16, EXAG_Z0 = 9.9, EXAG_RATE = 0.74;
 const autoExag = (z) => Math.min(EXAG_FAR, Math.max(DEFAULT_EXAG, DEFAULT_EXAG * 2 ** (EXAG_RATE * (EXAG_Z0 - z))));
 // Relief shading: four lights fanned over 135 degrees (multidirectional hillshade), so a scarp is shaded
 // whichever way it faces. The angle is the azimuth of the main light, clockwise from north (315 = north-west).

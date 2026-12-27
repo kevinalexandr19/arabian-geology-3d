@@ -9,6 +9,7 @@ Versions follow [semantic versioning](https://semver.org/): major for a change i
 - On a phone, picking a capital, geosite or volcano now shows it in the middle of the map below its card. Before, it ended close to the card's lower edge or behind it.
 - On a phone, tour stops keep their flags and labels on screen below the caption; stops framed for a wide screen are shown from slightly further out.
 - Fixed on phone and desktop: flights to a place or tour stop aimed at the ground level of the previous view, so close-up geosites such as Wabar ended low or off the screen.
+- Mountains are less pointy close in: the automatic vertical exaggeration now falls faster as you zoom in (4× instead of 5.7× at zoom 8, 1.5× instead of 2.7× at zoom 10). It is still 16× for the whole peninsula, and the slider still sets any factor.
 - The pull-request checks now give reliable results on slow machines without a GPU.
 
 ## [1.1.0] — 2026-12-26
