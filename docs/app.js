@@ -742,7 +742,7 @@ const STOPS = [
     photo: 'hajar',
     camera: { center: [57.5, 23.1], zoom: 8, pitch: 60, bearing: 180 },
     marks: {
-      flags: [['Jabal Shams', '~3,000 m', 57.277, 23.216]],
+      flags: [['Jabal Shams', '~3,000 m', 57.263, 23.237]],
       areas: [['Jabal Akhdar window', 57.65, 23.12], ['Saih Hatat window', 58.35, 23.35],
         ['Semail ophiolite', 57.95, 23.5], ['Batinah plain', 57.2, 24.0]],
       focus: ['all', ['in', ['get', 'level1_class'], ['literal', ['Paleozoic', 'Triassic', 'Jurassic']]],

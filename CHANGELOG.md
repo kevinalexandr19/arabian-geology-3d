@@ -5,6 +5,9 @@ Versions follow [semantic versioning](https://semver.org/): major for a change i
 ## [Unreleased]
 
 - Jebel Hafeet (`AG02883`) now sits on its ridge. geo2bg maps it a few kilometres to the northwest; the outline is redrawn along the foot of the slope in the terrain data.
+- Four more small ridges had the same problem and are redrawn the same way: `AG03597` (Oman), `AG02575` (UAE), `AG03994` (east of Jeddah) and `AG05848` (Yemen).
+- Map points corrected: Umm Jirsan (was 17 km off), Jabal Al-Qarah (7 km), Jabal Qidr, Jebel ad Dukhan, Farasan Islands (was in the sea) and the Jabal Shams flag of the tour.
+- Geosite records use the current class names, and Jebel Hafeet's record now gives the Paleogene-Neogene class.
 - Polygon popups are shorter: class, label, age and rock type. The polygon ID, source code, formation names and source are under "Details".
 
 ## [1.1.1] — 2026-12-27

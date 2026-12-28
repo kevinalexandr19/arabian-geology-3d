@@ -84,8 +84,14 @@ DECIMALS = 4
 # pid -> (pid of the surrounding polygon, box that holds the ridge and nothing else steep)
 REFIT = {
     "AG02883": ("AG02715", (55.70, 23.93, 55.85, 24.17)),   # Jebel Hafeet (owner request 2026-12-27)
+    # Found by comparing isolated bedrock polygons with the slope map (owner request 2026-12-28)
+    "AG03597": ("AG03502", (58.08, 22.34, 58.20, 22.43)),     # Cretaceous, Oman interior
+    "AG02575": ("AG02327", (55.87, 24.85, 56.00, 24.95)),     # Cretaceous, UAE
+    "AG03994": ("AG02782", (39.585, 21.53, 39.65, 21.585)),   # Paleogene-Neogene, east of Jeddah
+    "AG05848": ("AG05650", (45.465, 16.605, 45.515, 16.66)),  # Precambrian, Yemen
 }
 REFIT_SLOPE = 6.0       # deg; smoothed slope that separates the ridge from the plain (= MAX_LO)
+REFIT_GAP = 0.002       # deg (~200 m) kept to a third polygon, so that no other contact changes
 REFIT_SMOOTH_M = 300.0  # closes gaps (crest, valleys) and rounds the pixel outline
 
 
@@ -373,12 +379,15 @@ def refit(geoms, pids, log=print):
     done = np.zeros(len(out), bool)
     for pid, (host_pid, bbox) in REFIT.items():
         i, h = pids.index(pid), pids.index(host_pid)
-        old, new = out[i], ridge_outline(bbox)
+        old, both = out[i], shapely.union(out[i], out[h])
+        new = ridge_outline(bbox)
+        if not shapely.contains_properly(both, new):   # the foot reaches another polygon: stop REFIT_GAP short of it
+            new = max(shapely.get_parts(new.intersection(both.buffer(-REFIT_GAP))), key=shapely.area)
+            new = shapely.transform(new, lambda c: np.round(c, DECIMALS))
         done[[i, h]] = True
         if shapely.equals(old, new):
             log(f"  {pid} is already at the foot of the slope")
             continue
-        both = shapely.union(old, out[h])
         assert new.is_valid and shapely.contains_properly(both, new), f"{pid}: new outline leaves {host_pid}"
         out[i], out[h] = new, shapely.difference(both, new)
         assert out[h].geom_type == "Polygon", f"{host_pid} was split"
