@@ -4,8 +4,9 @@ Written by `notebooks/polygon_audit.py`; rerun it after any change. Anything you
 
 ## In short
 
-- **The clear mistakes are fixed.** Two classes were renamed and 28 polygons relabelled. No shape changed. 1 polygon moved to another class.
-- **Your decisions of 25 December are applied.** 88 polygons with known doubts were left as they are, on purpose.
+- **The clear mistakes are fixed.** Two classes were renamed and 28 polygons relabelled. 1 polygon moved to another class.
+- **Your decisions of 25 December are applied.** 64 polygons with known doubts were left as they are, on purpose.
+- **Your review of 29 December is applied.** 39 polygons were redrawn from terrain and satellite images (`scripts/polygon_shapes.geojson`); the Oman domes and four reefs are approximate. `area_km2` is the area before redrawing.
 - **Nothing is waiting for you.**
 - **The biggest limit is detail, not error.** Two source codes, `pC` (Precambrian) and `T` ("Tertiary"), cover 38.5% of the map with no subdivision.
 
@@ -15,13 +16,13 @@ Written by `notebooks/polygon_audit.py`; rerun it after any change. Anything you
 | Question | Polygons | Area (km²) | Decision | Why |
 |---|---:|---:|---|---|
 | Masirah shown as plain Cretaceous | [AG04320](https://kevinalexandr19.github.io/arabian-geology-3d/#8.8/20.4297/58.7616) | 684 | Labelled "Masirah ophiolite"; colour unchanged | Published K-Ar ages of its gabbros are 126-158 Ma, against 90-95 Ma for Semail ([source](https://www.osti.gov/scitech/biblio/5667595)) |
-| Two uneven sabkhas near AlUla | [AG01838](https://kevinalexandr19.github.io/arabian-geology-3d/#11.3/26.6832/37.8459), [AG01877](https://kevinalexandr19.github.io/arabian-geology-3d/#11.7/26.5909/37.9234) | 33 | Relabelled "Alluvium and gravel" | Imagery shows no salt crust. The outlines cover wadi floor and also sandstone hills, so the label is still approximate |
+| Two uneven sabkhas near AlUla | [AG01838](https://kevinalexandr19.github.io/arabian-geology-3d/#11.3/26.6832/37.8459), [AG01877](https://kevinalexandr19.github.io/arabian-geology-3d/#11.7/26.5909/37.9234) | 33 | Relabelled "Alluvium and gravel" | Imagery shows no salt crust. Redrawn on 2026-12-29 along the flat valley floor |
 | A "sabkha" near AlUla that is really hills | [AG01889](https://kevinalexandr19.github.io/arabian-geology-3d/#11.4/26.5296/37.8666) | 17 | Moved to the Paleozoic class, labelled "Cambrian-Ordovician" | Imagery shows bedrock hills and no salt crust, and the source maps Cambrian sandstone on both sides. No detailed map was checked |
 | Largest mixed-age polygon (AG00825, Sakakah) | [AG00825](https://kevinalexandr19.github.io/arabian-geology-3d/#8.0/30.0489/40.1617) | 2,087 | Labelled "Devonian and Cretaceous sandstone"; class stays Paleozoic | [USGS OFR 89-342](https://pubs.usgs.gov/publication/ofr89342) maps Devonian rocks in the west and Middle Cretaceous(?) in the east, with a contact that is hard to trace |
-| Core of Jabal Akhdar too simple | [AG03178](https://kevinalexandr19.github.io/arabian-geology-3d/#8.6/23.251/57.6432), [AG03203](https://kevinalexandr19.github.io/arabian-geology-3d/#9.0/23.2767/57.486), [AG03222](https://kevinalexandr19.github.io/arabian-geology-3d/#9.2/23.2767/57.2936) | 1,799 | Left as it is | New outlines need a larger-scale map. The Jabal Shams summit still shows as Paleozoic, although Cretaceous limestone caps it |
-| Uneven sabkha on the Red Sea coast | [AG04197](https://kevinalexandr19.github.io/arabian-geology-3d/#11.7/21.1585/39.1876) | 12 | Left as it is | A sabkha is plausible there |
+| Core of Jabal Akhdar too simple | [AG03178](https://kevinalexandr19.github.io/arabian-geology-3d/#8.6/23.251/57.6432), [AG03203](https://kevinalexandr19.github.io/arabian-geology-3d/#9.0/23.2767/57.486), [AG03222](https://kevinalexandr19.github.io/arabian-geology-3d/#9.2/23.2767/57.2936) | 1,799 | Redrawn on 2026-12-29 after the owner's review, approximate | Traced on Sentinel-2 images and relief, so the Jabal Shams summit is now Cretaceous. A larger-scale map would still be better |
+| Uneven sabkha on the Red Sea coast | [AG04197](https://kevinalexandr19.github.io/arabian-geology-3d/#11.7/21.1585/39.1876) | 12 | Redrawn on 2026-12-29 | Follows the closed low ground behind the coast road |
 | Other units with a very broad age (`Pz`, `Q`, `MzPz`, `PzpC`) | 59 | 7,897 | Left as they are | The source gives no finer age |
-| Polygons lying mostly over the sea | 28 | 800 | Left as they are | Mostly small islands; the 1963 coastline and the terrain disagree there |
+| Polygons lying mostly over the sea | 5 | 198 | Left as they are | Mostly small islands; the 1963 coastline and the terrain disagree there |
 
 ## Fixed on 25 December 2026
 
@@ -31,7 +32,7 @@ Written by `notebooks/polygon_audit.py`; rerun it after any change. Anything you
 | Intrusive rocks sat in a class called volcanics | 19 | 871 | Class renamed "Cenozoic igneous rocks" |
 | Farasan Islands were labelled alluvium and gravel | 21 | 872 | Relabelled "Reef limestone", with its own popup note; class unchanged |
 | Sir Bani Yas and Jebel Dhanna salt domes were described as sandstone | 2 | 114 | Relabelled "Hormuz salt dome", with its own age and rock note; class unchanged |
-| Lines between identical units looked like real contacts | - | - | Only boundaries between different units, and the coast, are drawn now. 88,970 km of the 277,322 km of shared boundary (32%) are hidden |
+| Lines between identical units looked like real contacts | - | - | Only boundaries between different units, and the coast, are drawn now. 88,908 km of the 277,469 km of shared boundary (32%) are hidden |
 
 ## What is in there
 

@@ -39,14 +39,14 @@ aside a{color:var(--act)}#other{background:var(--soft);padding:10px 12px;border-
 <span id="save" role="status">Connecting…</span><button id="copy" type="button">Copy all answers</button></header>
 <nav id="list" aria-label="Polygons"></nav>
 <main><canvas id="map" aria-label="Map of the selected polygon"></canvas>
-<div class="tools"><button id="base" type="button" aria-pressed="false">Slope</button>
-<label>Geology <input id="op" type="range" min="0" max="100" value="35" aria-label="Geology opacity"></label>
+<div class="tools"><select id="base" aria-label="Background"><option value="0">Relief</option><option value="1">Slope</option><option value="2">Satellite</option></select>
+<label>Geology <input id="op" type="range" min="0" max="100" value="30" aria-label="Geology opacity"></label>
 <label id="oldL"><input id="old" type="checkbox" checked> Previous outline</label>
 <button id="fit" type="button">Reset view</button></div>
 <div id="tip"></div><div id="scale"><span></span><i></i></div></main>
 <aside><div><h2 id="name"></h2><p id="unit" class="sub"></p></div>
 <div id="other" hidden><span>You are commenting on a neighbouring polygon.</span><button id="back" type="button"></button></div>
-<p id="why"></p><dl id="facts"></dl><p id="ask" class="ask"></p>
+<p id="said" class="sub"></p><p id="why"></p><dl id="facts"></dl><p id="ask" class="ask"></p>
 <div class="row" role="group" aria-label="Decision"><button type="button" data-d="ok">Looks right</button><button type="button" data-d="change">Change it</button><button type="button" data-d="unsure">Not sure</button></div>
 <label class="f">Comment<textarea id="comment" placeholder="What is wrong, or where the correct outline is published"></textarea></label>
 <label class="f">Class<select id="cls"></select></label>
@@ -55,16 +55,16 @@ aside a{color:var(--act)}#other{background:var(--soft);padding:10px 12px;border-
 <div class="row"><button id="draw" type="button" aria-pressed="false">Draw outline</button><button id="undo" type="button">Undo point</button><button id="clear" type="button">Clear drawing</button></div>
 <p id="hint" class="sub"></p>
 <div class="row"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></div>
-<p class="sub">Open this place in <a id="gm" target="_blank" rel="noopener">satellite imagery (Google Maps)</a> or in the <a id="live" target="_blank" rel="noopener">live 3D map</a>.</p>
+<p class="sub">Open this place in <a id="gm" target="_blank" rel="noopener">satellite imagery (Google Maps)</a> or in the <a id="live" target="_blank" rel="noopener">live 3D map</a>, which still shows the old outlines.</p>
 <button id="reset" type="button">Clear my answer</button></aside>
 <script>
 {
 const $=i=>document.getElementById(i),R=20037508.342789244;
 const COL={"Precambrian basement":"#E8456B","Paleozoic":"#9DBF95","Triassic":"#8B3A9A","Jurassic":"#2BA6C9","Cretaceous":"#097F08","Paleogene-Neogene sedimentary":"#EE8E4A","Cenozoic igneous rocks":"#D9B400","Neogene-Quaternary surficial deposits":"#F5EFAA"};
 const LABS=["Alluvium and gravel","Eolian sand","Sabkha","Reef limestone","Hormuz salt dome","Masirah ophiolite","Harrats","Yemen traps","Cenozoic intrusives","Neogene-Quaternary gravels","Cambrian-Ordovician","Ordovician-Devonian","Carboniferous-Permian","Permian-Triassic","Triassic-Jurassic","Jurassic-Cretaceous","Cretaceous-Paleogene","Paleozoic-Mesozoic"];
-const GROUPS=["Redrawn ridges: please check","Approximate: confirm or correct","Optional: broad ages and islands"],WORD={ok:"Right",change:"Change",unsure:"Not sure"};
-const KEY="polygon-review-v1";
-let items=[],it,pid,ans={},db=null,drawing=false,slope=false,cx,cy,sc,fitSc,pics={},hover=null;
+const GROUPS=["Islands and reefs","Coasts and landforms","Oman domes: approximate","Not changed: your call"],WORD={ok:"Right",change:"Change",unsure:"Not sure"};
+const KEY="polygon-review-v2",PRE="r2-";
+let items=[],it,pid,ans={},db=null,drawing=false,bg=0,cx,cy,sc,fitSc,pics={},hover=null;
 try{ans=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
 const cv=$("map"),g=cv.getContext("2d");
 const mx=l=>R*l/180,my=l=>R*Math.log(Math.tan(Math.PI/4+l*Math.PI/360))/Math.PI;
@@ -88,7 +88,7 @@ async function flush(){
   for(const p of [...dirty]){
     const a=ans[p],{unsent,...d}=a;
     /* nested arrays are stored as JSON text */
-    try{await db.doc("reviews/"+p).set({...d,drawn:d.drawn?.length?JSON.stringify(d.drawn):""});if(ans[p]===a){delete a.unsent;dirty.delete(p)}keep()}
+    try{await db.doc("reviews/"+PRE+p).set({...d,drawn:d.drawn?.length?JSON.stringify(d.drawn):""});if(ans[p]===a){delete a.unsent;dirty.delete(p)}keep()}
     catch(e){busy=false;say("Not saved online yet; kept in this browser. Retrying…",true);clearTimeout(timer);timer=setTimeout(flush,8000);return}
   }
   busy=false;if(dirty.size)return flush();say("All answers saved")}
@@ -98,7 +98,7 @@ async function connect(){
     const d=window.claude?.use?await window.claude.use("db"):null;
     if(!d)throw 0;
     const s=await d.collection("reviews").get();
-    for(const x of s.docs){const r={...x.data()};try{r.drawn=r.drawn?JSON.parse(r.drawn):[]}catch{r.drawn=[]}
+    for(const y of s.docs){if(!y.id.startsWith(PRE))continue;const x={id:y.id.slice(PRE.length)},r={...y.data()};try{r.drawn=r.drawn?JSON.parse(r.drawn):[]}catch{r.drawn=[]}
       const l=ans[x.id];
       if(l&&dirty.has(x.id)){if(r.comment&&!(l.comment||"").includes(r.comment))l.comment=[r.comment,l.comment].filter(Boolean).join("\n")}
       else ans[x.id]=r}
@@ -115,19 +115,20 @@ function build(){
   $("list").innerHTML=GROUPS.map((t,i)=>`<h3>${t}</h3>`+items.filter(d=>d.group===i).map(d=>`<button type="button" id="i-${d.pid}"><span>${d.pid}<small></small></span><b></b></button>`).join("")).join("");
   $("pick").innerHTML=GROUPS.map((t,i)=>`<optgroup label="${t}">`+items.filter(d=>d.group===i).map(d=>`<option value="${d.pid}">${d.pid} ${d.place}</option>`).join("")+"</optgroup>").join("");
   for(const d of items){const b=$("i-"+d.pid),n=d.near.find(n=>n[0]===d.pid),s=b.querySelector("small");
-    b.querySelector("span").firstChild.data=d.place||d.pid;s.textContent=d.place?d.pid:(d.issue==="offshore"?"Mostly over the sea":n[3]||n[2]);b.onclick=()=>open(d)}
+    b.querySelector("span").firstChild.data=d.place||d.pid;s.textContent=d.place?d.pid:(n[3]||n[2]);b.onclick=()=>open(d)}
   $("pick").onchange=e=>open(items.find(d=>d.pid===e.target.value))}
 function marks(){
-  if(!items.length)return;let n=0,need=0,done=0;
+  if(!items.length)return;let need=0,done=0;
   for(const d of items){const a=ans[d.pid],b=$("i-"+d.pid).querySelector("b");b.textContent=a?.decision?WORD[a.decision]:has(a)?"Note":"";b.className=a?.decision||"";
-    if(d.group<2){need++;if(a?.decision)done++}else if(a?.decision)n++}
+    need++;if(a?.decision)done++}
   const x=Object.keys(ans).filter(p=>has(ans[p])&&!items.some(d=>d.pid===p)).length;
-  $("count").textContent=`${done} of ${need} answered`+(n?`, ${n} optional`:"")+(x?`, ${x} neighbour${x>1?"s":""}`:"")}
+  $("count").textContent=`${done} of ${need} answered`+(x?`, ${x} neighbour${x>1?"s":""}`:"")}
 
 /* ---- form ---- */
 function open(d){it=d;pid=d.pid;setDraw(false);
   for(const b of $("list").querySelectorAll("button"))b.setAttribute("aria-current",b.id==="i-"+pid);
   $("i-"+pid).scrollIntoView({block:"nearest"});$("pick").value=pid;$("oldL").hidden=!d.before;hover=null;
+  bg=d.group===0&&d.sat?2:d.sat||bg<2?bg:0;$("base").options[2].disabled=!d.sat;$("base").value=bg;
   $("gm").href=`https://www.google.com/maps/@?api=1&map_action=map&basemap=satellite&center=${d.at[1]},${d.at[0]}&zoom=${Math.max(8,Math.min(15,Math.round(Math.log2(2*R/(d.ext[2]-d.ext[0]))+2)))}`;
   $("live").href=`https://kevinalexandr19.github.io/arabian-geology-3d/#${Math.max(7,Math.min(13,Math.log2(2*R/(d.ext[2]-d.ext[0]))+.8)).toFixed(1)}/${d.at[1]}/${d.at[0]}`;
   if(!pics[pid]){const m=pics[pid]=new Image();m.onload=draw;m.src=`img/${pid}.jpg`}
@@ -138,8 +139,8 @@ function form(){
   $("name").textContent=own&&it.place?it.place:pid;
   $("unit").textContent=[own&&it.place?pid:"",n[2],n[3],"code "+n[1]].filter(Boolean).join(" · ");
   $("other").hidden=own;$("back").textContent="Back to "+(it.place||it.pid);
-  $("why").hidden=$("facts").hidden=$("ask").hidden=!own;
-  if(own){$("why").textContent=it.why;$("ask").textContent=it.ask;$("facts").innerHTML=it.facts.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join("")}
+  $("said").hidden=$("why").hidden=$("facts").hidden=$("ask").hidden=!own;
+  if(own){$("why").textContent=it.why;$("said").textContent=it.said?"Your comment: "+it.said:"";$("ask").textContent=it.ask;$("facts").innerHTML=it.facts.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join("")}
   for(const b of document.querySelectorAll("[data-d]"))b.setAttribute("aria-pressed",a.decision===b.dataset.d);
   $("comment").value=a.comment||"";$("cls").value=a.level1_class||"";$("lab").value=a.level2_label||"";$("lab").placeholder="Keep: "+(n[3]||"no label");
   $("out").value=a.outline||"";$("out").options[1].disabled=!(own&&it.before);tools();draw()}
@@ -160,7 +161,7 @@ $("reset").onclick=()=>{edit({decision:"",comment:"",level1_class:"",level2_labe
 $("back").onclick=()=>{pid=it.pid;setDraw(false);form()};
 const step=n=>{const d=items[items.indexOf(it)+n];if(d)open(d)};
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
-$("base").onclick=()=>{slope=!slope;$("base").setAttribute("aria-pressed",slope);tip();draw()};
+$("base").onchange=e=>{bg=+e.target.value;tip();draw()};
 $("op").oninput=draw;$("old").onchange=draw;$("fit").onclick=()=>fit();
 
 /* ---- map ---- */
@@ -173,7 +174,7 @@ function draw(){
   g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,w,h);
   const[a,b,c,d]=it.ext,x=(a-cx)*sc+w/2,y=(cy-d)*sc+h/2,W=(c-a)*sc,H=(d-b)*sc,m=pics[it.pid];
   g.save();g.beginPath();g.rect(x,y,W,H);g.clip();
-  if(m?.naturalWidth)g.drawImage(m,0,slope?m.naturalHeight/2:0,m.naturalWidth,m.naturalHeight/2,x,y,W,H);
+  if(m?.naturalWidth){const s=m.naturalHeight/(it.sat?3:2);g.drawImage(m,0,bg*s,m.naturalWidth,s,x,y,W,H)};
   const op=$("op").value/100;
   for(const n of it.near){path(n[4]);g.globalAlpha=op;g.fillStyle=COL[n[2]];g.fill("evenodd");g.globalAlpha=1;g.strokeStyle="rgba(30,20,10,.55)";g.lineWidth=1;g.stroke()}
   if(hover&&hover!==pid&&near(hover)){path(near(hover)[4]);g.fillStyle="rgba(255,255,255,.28)";g.fill("evenodd")}
@@ -188,7 +189,7 @@ function hit(X,Y){const[l,b]=toLL(...inv(X,Y));let r=null;
   for(const n of it.near){let c=false;for(const p of n[4])for(const s of p)for(let i=0,j=s.length-1;i<s.length;j=i++)if((s[i][1]>b)!==(s[j][1]>b)&&l<(s[j][0]-s[i][0])*(b-s[i][1])/(s[j][1]-s[i][1])+s[i][0])c=!c;if(c)r=n}
   return r}
 function tip(){const n=hover&&near(hover);
-  $("tip").textContent=n?[n[0],n[2],n[3],"code "+n[1]].filter(Boolean).join(" · "):slope?"Slope: pale is flat, orange starts at about 6°, dark red is steep.":"Black: outline now."+(it?.before?" Dashed blue: previous outline.":"")+(cur().drawn?.length?" Pink: your outline.":"")}
+  $("tip").textContent=n?[n[0],n[2],n[3],"code "+n[1]].filter(Boolean).join(" · "):bg===1?"Slope: pale is flat, orange starts at about 6°, dark red is steep.":"Black: outline now."+(it?.before?" Dashed blue: previous outline.":"")+(cur().drawn?.length?" Pink: your outline.":"")}
 const zoom=(f,X,Y)=>{const[a,b]=inv(X,Y);sc=Math.max(fitSc*.6,Math.min(fitSc*24,sc*f));const[c,d]=inv(X,Y);cx+=a-c;cy+=b-d;draw()};
 const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 cv.addEventListener("wheel",e=>{if(!it)return;e.preventDefault();zoom(Math.exp(-e.deltaY*(e.deltaMode?.05:.0016)),...at(e))},{passive:false});
@@ -211,7 +212,7 @@ cv.onpointercancel=e=>{pt.delete(e.pointerId);grab=-1};
 cv.onpointerleave=()=>{hover=null;if(it){tip();draw()}};
 const ro=new ResizeObserver(()=>{if(it)fit()});ro.observe(cv);
 
-(async()=>{try{const r=await fetch("items.json");if(!r.ok)throw 0;items=await r.json();build();marks();open(items.find(d=>d.group<2&&!ans[d.pid]?.decision)||items[0]);tip()}
+(async()=>{try{const r=await fetch("items.json");if(!r.ok)throw 0;items=await r.json();build();marks();open(items.find(d=>!ans[d.pid]?.decision)||items[0]);tip()}
 catch(e){$("count").textContent="The polygons could not be loaded. Reload the page."}
 connect()})();
 }

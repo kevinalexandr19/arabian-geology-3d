@@ -73,6 +73,7 @@ Simplify the geometry so that `docs/data/geology.geojson` is **under 8 MB**. Use
 - The legend lists the eight L1 classes, one line each, with an on/off toggle and no source codes (owner decision, 2026-12-24; codes are in the popups). There is no L1/L2 switch.
 - **Popups** (reduced 2026-12-27, owner request) show the L1 class, the L2 label (unless it repeats the age), age and rock type. A folded "Details" holds the `pid` (so the owner can quote it in correction requests), the `GLG` code, formation names, the terrain-fit note and the source.
 - **Redrawn ridges** (`REFIT` in `scripts/contacts.py`; owner requests 2026-12-27 and 2026-12-28): Jebel Hafeet (`AG02883`), `AG03597`, `AG02575`, `AG03994` and `AG05848` follow the foot of the slope, because geo2bg places them beside their ridges.
+- **Review outlines** (owner request 2026-12-29): `scripts/polygon_shapes.geojson` replaces 39 polygons and their changed neighbours as the last step of `02_geology.py`; made by `notebooks/redraw_polygons/` from ESA WorldCover, Copernicus DEM and Sentinel-2, which are used for tracing only and never shown on the map. `contact_adjusted` is 1 (contact moved), 2 (redrawn) or 3 (traced, approximate), and the popup says which.
 - **Elevation stats** are computed per L1 class. Per-L2-label stats are optional, for labelled features such as harrats and sabkha.
 
 ## "Geology × topography" features

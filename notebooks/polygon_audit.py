@@ -106,16 +106,16 @@ DECIDED = [  # owner decisions of 2026-12-25: key, polygons, still true?, questi
      "Published K-Ar ages of its gabbros are 126-158 Ma, against 90-95 Ma for Semail ([source](https://www.osti.gov/scitech/biblio/5667595))"),
     ("sabkha-alula", t.pid.isin(["AG01838", "AG01877"]), one(["AG01838", "AG01877"], "Alluvium and gravel"),
      "Two uneven sabkhas near AlUla", "Relabelled \"Alluvium and gravel\"",
-     "Imagery shows no salt crust. The outlines cover wadi floor and also sandstone hills, so the label is still approximate"),
+     "Imagery shows no salt crust. Redrawn on 2026-12-29 along the flat valley floor"),
     ("sabkha-hills", t.pid == "AG01889", one("AG01889", "Cambrian-Ordovician", known=True) and bool((t[t.pid == "AG01889"].level1_class == "Paleozoic").all()),
      "A \"sabkha\" near AlUla that is really hills", "Moved to the Paleozoic class, labelled \"Cambrian-Ordovician\"",
      "Imagery shows bedrock hills and no salt crust, and the source maps Cambrian sandstone on both sides. No detailed map was checked"),
     ("sakakah", t.pid == "AG00825", one("AG00825", "Devonian and Cretaceous sandstone"), "Largest mixed-age polygon (AG00825, Sakakah)",
      "Labelled \"Devonian and Cretaceous sandstone\"; class stays Paleozoic",
      "[USGS OFR 89-342](https://pubs.usgs.gov/publication/ofr89342) maps Devonian rocks in the west and Middle Cretaceous(?) in the east, with a contact that is hard to trace"),
-    ("akhdar-core", t.pid.isin(["AG03222", "AG03203", "AG03178"]), True, "Core of Jabal Akhdar too simple", "Left as it is",
-     "New outlines need a larger-scale map. The Jabal Shams summit still shows as Paleozoic, although Cretaceous limestone caps it"),
-    ("sabkha-coast", t.pid == "AG04197", True, "Uneven sabkha on the Red Sea coast", "Left as it is", "A sabkha is plausible there"),
+    ("akhdar-core", t.pid.isin(["AG03222", "AG03203", "AG03178"]), True, "Core of Jabal Akhdar too simple", "Redrawn on 2026-12-29 after the owner's review, approximate",
+     "Traced on Sentinel-2 images and relief, so the Jabal Shams summit is now Cretaceous. A larger-scale map would still be better"),
+    ("sabkha-coast", t.pid == "AG04197", True, "Uneven sabkha on the Red Sea coast", "Redrawn on 2026-12-29", "Follows the closed low ground behind the coast road"),
     ("undivided", broad, True, "Other units with a very broad age (`Pz`, `Q`, `MzPz`, `PzpC`)", "Left as they are", "The source gives no finer age"),
     ("offshore", (t.px >= 3) & (t.below > 0.5), True, "Polygons lying mostly over the sea", "Left as they are",
      "Mostly small islands; the 1963 coastline and the terrain disagree there"),
@@ -175,14 +175,16 @@ big = t.sort_values("area_km2", ascending=False).iloc[0]
 moved = int(ov.level1_class.fillna("").ne("").sum())
 lf, dc = flags[flags.status == "LEFT"], flags[flags.status == "DECIDE"]
 BROKEN = "**No longer holds: check**"
+drawn = [f for f in json.loads((ROOT / "scripts/polygon_shapes.geojson").read_text())["features"] if f["properties"]["method"] != "neighbour"]
 out = [f"""# Status of the geology polygons
 
 Written by `notebooks/polygon_audit.py`; rerun it after any change. Anything you write after **Your decision:** is kept.
 
 ## In short
 
-- **The clear mistakes are fixed.** Two classes were renamed and {n(len(ov))} polygons relabelled. No shape changed. {n(moved)} polygon moved to another class.
+- **The clear mistakes are fixed.** Two classes were renamed and {n(len(ov))} polygons relabelled. {n(moved)} polygon moved to another class.
 - **Your decisions of 25 December are applied.** {n(len(lf.pid.unique()))} polygons with known doubts were left as they are, on purpose.
+- **Your review of 29 December is applied.** {n(len(drawn))} polygons were redrawn from terrain and satellite images (`scripts/polygon_shapes.geojson`); the Oman domes and four reefs are approximate. `area_km2` is the area before redrawing.
 - {f"**Still open:** {len(blocks)} question(s), about {n(dc.pid.nunique())} polygon(s) ({n(A(t.pid.isin(dc.pid)))} km²)." if blocks else "**Nothing is waiting for you.**"}
 - **The biggest limit is detail, not error.** Two source codes, `pC` (Precambrian) and `T` ("Tertiary"), cover {pct(A(t.GLG.isin(['pC', 'T'])))} of the map with no subdivision.
 

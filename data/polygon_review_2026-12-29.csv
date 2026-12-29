@@ -1,0 +1,98 @@
+pid,decision,comment
+AG00669-a,ok,
+AG00669-c,unsure,
+AG00825,ok,
+AG00906,unsure,
+AG00927,unsure,
+AG00939,ok,
+AG01022,ok,
+AG01038,ok,
+AG01058,ok,
+AG01068,ok,
+AG01365,change,"Make sure the polygons are better adjusted to topography. In this case, they look like islands, use elevation and satellite"
+AG01489,change,"Make sure the polygons are better adjusted to topography. In this case, they look like islands, use elevation and satellite"
+AG01643,change,"Make sure the polygons are better adjusted to topography. In this case, they look like islands, use elevation and satellite"
+AG01808,change,"Make sure the polygons are better adjusted to topography. In this case, they look like islands, use elevation and satellite"
+AG01838,change,"Adjust the polygon, if not possible then do an approximation"
+AG01877,change,"Adjust the polygon, if not possible then do an approximation"
+AG01889,change,"Adjust the polygon, if not possible then do an approximation"
+AG02259,change,"Make sure the polygons are better adjusted to topography. In this case, this look like islands."
+AG02277,change,"Make sure the polygons are better adjusted to topography. In this case, they look like islands, use elevation and satellite"
+AG02379,change,"Make sure the polygons are better adjusted to topography. In this case, they look like islands, use elevation and satellite"
+AG02575,ok,
+AG02883,ok,
+AG02974,ok,
+AG03056,unsure,
+AG03076,change,"Adjust the polygons on this nappe landform and make sure they follow the topography, if not possible to be precise then do an approximation based on elevation and satellite"
+AG03086,change,Make sure the polygons are better adjusted to topography near their boundaries.
+AG03178,change,"Adjust the polygons on Jabal Akhdar and make sure they follow the slope indicator, if not possible to be precise then do an approximation. You can search online for detailed maps of the Jabal Akhdar core to have a better idea."
+AG03203,change,"Adjust the polygons on Jabal Akhdar and make sure they follow the slope indicator, if not possible to be precise then do an approximation. You can search online for detailed maps of the Jabal Akhdar core to have a better idea."
+AG03222,change,"Adjust the polygons on Jabal Akhdar and make sure they follow the slope indicator, if not possible to be precise then do an approximation. You can search online for detailed maps of the Jabal Akhdar core to have a better idea."
+AG03393,ok,
+AG03597,ok,
+AG03612,ok,
+AG03830,ok,
+AG03873,unsure,
+AG03955,unsure,
+AG03994,ok,
+AG04180,ok,
+AG04197,change,Look for sabkha landforms based on satellite and elevation. If not possible then leave as it is or do an approximation.
+AG04481,ok,
+AG04489,ok,
+AG04560,unsure,
+AG04575,unsure,
+AG04582,ok,
+AG04587,ok,
+AG04775,change,"Make sure the polygons are better adjusted to topography. In this case, they look like islands, use elevation and satellite"
+AG04819,unsure,
+AG04942,change,"Make sure the polygons are better adjusted to topography. In this case, they look like islands, use elevation and satellite"
+AG05440,change,Make sure the polygons are better adjusted to topography
+AG05568,change,"Make sure the polygons are better adjusted to topography. In this case, they look like islands, use elevation and satellite"
+AG05713,ok,
+AG05728,change,"Make sure the polygons are better adjusted to topography. In this case, they look like islands, use elevation and satellite"
+AG05753,change,"Make sure the polygons are better adjusted to topography. In this case, they look like islands, use elevation and satellite"
+AG05757,change,"Make sure the polygons are better adjusted to topography. In this case, they look like islands, use elevation and satellite"
+AG05768,change,"Make sure the polygons are better adjusted to topography. In this case, they look like islands, use elevation and satellite"
+AG05770,change,"Make sure the polygons are better adjusted to topography. In this case, they look like islands, use elevation and satellite"
+AG05791,change,"Make sure the polygons are better adjusted to topography. In this case, they look like islands, use elevation and satellite"
+AG05793,change,Make sure the polygons are better adjusted to topography
+AG05797,change,"Make sure the polygons are better adjusted to topography. In this case, they look like islands, use elevation and satellite"
+AG05801,change,Make sure the polygons are better adjusted to topography
+AG05811,change,Make sure the polygons are better adjusted to topography. This looks like islands with displacement over the real location
+AG05820,change,Make sure the polygons are better adjusted to topography
+AG05828,change,Make sure the polygons are better adjusted to topography
+AG05830,change,"Make sure the polygons are better adjusted to topography. In this case, they look like islands, use elevation and satellite"
+AG05834,change,"Make sure the polygons are better adjusted to topography. In this case, they look like islands, use elevation and satellite"
+AG05841,change,"Make sure the polygons are better adjusted to topography. In this case, they look like islands, use elevation and satellite"
+AG05848,ok,
+AG05993,change,Make sure the polygons are better adjusted to the topography
+AG06149,change,Make sure the polygons are better adjusted to elevated areas near their boundaries.
+AG06152,ok,
+AG06170,ok,
+AG06184,ok,
+AG06229,ok,
+AG06261,ok,
+AG06264,unsure,
+AG06283,ok,
+AG06307,ok,
+AG06308,ok,
+AG06311,ok,
+AG06315,change,Make sure it also contains the southeastern elevated area
+AG06324,ok,
+AG06339,ok,
+AG06350,ok,
+AG06358,unsure,
+AG06370,ok,
+AG06391,ok,
+AG06405,unsure,
+AG06407,ok,
+AG06424,change,Make sure the polygons are better adjusted to missing elevated areas near their boundaries.
+AG06436,ok,
+AG06447,change,"Make sure the polygons are better adjusted to missing elevated areas near their boundaries. In this case, they look like islands."
+AG06485,ok,
+AG06488,ok,
+AG06497,ok,
+AG06540,ok,
+AG06542,ok,
+AG06543,ok,
+AG06546,change,Make sure the polygons are better adjusted to missing elevated areas near their boundaries.
