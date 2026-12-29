@@ -44,7 +44,7 @@ with sync_playwright() as p:
     pg.click("#i-AG03076"); ok("round 1 answer kept apart", pg.input_value("#comment") == "" and store("AG03076") is None)
     pg.reload(); pg.wait_for_selector("#list button"); pg.wait_for_timeout(800); pg.click("#i-AG01365")
     ok("answer survives reload", pg.input_value("#comment") == "test note")
-    for d_ in ("AG03076", "AG03222", "AG03178", "AG05801", "AG01838", "AG05811", "AG02379"): pg.click(f"#i-{d_}"); pg.wait_for_timeout(700); pg.screenshot(path=shots / f"{d_}.png")
+    for d_ in ("AG03076", "AG03222", "AG03178", "AG05801", "AG01838", "AG05811", "AG01889"): pg.click(f"#i-{d_}"); pg.wait_for_timeout(700); pg.screenshot(path=shots / f"{d_}.png")
     ph = b.new_page(viewport={"width": 390, "height": 844}); ph.on("pageerror", lambda e: errs.append(str(e)))
     ph.goto(URL); ph.wait_for_function("document.querySelector('#pick').options.length>0"); ph.wait_for_timeout(1000)
     ok("phone: no sideways scroll", ph.evaluate("document.documentElement.scrollWidth<=innerWidth")); ok("no store: says so", "Not connected" in ph.inner_text("#save"))

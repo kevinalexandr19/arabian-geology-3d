@@ -8,6 +8,7 @@ Versions follow [semantic versioning](https://semver.org/): major for a change i
 - Four more small ridges had the same problem and are redrawn the same way: `AG03597` (Oman), `AG02575` (UAE), `AG03994` (east of Jeddah) and `AG05848` (Yemen).
 - 39 polygons redrawn after the owner's review, from elevation data and satellite images (`scripts/polygon_shapes.geojson`): small islands now sit on the real islands, five coastal strips in southern Oman and eastern Yemen are back on the shore, and valley floors, hills and two sabkhas follow the terrain. Their neighbours were adjusted to match.
 - Jabal Akhdar and Saih Hatat (Oman) are redrawn as approximate outlines, so the Jabal Shams summit is now Cretaceous and the Ghubrah bowl is Paleozoic. Popups say how each outline was made.
+- `AG02379` (Red Sea) removed: there is only open water, with no island or reef nearby.
 - Elevation statistics recomputed for the new outlines.
 - Map points corrected: Umm Jirsan (was 17 km off), Jabal Al-Qarah (7 km), Jabal Qidr, Jebel ad Dukhan, Farasan Islands (was in the sea) and the Jabal Shams flag of the tour.
 - Geosite records use the current class names, and Jebel Hafeet's record now gives the Paleogene-Neogene class.

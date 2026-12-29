@@ -30,6 +30,8 @@ SITE = "https://kevinalexandr19.github.io/arabian-geology-3d/"
 t = pd.read_csv(ROOT / "data/geology_polygons.csv", keep_default_na=False)
 g = gpd.read_file(ROOT / "docs/data/geology.geojson").fillna({"level2_label": ""})
 ov = pd.read_csv(ROOT / "scripts/polygon_overrides.csv", dtype=str)
+gone = ov[ov.level1_class == "EXCLUDE"]          # polygons the owner removed
+ov = ov[ov.level1_class != "EXCLUDE"]
 total = t.area_km2.sum()
 
 # ---- 1. Consistency of the table and the published map
@@ -184,7 +186,7 @@ Written by `notebooks/polygon_audit.py`; rerun it after any change. Anything you
 
 - **The clear mistakes are fixed.** Two classes were renamed and {n(len(ov))} polygons relabelled. {n(moved)} polygon moved to another class.
 - **Your decisions of 25 December are applied.** {n(len(lf.pid.unique()))} polygons with known doubts were left as they are, on purpose.
-- **Your review of 29 December is applied.** {n(len(drawn))} polygons were redrawn from terrain and satellite images (`scripts/polygon_shapes.geojson`); the Oman domes and four reefs are approximate. `area_km2` is the area before redrawing.
+- **Your review of 29 December is applied.** {n(len(drawn))} polygons were redrawn from terrain and satellite images (`scripts/polygon_shapes.geojson`); the Oman domes and four reefs are approximate. `area_km2` is the area before redrawing. Removed, because there is only open water: {", ".join(gone.pid)}.
 - {f"**Still open:** {len(blocks)} question(s), about {n(dc.pid.nunique())} polygon(s) ({n(A(t.pid.isin(dc.pid)))} km²)." if blocks else "**Nothing is waiting for you.**"}
 - **The biggest limit is detail, not error.** Two source codes, `pC` (Precambrian) and `T` ("Tertiary"), cover {pct(A(t.GLG.isin(['pC', 'T'])))} of the map with no subdivision.
 

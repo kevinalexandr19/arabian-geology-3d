@@ -245,7 +245,7 @@ def build_geology(mask) -> gpd.GeoDataFrame:
     if len(ov):
         unknown = set(ov["pid"]) - set(g["pid"])
         assert not unknown, f"Unknown pids in {OVERRIDES.name}: {unknown}"
-        valid_l1 = set(classes["level1_class"]) - {"EXCLUDE"}
+        valid_l1 = set(classes["level1_class"])      # EXCLUDE removes the polygon
         bad = set(ov.loc[ov["level1_class"] != "", "level1_class"]) - valid_l1
         assert not bad, f"Unknown level1_class in {OVERRIDES.name}: {bad}"
         for _, r in ov.iterrows():

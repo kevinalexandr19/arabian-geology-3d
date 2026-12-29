@@ -40,7 +40,7 @@ README.md       what it is, the live link, how to rebuild, sources and licences
 ## Geology classification (owner decisions, 2026-11-04)
 geo2bg has a single age attribute, `GLG`. In the peninsula area it contains 27 codes. Classification uses two files in `scripts/`:
 - **`geology_classes.csv`**: maps each `GLG` code to `level1_class`, `level1_colour` and an optional `level2_label`, plus `notes`. `H2O` and `U` are `EXCLUDE`.
-- **`polygon_overrides.csv`**: per-polygon corrections, with columns `pid, level1_class, level2_label, notes`. A non-empty field replaces the unit-based value. Example: `AG01234,Triassic,,owner: Khuff outcrop`. This is how a request like "polygon X should be Triassic" is applied.
+- **`polygon_overrides.csv`**: per-polygon corrections, with columns `pid, level1_class, level2_label, notes`. A non-empty field replaces the unit-based value. Example: `AG01234,Triassic,,owner: Khuff outcrop`. This is how a request like "polygon X should be Triassic" is applied. `EXCLUDE` as the class removes the polygon (AG02379, open water, owner decision 2026-12-29).
 
 **Purpose and scope.** This is a *generalized* geological map of the Arabian Peninsula, made for KFUPM. The Semail ophiolite and Hawasina allochthon are deliberately **not** separated: they stay inside Cretaceous `K`, as in geo2bg (owner decision).
 

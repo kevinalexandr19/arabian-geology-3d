@@ -63,7 +63,6 @@ NOTES = {
     "AG03178": "Shown as a band about 1 km wide, wider than on the ground in places, so that it stays visible.",
 }
 KEPT = {
-    "AG02379": ("Not changed. There is open water here, with no land or reef within about 5 km in the satellite data.", "Remove this polygon?"),
     "AG01889": ("Not changed. No separate landform shows here, and the neighbours have the same class and label, so its outline is not drawn on the map.", "Leave it as it is?"),
 }
 
@@ -161,7 +160,7 @@ def main():
         ["git", "show", f"{BEFORE}:docs/data/geology.geojson"], cwd=ROOT))).set_index("pid")
     review = pd.read_csv(REVIEW, keep_default_na=False).query("decision == 'change'").set_index("pid")
     method = {f["properties"]["pid"]: f["properties"]["method"] for f in json.loads(SHAPES.read_text())["features"]}
-    todo = sorted(((pid, METHODS[method[pid]][0] if pid in method else 3, method.get(pid, "kept")) for pid in review.index),
+    todo = sorted(((pid, METHODS[method[pid]][0] if pid in method else 3, method.get(pid, "kept")) for pid in review.index if pid in g.index),
                   key=lambda t: (t[1], t[0]))
     sidx = g.sindex
     items, jobs = [], []
