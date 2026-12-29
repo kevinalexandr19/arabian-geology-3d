@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polygon review</title>
+<meta name="claude:search" content="Review tool for polygons of a geological map of the Arabian Peninsula. Each polygon is shown on shaded relief or slope with its neighbours; the reviewer marks it as right or wrong, picks a class or label, draws a corrected outline and writes a comment. Answers save as they are made. Map checker, annotation and correction form.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15120f);--ink:light-dark(#1d1712,#f3ece4);--dim:light-dark(#66594d,#b7a99a);--line:light-dark(#ddd3c8,#3b332b);--soft:light-dark(#f6f0e8,#221d18);--act:light-dark(#b3204a,#ff7d9c);--on:light-dark(#fff,#1d0a10);--ok:light-dark(#0a6b2c,#6fd58f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/270px minmax(0,1fr) 350px}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+h1{font-size:24px;font-weight:800;line-height:1.1;margin:0}h2{font-size:20px;line-height:1.15;margin:0}h3{font-size:14px;margin:0;padding:14px 16px 4px;color:var(--dim)}
+p{margin:0}#save{margin-left:auto;color:var(--dim);font-size:14px}#save.bad{color:var(--act);font-weight:600}
+button,select,input[type=text],textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:6px 12px}
+button{cursor:pointer;font-weight:600}button:hover{background:var(--soft)}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--on)}
+:focus-visible{outline:3px solid var(--act);outline-offset:1px}
+nav{overflow-y:auto;border-right:1px solid var(--line);padding-bottom:20px}
+nav button{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;border-radius:0;text-align:left;font-weight:400;padding:6px 16px;background:none}
+nav button:hover{background:var(--soft)}nav button[aria-current=true]{background:var(--soft);font-weight:600}
+nav small{color:var(--dim);font-size:13px;display:block}nav b{font-size:13px;color:var(--ok);align-self:center;white-space:nowrap}nav b.change{color:var(--act)}nav b.unsure{color:var(--dim)}
+#pick{display:none}
+main{position:relative;background:var(--soft);overflow:hidden;min-height:340px}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas.draw{cursor:crosshair}
+.tools{position:absolute;left:10px;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}.tools>*{pointer-events:auto}
+.tools label{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 12px;min-height:44px;font-size:14px}
+input[type=range]{width:90px;accent-color:var(--act)}input[type=checkbox]{width:18px;height:18px;accent-color:var(--act)}
+#tip{position:absolute;left:10px;bottom:10px;max-width:min(430px,75%);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:14px;pointer-events:none}
+#scale{position:absolute;right:10px;bottom:10px;background:var(--bg);font-size:13px;padding:3px 6px;border-radius:4px;text-align:center}#scale i{display:block;height:5px;border:2px solid var(--ink);border-top:0}
+aside{overflow-y:auto;border-left:1px solid var(--line);padding:16px;display:grid;gap:14px;align-content:start}
+.sub{color:var(--dim);font-size:14px}dl{display:grid;grid-template-columns:auto auto;gap:2px 14px;margin:0;font-size:15px}dt{color:var(--dim)}dd{margin:0;font-weight:600;text-align:right}
+.ask{font-weight:600}.row{display:flex;flex-wrap:wrap;gap:6px}.row>button{flex:1 1 auto}
+.f{display:grid;gap:4px;font-size:14px;font-weight:600}.f>*{width:100%;font-size:16px;font-weight:400}textarea{min-height:96px;resize:vertical}
+aside a{color:var(--act)}#other{background:var(--soft);padding:10px 12px;border-radius:6px;display:grid;gap:8px;font-size:14px}[hidden]{display:none!important}
+@media(max-width:1020px){html,body{height:auto}body{display:block}nav{display:none}#pick{display:block;flex:1 1 200px;max-width:100%}main{height:min(62vh,560px)}aside{border:0}}
+</style></head><body>
+<header><h1>Polygon review</h1><span id="count" class="sub">Loading polygons…</span><select id="pick" aria-label="Polygon"></select>
+<span id="save" role="status">Connecting…</span><button id="copy" type="button">Copy all answers</button></header>
+<nav id="list" aria-label="Polygons"></nav>
+<main><canvas id="map" aria-label="Map of the selected polygon"></canvas>
+<div class="tools"><button id="base" type="button" aria-pressed="false">Slope</button>
+<label>Geology <input id="op" type="range" min="0" max="100" value="35" aria-label="Geology opacity"></label>
+<label id="oldL"><input id="old" type="checkbox" checked> Previous outline</label>
+<button id="fit" type="button">Reset view</button></div>
+<div id="tip"></div><div id="scale"><span></span><i></i></div></main>
+<aside><div><h2 id="name"></h2><p id="unit" class="sub"></p></div>
+<div id="other" hidden><span>You are commenting on a neighbouring polygon.</span><button id="back" type="button"></button></div>
+<p id="why"></p><dl id="facts"></dl><p id="ask" class="ask"></p>
+<div class="row" role="group" aria-label="Decision"><button type="button" data-d="ok">Looks right</button><button type="button" data-d="change">Change it</button><button type="button" data-d="unsure">Not sure</button></div>
+<label class="f">Comment<textarea id="comment" placeholder="What is wrong, or where the correct outline is published"></textarea></label>
+<label class="f">Class<select id="cls"></select></label>
+<label class="f">Label<input id="lab" type="text" list="labs" autocomplete="off"></label><datalist id="labs"></datalist>
+<label class="f">Outline<select id="out"><option value="">Keep as it is</option><option value="previous">Go back to the previous outline</option><option value="drawn">Use the outline I draw</option><option value="remove">Remove this polygon</option></select></label>
+<div class="row"><button id="draw" type="button" aria-pressed="false">Draw outline</button><button id="undo" type="button">Undo point</button><button id="clear" type="button">Clear drawing</button></div>
+<p id="hint" class="sub"></p>
+<div class="row"><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></div>
+<p class="sub">Open this place in <a id="gm" target="_blank" rel="noopener">satellite imagery (Google Maps)</a> or in the <a id="live" target="_blank" rel="noopener">live 3D map</a>.</p>
+<button id="reset" type="button">Clear my answer</button></aside>
+<script>
+{
+const $=i=>document.getElementById(i),R=20037508.342789244;
+const COL={"Precambrian basement":"#E8456B","Paleozoic":"#9DBF95","Triassic":"#8B3A9A","Jurassic":"#2BA6C9","Cretaceous":"#097F08","Paleogene-Neogene sedimentary":"#EE8E4A","Cenozoic igneous rocks":"#D9B400","Neogene-Quaternary surficial deposits":"#F5EFAA"};
+const LABS=["Alluvium and gravel","Eolian sand","Sabkha","Reef limestone","Hormuz salt dome","Masirah ophiolite","Harrats","Yemen traps","Cenozoic intrusives","Neogene-Quaternary gravels","Cambrian-Ordovician","Ordovician-Devonian","Carboniferous-Permian","Permian-Triassic","Triassic-Jurassic","Jurassic-Cretaceous","Cretaceous-Paleogene","Paleozoic-Mesozoic"];
+const GROUPS=["Redrawn ridges: please check","Approximate: confirm or correct","Optional: broad ages and islands"],WORD={ok:"Right",change:"Change",unsure:"Not sure"};
+const KEY="polygon-review-v1";
+let items=[],it,pid,ans={},db=null,drawing=false,slope=false,cx,cy,sc,fitSc,pics={},hover=null;
+try{ans=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const cv=$("map"),g=cv.getContext("2d");
+const mx=l=>R*l/180,my=l=>R*Math.log(Math.tan(Math.PI/4+l*Math.PI/360))/Math.PI;
+const toLL=(x,y)=>[+(x/R*180).toFixed(5),+((2*Math.atan(Math.exp(y/R*Math.PI))-Math.PI/2)*180/Math.PI).toFixed(5)];
+const px=(p)=>[(mx(p[0])-cx)*sc+cv.clientWidth/2,(cy-my(p[1]))*sc+cv.clientHeight/2];
+const inv=(x,y)=>[(x-cv.clientWidth/2)/sc+cx,cy-(y-cv.clientHeight/2)/sc];
+const near=p=>it.near.find(n=>n[0]===p);
+const has=a=>!!a&&!!(a.decision||a.comment||a.level1_class||a.level2_label||a.outline||a.drawn?.length);
+const cur=()=>ans[pid]||{};
+
+$("cls").innerHTML='<option value="">Keep as it is</option>'+Object.keys(COL).map(c=>`<option>${c}</option>`).join("");
+$("labs").innerHTML=LABS.map(l=>`<option value="${l}">`).join("");
+
+/* ---- saving: this browser at once, then the shared store Claude reads ---- */
+const say=(t,bad)=>{$("save").textContent=t;$("save").className=bad?"bad":""};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(ans))}catch{}};
+const dirty=new Set(Object.keys(ans).filter(p=>ans[p].unsent));let timer,busy=false;
+function edit(o){ans[pid]={...cur(),...o,pid,seen_in:it.pid,updated:new Date().toISOString(),unsent:true};dirty.add(pid);keep();marks();say(db?"Saving…":"Kept in this browser only",!db);clearTimeout(timer);timer=setTimeout(flush,500)}
+async function flush(){
+  if(!db||busy)return;busy=true;
+  for(const p of [...dirty]){
+    const a=ans[p],{unsent,...d}=a;
+    /* nested arrays are stored as JSON text */
+    try{await db.doc("reviews/"+p).set({...d,drawn:d.drawn?.length?JSON.stringify(d.drawn):""});if(ans[p]===a){delete a.unsent;dirty.delete(p)}keep()}
+    catch(e){busy=false;say("Not saved online yet; kept in this browser. Retrying…",true);clearTimeout(timer);timer=setTimeout(flush,8000);return}
+  }
+  busy=false;if(dirty.size)return flush();say("All answers saved")}
+async function connect(){
+  const slow=setTimeout(()=>say("Not connected; answers are kept in this browser",true),10000);
+  try{
+    const d=window.claude?.use?await window.claude.use("db"):null;
+    if(!d)throw 0;
+    const s=await d.collection("reviews").get();
+    for(const x of s.docs){const r={...x.data()};try{r.drawn=r.drawn?JSON.parse(r.drawn):[]}catch{r.drawn=[]}
+      const l=ans[x.id];
+      if(l&&dirty.has(x.id)){if(r.comment&&!(l.comment||"").includes(r.comment))l.comment=[r.comment,l.comment].filter(Boolean).join("\n")}
+      else ans[x.id]=r}
+    db=d;clearTimeout(slow);keep();marks();if(it)form();say("Answers save as you make them");flush();
+  }catch{clearTimeout(slow);say("Not connected. Use Copy all answers when you finish.",true)}
+}
+$("copy").onclick=async e=>{
+  const t=JSON.stringify(Object.values(ans).filter(has).map(({unsent,...a})=>a),null,1);
+  try{await navigator.clipboard.writeText(t);e.target.textContent="Copied"}catch{e.target.textContent="Copy was blocked"}
+  setTimeout(()=>e.target.textContent="Copy all answers",2000)};
+
+/* ---- list ---- */
+function build(){
+  $("list").innerHTML=GROUPS.map((t,i)=>`<h3>${t}</h3>`+items.filter(d=>d.group===i).map(d=>`<button type="button" id="i-${d.pid}"><span>${d.pid}<small></small></span><b></b></button>`).join("")).join("");
+  $("pick").innerHTML=GROUPS.map((t,i)=>`<optgroup label="${t}">`+items.filter(d=>d.group===i).map(d=>`<option value="${d.pid}">${d.pid} ${d.place}</option>`).join("")+"</optgroup>").join("");
+  for(const d of items){const b=$("i-"+d.pid),n=d.near.find(n=>n[0]===d.pid),s=b.querySelector("small");
+    b.querySelector("span").firstChild.data=d.place||d.pid;s.textContent=d.place?d.pid:(d.issue==="offshore"?"Mostly over the sea":n[3]||n[2]);b.onclick=()=>open(d)}
+  $("pick").onchange=e=>open(items.find(d=>d.pid===e.target.value))}
+function marks(){
+  if(!items.length)return;let n=0,need=0,done=0;
+  for(const d of items){const a=ans[d.pid],b=$("i-"+d.pid).querySelector("b");b.textContent=a?.decision?WORD[a.decision]:has(a)?"Note":"";b.className=a?.decision||"";
+    if(d.group<2){need++;if(a?.decision)done++}else if(a?.decision)n++}
+  const x=Object.keys(ans).filter(p=>has(ans[p])&&!items.some(d=>d.pid===p)).length;
+  $("count").textContent=`${done} of ${need} answered`+(n?`, ${n} optional`:"")+(x?`, ${x} neighbour${x>1?"s":""}`:"")}
+
+/* ---- form ---- */
+function open(d){it=d;pid=d.pid;setDraw(false);
+  for(const b of $("list").querySelectorAll("button"))b.setAttribute("aria-current",b.id==="i-"+pid);
+  $("i-"+pid).scrollIntoView({block:"nearest"});$("pick").value=pid;$("oldL").hidden=!d.before;hover=null;
+  $("gm").href=`https://www.google.com/maps/@?api=1&map_action=map&basemap=satellite&center=${d.at[1]},${d.at[0]}&zoom=${Math.max(8,Math.min(15,Math.round(Math.log2(2*R/(d.ext[2]-d.ext[0]))+2)))}`;
+  $("live").href=`https://kevinalexandr19.github.io/arabian-geology-3d/#${Math.max(7,Math.min(13,Math.log2(2*R/(d.ext[2]-d.ext[0]))+.8)).toFixed(1)}/${d.at[1]}/${d.at[0]}`;
+  if(!pics[pid]){const m=pics[pid]=new Image();m.onload=draw;m.src=`img/${pid}.jpg`}
+  fit();form();tip();const i=items.indexOf(d);$("prev").disabled=!i;$("next").disabled=i===items.length-1;
+  for(const n of items.slice(i+1,i+2))if(!pics[n.pid]){const m=pics[n.pid]=new Image();m.onload=draw;m.src=`img/${n.pid}.jpg`}}
+function form(){
+  const a=cur(),n=near(pid),own=pid===it.pid;
+  $("name").textContent=own&&it.place?it.place:pid;
+  $("unit").textContent=[own&&it.place?pid:"",n[2],n[3],"code "+n[1]].filter(Boolean).join(" · ");
+  $("other").hidden=own;$("back").textContent="Back to "+(it.place||it.pid);
+  $("why").hidden=$("facts").hidden=$("ask").hidden=!own;
+  if(own){$("why").textContent=it.why;$("ask").textContent=it.ask;$("facts").innerHTML=it.facts.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join("")}
+  for(const b of document.querySelectorAll("[data-d]"))b.setAttribute("aria-pressed",a.decision===b.dataset.d);
+  $("comment").value=a.comment||"";$("cls").value=a.level1_class||"";$("lab").value=a.level2_label||"";$("lab").placeholder="Keep: "+(n[3]||"no label");
+  $("out").value=a.outline||"";$("out").options[1].disabled=!(own&&it.before);tools();draw()}
+function tools(){const k=(cur().drawn||[]).length;$("undo").disabled=$("clear").disabled=!k;
+  $("draw").setAttribute("aria-pressed",drawing);$("draw").textContent=drawing?"Finish drawing":k?"Edit drawing":"Draw outline";
+  $("hint").textContent=drawing?`Click the map to add points in order; drag a point to move it. The shape closes itself. ${k} point${k===1?"":"s"}.`:"Click any neighbour on the map to comment on it instead."}
+function setDraw(v){drawing=v;cv.classList.toggle("draw",v)}
+const change=o=>edit(cur().decision?o:{...o,decision:"change"});
+for(const b of document.querySelectorAll("[data-d]"))b.onclick=()=>{edit({decision:cur().decision===b.dataset.d?"":b.dataset.d});form()};
+$("comment").oninput=e=>edit({comment:e.target.value});
+$("lab").oninput=e=>edit({level2_label:e.target.value});
+$("cls").onchange=e=>{change({level1_class:e.target.value});form()};
+$("out").onchange=e=>{change({outline:e.target.value});if(e.target.value==="drawn"&&!cur().drawn?.length)setDraw(true);form()};
+$("draw").onclick=()=>{setDraw(!drawing);tools();draw()};
+$("undo").onclick=()=>{const d=cur().drawn.slice(0,-1);edit({drawn:d,outline:d.length?"drawn":""});form()};
+$("clear").onclick=()=>{edit({drawn:[],outline:""});form()};
+$("reset").onclick=()=>{edit({decision:"",comment:"",level1_class:"",level2_label:"",outline:"",drawn:[]});setDraw(false);form()};
+$("back").onclick=()=>{pid=it.pid;setDraw(false);form()};
+const step=n=>{const d=items[items.indexOf(it)+n];if(d)open(d)};
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+$("base").onclick=()=>{slope=!slope;$("base").setAttribute("aria-pressed",slope);tip();draw()};
+$("op").oninput=draw;$("old").onchange=draw;$("fit").onclick=()=>fit();
+
+/* ---- map ---- */
+function fit(){if(!it)return;const[a,b,c,d]=it.ext;cx=(a+c)/2;cy=(b+d)/2;fitSc=sc=Math.max(cv.clientWidth/(c-a),cv.clientHeight/(d-b));draw()}
+function path(polys){g.beginPath();for(const p of polys)for(const r of p){r.forEach((q,i)=>{const[x,y]=px(q);i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath()}}
+function stroke(c,w,dash=[]){g.setLineDash(dash);g.strokeStyle="#fff";g.lineWidth=w+3;g.setLineDash([]);g.stroke();g.setLineDash(dash);g.strokeStyle=c;g.lineWidth=w;g.stroke();g.setLineDash([])}
+function draw(){
+  if(!it)return;const k=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+  if(cv.width!==Math.round(w*k)||cv.height!==Math.round(h*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k)}
+  g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,w,h);
+  const[a,b,c,d]=it.ext,x=(a-cx)*sc+w/2,y=(cy-d)*sc+h/2,W=(c-a)*sc,H=(d-b)*sc,m=pics[it.pid];
+  g.save();g.beginPath();g.rect(x,y,W,H);g.clip();
+  if(m?.naturalWidth)g.drawImage(m,0,slope?m.naturalHeight/2:0,m.naturalWidth,m.naturalHeight/2,x,y,W,H);
+  const op=$("op").value/100;
+  for(const n of it.near){path(n[4]);g.globalAlpha=op;g.fillStyle=COL[n[2]];g.fill("evenodd");g.globalAlpha=1;g.strokeStyle="rgba(30,20,10,.55)";g.lineWidth=1;g.stroke()}
+  if(hover&&hover!==pid&&near(hover)){path(near(hover)[4]);g.fillStyle="rgba(255,255,255,.28)";g.fill("evenodd")}
+  if(it.before&&$("old").checked){path(it.before);stroke("#1746d1",2.5,[8,6])}
+  path(near(pid)[4]);stroke("#111",3);
+  const p=cur().drawn||[];if(p.length){path([[p]]);g.globalAlpha=.2;g.fillStyle="#e6007e";g.fill();g.globalAlpha=1;stroke("#e6007e",3);
+    if(drawing)for(const q of p){const[u,v]=px(q);g.beginPath();g.arc(u,v,6,0,7);g.fillStyle="#fff";g.fill();g.strokeStyle="#e6007e";g.lineWidth=3;g.stroke()}}
+  g.restore();
+  const mpp=Math.cos(Math.atan(Math.sinh(cy/R*Math.PI)))/sc,t=mpp*110,e=10**Math.floor(Math.log10(t)),v=[5,2,1].find(q=>q*e<=t)*e;
+  $("scale").firstChild.textContent=v>=1000?v/1000+" km":v+" m";$("scale").lastChild.style.width=v/mpp+"px"}
+function hit(X,Y){const[l,b]=toLL(...inv(X,Y));let r=null;
+  for(const n of it.near){let c=false;for(const p of n[4])for(const s of p)for(let i=0,j=s.length-1;i<s.length;j=i++)if((s[i][1]>b)!==(s[j][1]>b)&&l<(s[j][0]-s[i][0])*(b-s[i][1])/(s[j][1]-s[i][1])+s[i][0])c=!c;if(c)r=n}
+  return r}
+function tip(){const n=hover&&near(hover);
+  $("tip").textContent=n?[n[0],n[2],n[3],"code "+n[1]].filter(Boolean).join(" · "):slope?"Slope: pale is flat, orange starts at about 6°, dark red is steep.":"Black: outline now."+(it?.before?" Dashed blue: previous outline.":"")+(cur().drawn?.length?" Pink: your outline.":"")}
+const zoom=(f,X,Y)=>{const[a,b]=inv(X,Y);sc=Math.max(fitSc*.6,Math.min(fitSc*24,sc*f));const[c,d]=inv(X,Y);cx+=a-c;cy+=b-d;draw()};
+const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener("wheel",e=>{if(!it)return;e.preventDefault();zoom(Math.exp(-e.deltaY*(e.deltaMode?.05:.0016)),...at(e))},{passive:false});
+const pt=new Map();let moved=0,grab=-1;
+cv.onpointerdown=e=>{if(!it)return;cv.setPointerCapture(e.pointerId);const p=at(e);pt.set(e.pointerId,p);
+  if(pt.size>1){moved=99;grab=-1;return}
+  moved=0;grab=drawing?(cur().drawn||[]).findIndex(q=>{const s=px(q);return Math.hypot(s[0]-p[0],s[1]-p[1])<(e.pointerType==="touch"?22:12)}):-1};
+cv.onpointermove=e=>{if(!it)return;const p=at(e),o=pt.get(e.pointerId);
+  if(!o){const h=hit(...p)?.[0]||null;if(h!==hover){hover=h;tip();draw()}return}
+  if(pt.size===2){const q=[...pt].find(([i])=>i!==e.pointerId)[1],f=Math.hypot(p[0]-q[0],p[1]-q[1])/Math.max(1,Math.hypot(o[0]-q[0],o[1]-q[1]));cx-=(p[0]-o[0])/2/sc;cy+=(p[1]-o[1])/2/sc;pt.set(e.pointerId,p);zoom(f,(p[0]+q[0])/2,(p[1]+q[1])/2);return}
+  moved+=Math.hypot(p[0]-o[0],p[1]-o[1]);if(moved<5)return;pt.set(e.pointerId,p);
+  if(grab>=0){const d=cur().drawn.slice();d[grab]=toLL(...inv(...p));ans[pid]={...cur(),drawn:d};draw()}
+  else{cx-=(p[0]-o[0])/sc;cy+=(p[1]-o[1])/sc;draw()}};
+cv.onpointerup=e=>{if(!pt.delete(e.pointerId)||!it)return;const p=at(e);
+  if(grab>=0){if(moved>=5)edit({drawn:cur().drawn});grab=-1;return}
+  if(moved>=5)return;
+  if(drawing){const x=inv(...p),[a,b,c,d]=it.ext;if(x[0]<a||x[0]>c||x[1]<b||x[1]>d)return;change({drawn:[...(cur().drawn||[]),toLL(...x)],outline:"drawn"});form();tip()}
+  else{const n=hit(...p);if(n){pid=n[0];hover=n[0];form();tip()}}};
+cv.onpointercancel=e=>{pt.delete(e.pointerId);grab=-1};
+cv.onpointerleave=()=>{hover=null;if(it){tip();draw()}};
+const ro=new ResizeObserver(()=>{if(it)fit()});ro.observe(cv);
+
+(async()=>{try{const r=await fetch("items.json");if(!r.ok)throw 0;items=await r.json();build();marks();open(items.find(d=>d.group<2&&!ans[d.pid]?.decision)||items[0]);tip()}
+catch(e){$("count").textContent="The polygons could not be loaded. Reload the page."}
+connect()})();
+}
+</script></body></html>
