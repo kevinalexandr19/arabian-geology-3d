@@ -8,7 +8,7 @@
    "median": 957,
    "p90": 1619,
    "max": 3321,
-   "n_px": 399366,
+   "n_px": 399365,
    "n_neg": 154
   },
   "Paleozoic": {
@@ -40,11 +40,11 @@
   },
   "Cretaceous": {
    "min": -1128,
-   "p10": 377,
+   "p10": 378,
    "median": 601,
    "p90": 816,
    "max": 3055,
-   "n_px": 145008,
+   "n_px": 145014,
    "n_neg": 259
   },
   "Paleogene-Neogene sedimentary": {
@@ -53,7 +53,7 @@
    "median": 395,
    "p90": 939,
    "max": 2987,
-   "n_px": 446446,
+   "n_px": 446450,
    "n_neg": 1155
   },
   "Cenozoic igneous rocks": {
@@ -71,7 +71,7 @@
    "median": 311,
    "p90": 903,
    "max": 2992,
-   "n_px": 919558,
+   "n_px": 919549,
    "n_neg": 3445
   }
  },
@@ -82,7 +82,7 @@
    "median": 503,
    "p90": 972,
    "max": 2992,
-   "n_px": 309663,
+   "n_px": 309654,
    "n_neg": 2236
   },
   "Cambrian-Ordovician": {
@@ -353,7 +353,7 @@
     "median": 477,
     "p90": 917,
     "max": 2662,
-    "n_px": 34374,
+    "n_px": 34380,
     "n_neg": 105
    },
    "rest": {

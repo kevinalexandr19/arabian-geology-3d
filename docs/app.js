@@ -607,24 +607,31 @@ map.on('click', (e) => {
   if (!geo) return;
   const p = geo.properties;
   const u = { ...units[p.GLG], ...(labelNotes[`${p.GLG}|${p.level2_label}`] || labelNotes[p.level2_label]) };
+  // Shown: class, label, age, rock type. Codes, ID, formation names and source stay one click away.
+  // Touch screens have no hover tooltip for roads, so a tap on a road names it here.
   const box = [[e.point.x - 4, e.point.y - 4], [e.point.x + 4, e.point.y + 4]];
-  const road = map.queryRenderedFeatures(box, { layers: ROAD_LAYERS.filter((l) => map.getLayer(l)) })[0];
+  const road = matchMedia('(hover: none)').matches &&
+    map.queryRenderedFeatures(box, { layers: ROAD_LAYERS.filter((l) => map.getLayer(l)) })[0];
+  const sameText = (a, b) => [a, b].map((t) => String(t).replace(/\s*[–-]\s*/g, '-')).reduce((x, y) => x === y);
+  const label = p.level2_label && !sameText(p.level2_label, u.age) ? p.level2_label : '';
+  const [, rock, formations] = /^(.*?)\s*(?:\(([^()]*formations?[^()]*)\))?$/i.exec(u.lithology || '');
   const html =
-    `<div class="pop">` +
-    `<h3><span class="swatch" style="background:${esc(p.level1_colour)}"></span>${esc(p.level1_class)}</h3>` +
-    `<table>` +
-    `<tr><th>pid</th><td class="pid">${esc(p.pid)}</td></tr>` +
-    (p.level2_label ? `<tr><th>L2 label</th><td>${esc(p.level2_label)}</td></tr>` : '') +
-    `<tr><th>GLG</th><td>${esc(p.GLG)} — ${esc(u.description)}</td></tr>` +
-    `<tr><th>Age</th><td>${esc(u.age)}</td></tr>` +
-    `<tr><th>Lithology</th><td>${esc(u.lithology)}</td></tr>` +
-    (p.contact_adjusted ? `<tr><th>Boundary</th><td>Mountain-front contact moved to the foot of the slope in the terrain data (not in geo2bg)</td></tr>` : '') +
-    `</table>` +
-    `<div class="src">Source: <a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.short)}</a>, doi:${esc(source.doi)}. ` +
-    `Lithology is a generalized summary.</div>` +
-    (road ? `<div class="road">Road: ${roadText(road.properties)}</div>` : '') +
-    `</div>`;
-  new maplibregl.Popup({ maxWidth: '320px' }).setLngLat(e.lngLat).setHTML(html).addTo(map);
+    `<div class="pop geo">` +
+    `<h3><span class="swatch" style="background:${esc(p.level1_colour)}"></span><span class="cls">${esc(p.level1_class)}</span></h3>` +
+    (label ? `<p class="label">${esc(label)}</p>` : '') +
+    `<p class="age">${esc(u.age)}</p>` +
+    `<p class="lith">${esc(rock)}</p>` +
+    (road ? `<p class="road">Road: ${roadText(road.properties)}</p>` : '') +
+    `<details><summary>Details</summary><table>` +
+    `<tr><th>ID</th><td class="pid">${esc(p.pid)}</td></tr>` +
+    `<tr><th>Unit</th><td>${esc(p.GLG)} — ${esc(u.description)}</td></tr>` +
+    (formations ? `<tr><th>Includes</th><td>${esc(formations)}</td></tr>` : '') +
+    (p.contact_adjusted ? `<tr><th>Outline</th><td>Adjusted to the terrain</td></tr>` : '') +
+    `<tr><th>Source</th><td><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.short)}</a></td></tr>` +
+    `</table></details></div>`;
+  const popup = new maplibregl.Popup({ maxWidth: '280px' }).setLngLat(e.lngLat).setHTML(html).addTo(map);
+  // The popup grows when the details open: let MapLibre choose its side of the point again.
+  popup.getElement().querySelector('details').addEventListener('toggle', () => popup.setLngLat(e.lngLat));
 });
 
 // Road tooltip on hover (desktop) and pointer cursor over clickable geology.
@@ -735,7 +742,7 @@ const STOPS = [
     photo: 'hajar',
     camera: { center: [57.5, 23.1], zoom: 8, pitch: 60, bearing: 180 },
     marks: {
-      flags: [['Jabal Shams', '~3,000 m', 57.277, 23.216]],
+      flags: [['Jabal Shams', '~3,000 m', 57.263, 23.237]],
       areas: [['Jabal Akhdar window', 57.65, 23.12], ['Saih Hatat window', 58.35, 23.35],
         ['Semail ophiolite', 57.95, 23.5], ['Batinah plain', 57.2, 24.0]],
       focus: ['all', ['in', ['get', 'level1_class'], ['literal', ['Paleozoic', 'Triassic', 'Jurassic']]],

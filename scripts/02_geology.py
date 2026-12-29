@@ -16,6 +16,9 @@ Steps
    (scripts/contacts.py; regions and parameters there). Junctions stay fixed, so the result is still a
    coverage and every pid keeps one polygon. Adjusted polygons get contact_adjusted = 1. The unadjusted
    version is saved to data/interim/geology_web_unadjusted.gpkg. Skip with --no-adjust.
+5. Isolated ridges mapped beside their real position (contacts.REFIT: Jebel Hafeet) are redrawn along the
+   foot of the slope; the polygon around them takes up the difference. Also skipped by --no-adjust.
+   --refit-only applies just this step to the published GeoJSON (no data/interim needed).
 
 Checks (script stops if any fails): file < 8 MB; pid set == data/geology_polygons.csv; no empty or
 invalid geometries; output is a valid coverage (no overlaps, shared edges identical); the union of all
@@ -97,6 +100,28 @@ def contact_lines(geoms, gdf) -> dict:
     return {"type": "FeatureCollection", "features": feats}
 
 
+def write_geojson(props, geoms) -> None:
+    feats = [{"type": "Feature", "properties": p, "geometry": shapely.geometry.mapping(g)} for p, g in zip(props, geoms)]
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    with open(OUT, "w") as f:
+        json.dump({"type": "FeatureCollection", "features": feats}, f, separators=(",", ":"))
+
+
+def refit_only() -> None:
+    fc = json.loads(OUT.read_text())["features"]
+    props = [f["properties"] for f in fc]
+    before = np.array([shapely.geometry.shape(f["geometry"]) for f in fc], dtype=object)
+    after, done = contacts.refit(before, [p["pid"] for p in props])
+    assert shapely.is_valid(after).all() and shapely.coverage_is_valid(after), "output is not a valid coverage"
+    assert abs(area_km2(after).sum() - area_km2(before).sum()) < 0.01, "total area changed"
+    for i in np.flatnonzero(done):
+        props[i][FLAG] = 1
+    write_geojson(props, after)
+    LINES.write_text(json.dumps(contact_lines(after, pd.DataFrame(props)), separators=(",", ":")))
+    print(f"Updated {OUT.relative_to(ROOT)} ({OUT.stat().st_size / 1e6:.2f} MB) and {LINES.relative_to(ROOT)}")
+    assert OUT.stat().st_size / 1e6 < MAX_MB
+
+
 def main() -> None:
     gdf = gpd.read_file(SRC)
     assert gdf.crs.to_epsg() == 4326, gdf.crs
@@ -121,6 +146,8 @@ def main() -> None:
     else:
         print("Adjusting bedrock/alluvium contacts to the foot of slope (z10 Terrarium):")
         simple, adjusted, _ = contacts.adjust(simple, gdf["level1_class"], gdf["level2_label"].fillna(""))
+        simple, redrawn = contacts.refit(simple, gdf["pid"])
+        adjusted |= redrawn
         d = area_km2(simple) - a_before
         print(f"  polygons changed: {int(adjusted.sum())}; area moved between polygons: "
               f"{np.abs(d).sum() / 2:,.0f} km2; total area change {d.sum():+.2f} km2")
@@ -150,13 +177,7 @@ def main() -> None:
     for p, a in zip(props, adjusted):
         if a:
             p[FLAG] = 1
-    feats = [
-        {"type": "Feature", "properties": p, "geometry": shapely.geometry.mapping(g)}
-        for p, g in zip(props, simple)
-    ]
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUT, "w") as f:
-        json.dump({"type": "FeatureCollection", "features": feats}, f, separators=(",", ":"))
+    write_geojson(props, simple)
 
     LINES.write_text(json.dumps(contact_lines(simple, gdf), separators=(",", ":")))
     print(f"Wrote {LINES.relative_to(ROOT)}: {LINES.stat().st_size / 1e6:.2f} MB")
@@ -165,7 +186,7 @@ def main() -> None:
     n_out = shapely.get_num_coordinates(simple).sum()
     print(f"\nTolerance: {TOLERANCE} deg (~{TOLERANCE * 111:.2f} km); coordinates rounded to {PRECISION} decimals")
     print(f"Vertices: {n_in:,} -> {n_out:,}")
-    print(f"Wrote {OUT.relative_to(ROOT)}: {len(feats)} features, {mb:.2f} MB")
+    print(f"Wrote {OUT.relative_to(ROOT)}: {len(props)} features, {mb:.2f} MB")
     assert mb < MAX_MB, f"geology.geojson is {mb:.2f} MB (limit {MAX_MB} MB)"
 
     # Re-read check: what the viewer will get
@@ -178,4 +199,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    refit_only() if "--refit-only" in sys.argv else main()
