@@ -702,7 +702,10 @@ kbd {
   .caption h3 { font-size: 14px; padding-right: 28px; }
   .caption-close { top: 0; right: 0; }
   .caption-actions { margin: 4px -12px -10px; padding: 6px 12px 8px; }
-  .caption-actions button { min-height: 34px; }
+  .caption-actions { gap: 4px; }   /* one row on a 360 px screen */
+  .caption-actions button { min-height: 34px; padding: 4px 7px; }
+  #cap-prev, #cap-next { padding: 4px 11px; }
+  #cap-stop:not([hidden]) ~ #cap-home { display: none; }   /* Stop takes the place of Home while the tour runs */
   #cap-more { display: inline-block; }
   #cap-more::after { content: " ▾"; }
   #cap-more[aria-expanded="true"]::after { content: " ▴"; }

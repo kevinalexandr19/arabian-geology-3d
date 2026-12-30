@@ -1008,6 +1008,8 @@ def phone_tour(phone):
     s = phone.evaluate(TOUR)
     check("phone: 'Take the tour' starts the tour and Stop in the caption stops it",
           running and not s["capStop"] and not s["playOff"] and s["stopOff"] and s["caption"], running=running, stop_in_caption=s["capStop"])
+    if not s["count"].startswith("1 /"):      # a tap can take longer than a stop in software rendering: the tour had moved on
+        phone.evaluate("goTo(0)")
     still(phone)
     idle(phone, "phone tour stop 1")
     phone.wait_for_function(PHOTO_LOADED, timeout=30_000)
@@ -1161,11 +1163,16 @@ def phone_space(phone):
         phone.locator("#cap-more").tap()
         folded = not phone.locator("#caption .cap-photo").is_visible() and phone.locator("#cap-more").get_attribute("aria-expanded") == "false"
         phone.locator("#cap-home").tap()
-        fits = all(g["inView"] and g["noSideScroll"] and g["share"] <= limits.get(k, limits["win"]) for k, g in got.items())
+        phone.evaluate("startTour()")      # most buttons at once: Prev, Next, Details, Stop
+        rows = phone.evaluate("new Set([...document.querySelectorAll('.caption-actions button')].filter((e) => e.offsetWidth).map((e) => e.offsetTop)).size")
+        phone.evaluate("stopTour()")
+        rows = max(rows, phone.evaluate("new Set([...document.querySelectorAll('.caption-actions button')].filter((e) => e.offsetWidth).map((e) => e.offsetTop)).size"))
+        phone.evaluate("goHome()")
+        fits = rows == 1 and all(g["inView"] and g["noSideScroll"] and g["share"] <= limits.get(k, limits["win"]) for k, g in got.items())
         check(f"phone {w} x {h}: panel, windows and cards leave the map in view; × always in reach; one panel section open at a time; Details unfolds the card",
               fits and one == 1 and two == ["sec key"] and x_panel == "panel-close" and all(x_win) and not over and not over2 and photo and folded,
               share_percent={k: g["share"] for k, g in got.items()}, not_fitting=[k for k, g in got.items() if not (g["inView"] and g["noSideScroll"])], sections=[one, two],
-              close_in_reach=[x_panel, *x_win], map_buttons_covered=[over, over2], photo_in_details=photo, folded_again=folded)
+              close_in_reach=[x_panel, *x_win], map_buttons_covered=[over, over2], photo_in_details=photo, folded_again=folded, button_rows=rows)
         if w == 844:
             phone.evaluate("document.querySelector('#bookmarks button').click()")
             still(phone)
