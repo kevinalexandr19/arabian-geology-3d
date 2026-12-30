@@ -4,6 +4,10 @@ Versions follow [semantic versioning](https://semver.org/): major for a change i
 
 ## [Unreleased]
 
+## [1.2.1] — 2026-12-30
+
+Island positions corrected. The eight classes and the map extent are unchanged.
+
 - 66 more islands and reefs moved onto their real position, including the main Farasan islands, Failaka, Hawar, Dalma, Perim and Al Hallaniyah. Classes, labels and polygon IDs are unchanged.
 - Eight offshore polygons removed, because no island or reef clearly matches them: `AG02339`, `AG02403`, `AG02865`, `AG02872`, `AG04760`, `AG05010`, `AG05439`, `AG05942`.
 - Elevation statistics recomputed for the new outlines.
@@ -68,6 +72,7 @@ First tagged release. It covers all the work from 2026-11-04 to 2026-12-17.
 - README with rebuild steps, sources and licences; published on GitHub Pages from `/docs`.
 - `TODO.md` with open items; `CITATION.cff`.
 
+[1.2.1]: https://github.com/kevinalexandr19/arabian-geology-3d/releases/tag/v1.2.1
 [1.2.0]: https://github.com/kevinalexandr19/arabian-geology-3d/releases/tag/v1.2.0
 [1.1.1]: https://github.com/kevinalexandr19/arabian-geology-3d/releases/tag/v1.1.1
 [1.1.0]: https://github.com/kevinalexandr19/arabian-geology-3d/releases/tag/v1.1.0
