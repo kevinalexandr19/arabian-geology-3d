@@ -593,6 +593,12 @@ const PLACE_LAYERS = ['volcs', 'sites'];
 const CITY_LAYERS = ['city-dot-a', 'city-dot-b', 'city-dot-c', 'city-label-a', 'city-label-b', 'city-label-c'];
 const visibleLayers = (ls) => ls.filter((l) => map.getLayer(l) && map.getLayoutProperty(l, 'visibility') !== 'none');
 
+// contact_adjusted, set by scripts/02_geology.py
+const OUTLINE_NOTE = {
+  1: 'Adjusted to the terrain',
+  2: 'Redrawn from terrain and satellite images',
+  3: 'Approximate: traced on satellite images',
+};
 map.on('click', (e) => {
   if (prof.on) return;   // the profile tool takes map clicks
   const box6 = [[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]];
@@ -626,7 +632,7 @@ map.on('click', (e) => {
     `<tr><th>ID</th><td class="pid">${esc(p.pid)}</td></tr>` +
     `<tr><th>Unit</th><td>${esc(p.GLG)} — ${esc(u.description)}</td></tr>` +
     (formations ? `<tr><th>Includes</th><td>${esc(formations)}</td></tr>` : '') +
-    (p.contact_adjusted ? `<tr><th>Outline</th><td>Adjusted to the terrain</td></tr>` : '') +
+    (p.contact_adjusted ? `<tr><th>Outline</th><td>${OUTLINE_NOTE[p.contact_adjusted] || OUTLINE_NOTE[1]}</td></tr>` : '') +
     `<tr><th>Source</th><td><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.short)}</a></td></tr>` +
     `</table></details></div>`;
   const popup = new maplibregl.Popup({ maxWidth: '280px' }).setLngLat(e.lngLat).setHTML(html).addTo(map);

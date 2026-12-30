@@ -19,6 +19,10 @@ Steps
 5. Isolated ridges mapped beside their real position (contacts.REFIT: Jebel Hafeet) are redrawn along the
    foot of the slope; the polygon around them takes up the difference. Also skipped by --no-adjust.
    --refit-only applies just this step to the published GeoJSON (no data/interim needed).
+6. Outlines from the owner's review of 2026-12-29 (scripts/polygon_shapes.geojson, made by
+   notebooks/redraw_polygons/) replace the polygons with those pids. The file is one patch: it holds the redrawn
+   polygons and the neighbours that gave or took ground, so all of it is applied or none. Skipped by --no-adjust.
+   --shapes-only applies just this step to the published GeoJSON.
 
 Checks (script stops if any fails): file < 8 MB; pid set == data/geology_polygons.csv; no empty or
 invalid geometries; output is a valid coverage (no overlaps, shared edges identical); the union of all
@@ -47,7 +51,10 @@ TOLERANCE = 0.004  # deg (~400 m); coverage_simplify tolerance
 PRECISION = 4  # decimals kept in the GeoJSON
 MAX_MB = 8.0
 FIELDS = ["pid", "GLG", "level1_class", "level1_colour", "level2_label"]
-FLAG = "contact_adjusted"   # set (1) only on polygons whose mountain-front contact was moved
+SHAPES = ROOT / "scripts" / "polygon_shapes.geojson"
+# 1 = contact moved to the foot of the slope; 2 = redrawn from terrain and satellite images; 3 = traced on images, approximate
+FLAG = "contact_adjusted"
+SHAPE_FLAG = {"neighbour": 0, "traced": 3}   # every other method: 2
 EQUAL_AREA = 6933
 
 
@@ -107,6 +114,34 @@ def write_geojson(props, geoms) -> None:
         json.dump({"type": "FeatureCollection", "features": feats}, f, separators=(",", ":"))
 
 
+def apply_shapes(geoms, pids, flags):
+    """Replace the polygons listed in SHAPES; returns new geometries and flags."""
+    out, flags, at = np.asarray(geoms, dtype=object).copy(), np.asarray(flags, dtype=int).copy(), {p: i for i, p in enumerate(pids)}
+    feats = json.loads(SHAPES.read_text())["features"]
+    for f in feats:
+        i, m = at[f["properties"]["pid"]], f["properties"]["method"]
+        out[i] = shapely.geometry.shape(f["geometry"])
+        flags[i] = SHAPE_FLAG.get(m, 2) or flags[i]
+    print(f"Review outlines applied: {len(feats)} polygons, {sum(f['properties']['method'] != 'neighbour' for f in feats)} of them redrawn")
+    return out, flags
+
+
+def shapes_only() -> None:
+    fc = json.loads(OUT.read_text())["features"]
+    props = [f["properties"] for f in fc]
+    before = np.array([shapely.geometry.shape(f["geometry"]) for f in fc], dtype=object)
+    after, flags = apply_shapes(before, [p["pid"] for p in props], [p.get(FLAG, 0) for p in props])
+    assert shapely.is_valid(after).all() and shapely.coverage_is_valid(after), "output is not a valid coverage"
+    for p, v in zip(props, flags):
+        if v:
+            p[FLAG] = int(v)
+    write_geojson(props, after)
+    LINES.write_text(json.dumps(contact_lines(after, pd.DataFrame(props)), separators=(",", ":")))
+    print(f"Updated {OUT.relative_to(ROOT)} ({OUT.stat().st_size / 1e6:.2f} MB) and {LINES.relative_to(ROOT)}; "
+          f"total area {area_km2(before).sum():,.0f} -> {area_km2(after).sum():,.0f} km2")
+    assert OUT.stat().st_size / 1e6 < MAX_MB
+
+
 def refit_only() -> None:
     fc = json.loads(OUT.read_text())["features"]
     props = [f["properties"] for f in fc]
@@ -147,10 +182,11 @@ def main() -> None:
         print("Adjusting bedrock/alluvium contacts to the foot of slope (z10 Terrarium):")
         simple, adjusted, _ = contacts.adjust(simple, gdf["level1_class"], gdf["level2_label"].fillna(""))
         simple, redrawn = contacts.refit(simple, gdf["pid"])
-        adjusted |= redrawn
+        adjusted = (adjusted | redrawn).astype(int)
         d = area_km2(simple) - a_before
-        print(f"  polygons changed: {int(adjusted.sum())}; area moved between polygons: "
+        print(f"  polygons changed: {int((adjusted > 0).sum())}; area moved between polygons: "
               f"{np.abs(d).sum() / 2:,.0f} km2; total area change {d.sum():+.2f} km2")
+        simple, adjusted = apply_shapes(simple, gdf["pid"], adjusted)
 
     # --- checks -------------------------------------------------------------------------------
     assert not shapely.is_empty(simple).any(), "empty geometry after simplification"
@@ -176,7 +212,7 @@ def main() -> None:
     props = gdf[FIELDS].astype(object).where(gdf[FIELDS].notna(), "").to_dict("records")
     for p, a in zip(props, adjusted):
         if a:
-            p[FLAG] = 1
+            p[FLAG] = int(a)
     write_geojson(props, simple)
 
     LINES.write_text(json.dumps(contact_lines(simple, gdf), separators=(",", ":")))
@@ -199,4 +235,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    refit_only() if "--refit-only" in sys.argv else main()
+    refit_only() if "--refit-only" in sys.argv else shapes_only() if "--shapes-only" in sys.argv else main()

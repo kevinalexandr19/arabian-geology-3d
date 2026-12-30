@@ -40,7 +40,7 @@ README.md       what it is, the live link, how to rebuild, sources and licences
 ## Geology classification (owner decisions, 2026-11-04)
 geo2bg has a single age attribute, `GLG`. In the peninsula area it contains 27 codes. Classification uses two files in `scripts/`:
 - **`geology_classes.csv`**: maps each `GLG` code to `level1_class`, `level1_colour` and an optional `level2_label`, plus `notes`. `H2O` and `U` are `EXCLUDE`.
-- **`polygon_overrides.csv`**: per-polygon corrections, with columns `pid, level1_class, level2_label, notes`. A non-empty field replaces the unit-based value. Example: `AG01234,Triassic,,owner: Khuff outcrop`. This is how a request like "polygon X should be Triassic" is applied.
+- **`polygon_overrides.csv`**: per-polygon corrections, with columns `pid, level1_class, level2_label, notes`. A non-empty field replaces the unit-based value. Example: `AG01234,Triassic,,owner: Khuff outcrop`. This is how a request like "polygon X should be Triassic" is applied. `EXCLUDE` as the class removes the polygon (AG02379, open water, owner decision 2026-12-29).
 
 **Purpose and scope.** This is a *generalized* geological map of the Arabian Peninsula, made for KFUPM. The Semail ophiolite and Hawasina allochthon are deliberately **not** separated: they stay inside Cretaceous `K`, as in geo2bg (owner decision).
 
@@ -73,6 +73,7 @@ Simplify the geometry so that `docs/data/geology.geojson` is **under 8 MB**. Use
 - The legend lists the eight L1 classes, one line each, with an on/off toggle and no source codes (owner decision, 2026-12-24; codes are in the popups). There is no L1/L2 switch.
 - **Popups** (reduced 2026-12-27, owner request) show the L1 class, the L2 label (unless it repeats the age), age and rock type. A folded "Details" holds the `pid` (so the owner can quote it in correction requests), the `GLG` code, formation names, the terrain-fit note and the source.
 - **Redrawn ridges** (`REFIT` in `scripts/contacts.py`; owner requests 2026-12-27 and 2026-12-28): Jebel Hafeet (`AG02883`), `AG03597`, `AG02575`, `AG03994` and `AG05848` follow the foot of the slope, because geo2bg places them beside their ridges.
+- **Review outlines** (owner request 2026-12-29): `scripts/polygon_shapes.geojson` replaces 39 polygons and their changed neighbours as the last step of `02_geology.py`; made by `notebooks/redraw_polygons/` from ESA WorldCover, Copernicus DEM and Sentinel-2, which are used for tracing only and never shown on the map. `contact_adjusted` is 1 (contact moved), 2 (redrawn) or 3 (traced, approximate), and the popup says which.
 - **Elevation stats** are computed per L1 class. Per-L2-label stats are optional, for labelled features such as harrats and sabkha.
 
 ## "Geology × topography" features
