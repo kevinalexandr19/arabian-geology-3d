@@ -1024,8 +1024,9 @@ def phone_keyboard(phone):
           folded and folded[0]["id"] == "panel-open" and not any(s["where"] == "panel" for s in folded) and not bad_stops(folded),
           stops=[s["id"] for s in folded], bad=bad_stops(folded))
 
-    first = press(phone, "#panel-open")
-    at_rest(phone, "#panel")
+    press(phone, "#panel-open")
+    at_rest(phone, "#panel")      # the sheet slides in: measure where the focus is once it is up
+    first = focus(phone)
     stops = [first, *tab_round(phone, "#panel-close")]
     in_panel = [s for s in stops if s["where"] == "panel"]
     left = phone.evaluate("document.body.classList.contains('panel-visible')")
