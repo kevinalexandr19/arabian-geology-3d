@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <aside id="panel" class="panel">
+  <aside id="panel" class="panel" aria-label="Legend and controls">
     <header class="panel-head">
       <h1>Arabia 3D</h1>
       <p class="subtitle">Geology × topography of the Arabian Peninsula</p>
@@ -30,7 +30,7 @@
     </header>
 
     <nav class="tools" aria-label="Analysis windows">
-      <button type="button" class="tool" data-open="stats-win" title="Elevation statistics by geological class">
+      <button type="button" class="tool" data-open="stats-win" aria-haspopup="dialog" title="Elevation statistics by geological class">
         <svg viewBox="0 0 32 32" aria-hidden="true">
           <rect x="3" y="20" width="4" height="8" rx=".8"/><rect x="8.5" y="14" width="4" height="14" rx=".8"/>
           <rect x="14" y="7" width="4" height="21" rx=".8"/><rect x="19.5" y="12" width="4" height="16" rx=".8"/>
@@ -39,7 +39,7 @@
         </svg>
         <span>Elevation statistics</span>
       </button>
-      <button type="button" class="tool" data-open="strat-win" title="Generalized stratigraphic column">
+      <button type="button" class="tool" data-open="strat-win" aria-haspopup="dialog" title="Generalized stratigraphic column">
         <svg viewBox="0 0 32 32" aria-hidden="true">
           <rect x="7" y="3" width="15" height="5" rx=".6" class="l1"/><rect x="7" y="8" width="19" height="5" rx=".6" class="l2"/>
           <rect x="7" y="13" width="13" height="5" rx=".6" class="l3"/><rect x="7" y="18" width="18" height="5" rx=".6" class="l4"/>
@@ -115,7 +115,7 @@
       <p class="hint">Click a polygon for unit details, or a plate boundary for its relative velocity. Right-drag (or two-finger drag) to tilt and rotate; the 2D / 3D and Orbit buttons on the map do it for you.</p>
     </details>
 
-    <button type="button" class="launch" data-open="about-win">
+    <button type="button" class="launch" data-open="about-win" aria-haspopup="dialog">
       <span>About the project</span><span class="launch-ico" aria-hidden="true">↗</span>
     </button>
   </aside>
@@ -129,10 +129,10 @@
     <button type="button" id="intro-tour" class="intro-tour">▶ Take the tour</button>
   </div>
 
-  <div id="caption" class="caption" hidden>
+  <div id="caption" class="caption" role="region" aria-labelledby="cap-title" tabindex="-1" hidden>
     <button type="button" class="caption-close" aria-label="Hide caption">×</button>
     <p class="cap-kicker"></p>
-    <h3></h3>
+    <h3 id="cap-title"></h3>
     <div class="cap-body"></div>
     <div class="caption-actions">
       <button type="button" id="cap-prev" class="tour-only" aria-label="Previous stop">◀<span class="w"> Prev</span></button>
@@ -160,7 +160,7 @@
   </div>
 
   <!-- Elevation profile window (non-modal: the map stays usable) -->
-  <section id="profile" class="profile" hidden aria-label="Elevation profile">
+  <section id="profile" class="profile" hidden tabindex="-1" aria-label="Elevation profile">
     <header class="prof-head">
       <h2>Elevation profile</h2>
       <span id="prof-info" class="prof-info"></span>
@@ -189,7 +189,7 @@
       <ul id="stats-notes" class="snotes"></ul>
       <details class="stable-wrap">
         <summary>Table of values (m)</summary>
-        <div class="stable-scroll"><table id="stats-table" class="stable"></table></div>
+        <div class="stable-scroll" role="region" aria-label="Table of values"><table id="stats-table" class="stable"></table></div>
       </details>
       <p class="win-foot">These figures describe where each rock lies today; on their own they do not prove that the rock type set the height. Elevations are read from AWS Terrain Tiles (zoom 7) in cells about 1.2 km wide, each counted once, so sharp summits read a little low. Values below 0 m are coastal cells over the sea floor and are cut at 0 in the bars. The geology is generalized at 1:2,000,000, so boundaries are approximate at the kilometre scale.</p>
     </section>

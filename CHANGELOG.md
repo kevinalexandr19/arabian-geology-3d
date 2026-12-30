@@ -4,6 +4,16 @@ Versions follow [semantic versioning](https://semver.org/): major for a change i
 
 ## [Unreleased]
 
+The viewer can be used with the keyboard alone, except for picking points on the map (polygon popups and the elevation profile).
+
+- Cards (tour stops, geosites, capitals, volcanoes) and the profile window take the focus when opened from a button. Esc closes them and returns the focus to that button; on a phone, where that button is in the folded panel, to the Legend button.
+- Tab stays inside an open window (elevation statistics, stratigraphic column, about). The profile window does not hold the focus.
+- Esc closes one thing at a time, the topmost first.
+- On a phone, the folded side panel no longer takes the focus.
+- The focus is no longer lost when a pressed button disappears or is disabled (Take the tour, Stop, Prev / Next at the ends, Home, New line, ×).
+- One visible focus ring for every control. The Profile button and the open list entry report their state to screen readers, and the 2D / 3D button names the view it switches to.
+- `notebooks/ui_check.py` checks all this at desktop and phone width.
+
 ## [1.2.1] — 2026-12-30
 
 Island positions corrected. The eight classes and the map extent are unchanged.

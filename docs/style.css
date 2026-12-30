@@ -20,6 +20,12 @@ html, body {
 
 body { display: flex; }
 
+/* ---- Keyboard focus: one ring for every control (MapLibre draws its own on the map buttons) ---- */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.maplibregl-canvas:focus-visible { outline-width: 3px; outline-offset: -3px; }   /* inside: the edge of the map is clipped */
+.caption:focus-visible, .profile:focus-visible, .stable-scroll:focus-visible { outline-offset: -2px; }
+.caption:focus:not(:focus-visible), .profile:focus:not(:focus-visible) { outline: none; }
+
 #map { flex: 1; height: 100%; }
 
 /* ---- Side panel ---- */
@@ -102,7 +108,7 @@ body { display: flex; }
 .pop.geo details { margin: 8px 0 0 20px; font-size: 12px; }
 .pop.geo summary { width: max-content; padding: 2px 0; color: var(--accent); cursor: pointer; }
 .pop.geo summary:hover { text-decoration: underline; text-underline-offset: 3px; }
-.pop.geo summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.pop.geo summary:focus-visible { border-radius: 2px; }
 .pop.geo table { margin-top: 4px; }
 .pop.geo a { color: var(--accent); }
 .road-tip .maplibregl-popup-content { padding: 4px 8px; font-size: 12px; }
@@ -117,10 +123,10 @@ body { display: flex; }
     border-right: 0; border-top: 1px solid var(--line);
     border-radius: 12px 12px 0 0;
     box-shadow: 0 -4px 16px rgba(0,0,0,.2);
-    transform: translateY(105%);
-    transition: transform .2s ease;
+    transform: translateY(105%); visibility: hidden;   /* hidden: folded away, its controls take no focus */
+    transition: transform .2s ease, visibility 0s .2s;
   }
-  body.panel-visible .panel { transform: none; }
+  body.panel-visible .panel { transform: none; visibility: visible; transition: transform .2s ease; }
   .panel-close {
     display: block; position: absolute; top: -4px; right: -4px;
     font-size: 24px; line-height: 1; border: 0; background: none; padding: 4px 8px; cursor: pointer;
@@ -290,7 +296,7 @@ body { display: flex; }
 }
 .launch:hover { color: var(--accent); }
 .launch-ico { font-size: 13px; }
-.launch:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.launch:focus-visible { outline-offset: -2px; }
 
 /* ---- Windows (modal) ---- */
 .win-backdrop {
@@ -324,6 +330,8 @@ body { display: flex; }
   margin: 18px 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .08em;
   text-transform: uppercase; color: var(--muted);
 }
+/* On the dark, striped About header: a dark ring outside a white one. */
+.win-about .win-close:focus-visible { outline-color: #1d232a; box-shadow: 0 0 0 2px #fff; }
 .win a { color: var(--accent); text-decoration: none; }
 .win a:hover { text-decoration: underline; }
 .win-foot { margin: 14px 0 0; font-size: 11px; color: var(--muted); }
@@ -509,6 +517,11 @@ body { display: flex; }
 }
 .prof-hover { width: 12px; height: 12px; border-radius: 50%; background: #0b5cad; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.3); pointer-events: none; }
 body.profiling .readout, body.profiling .intro { display: none; }
+/* Wholly covered by the profile window: hidden, so that they take no keyboard focus behind it. */
+body.profiling .ve-chip { visibility: hidden; }
+@media (max-width: 700px) {
+  body.profiling .maplibregl-ctrl-attrib:not(.maplibregl-compact-show) { visibility: hidden; }
+}
 
 /* ---- Stratigraphic column window ---- */
 .win-strat { max-width: 760px; }
@@ -565,7 +578,6 @@ body.profiling .readout, body.profiling .intro { display: none; }
   padding: 9px 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: #f6f8fa; cursor: pointer;
 }
 .tool:hover { background: #eef4fb; border-color: #c4d6ea; color: var(--accent); }
-.tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tool svg { width: 34px; height: 34px; }
 .tool svg rect { fill: #9fb4c8; }
 .tool svg .ridge { stroke: #E8456B; }

@@ -316,6 +316,7 @@ map.addControl({
       sec.open = true;
       document.body.classList.add('panel-visible');
       sec.scrollIntoView({ block: 'nearest' });
+      sec.querySelector('summary').focus({ preventScroll: true });
     };
     this.el = b;
     return b;
@@ -475,27 +476,58 @@ function buildStats(classes, e) {
   document.getElementById('stats-table').innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
 }
 
+// ---- Keyboard focus ----
+// Focus the first of these elements that can take it: a hidden or disabled one, or one in a folded section, refuses.
+// The Legend button (phone, panel folded away) and the map are the last resorts, so the focus is never lost.
+function focusFirst(...els) {
+  for (const el of [...els, document.getElementById('panel-open'), map.getCanvas()]) {
+    el?.focus();
+    if (el && document.activeElement === el) return;
+  }
+}
+// True if hiding this element would lose the focus (some browsers have already dropped it to the page by then).
+const holdsFocus = (el) => el.contains(document.activeElement) || document.activeElement === document.body;
+
 // ---- Windows (elevation statistics, about): open from the panel, close on ×, backdrop or Esc ----
 let lastOpener = null;
+// While a window is open the rest of the page is inert: Tab stays in the window.
+const setInert = (w) => document.querySelectorAll('body > :not(script)').forEach((el) => { el.inert = !!w && el !== w; });
 function openWin(id, opener) {
   closeWins();
   const w = document.getElementById(id);
   w.hidden = false;
   lastOpener = opener || null;
+  setInert(w);
   w.querySelector('.win-close').focus();
   if (isPhone()) document.body.classList.remove('panel-visible');
 }
 function closeWins() {
   let was = false;
   document.querySelectorAll('.win-backdrop').forEach((w) => { if (!w.hidden) was = true; w.hidden = true; });
-  if (was && lastOpener && !isPhone()) lastOpener.focus();
+  if (!was) return;
+  setInert(null);
+  focusFirst(lastOpener);
 }
 document.querySelectorAll('[data-open]').forEach((b) => { b.onclick = () => openWin(b.dataset.open, b); });
 document.querySelectorAll('.win-backdrop').forEach((w) => {
   w.addEventListener('click', (e) => { if (e.target === w) closeWins(); });
   w.querySelector('.win-close').onclick = closeWins;
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeWins(); });
+// The table of values scrolls sideways on phones: a tab stop then, so the arrow keys can scroll it.
+document.querySelector('.stable-wrap').addEventListener('toggle', (e) => {
+  const s = e.target.querySelector('.stable-scroll');
+  if (s.scrollWidth > s.clientWidth) s.tabIndex = 0; else s.removeAttribute('tabindex');
+});
+// Esc closes one thing at a time, the topmost first: window, popup, phone panel, profile tool, card.
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const popupClose = document.querySelector('.maplibregl-popup-close-button');
+  if (document.querySelector('.win-backdrop:not([hidden])')) closeWins();
+  else if (popupClose) { popupClose.click(); if (document.activeElement === document.body) focusFirst(); }
+  else if (isPhone() && document.body.classList.contains('panel-visible')) closePanel();
+  else if (prof.on && !caption.contains(document.activeElement)) closeProfile();
+  else if (!caption.hidden) { stopTour(); hideCaption(); }
+});
 
 // ---- Display: vertical exaggeration (auto by zoom, or manual) ----
 const exag = document.getElementById('exag');
@@ -799,6 +831,23 @@ const FLY_MS = 3500;       // flight duration in the tour (~8 s per stop in tota
 const caption = document.getElementById('caption');
 let tour = null;           // { i, timer } while the tour runs
 let current = -1;          // stop on screen, -1 when none
+let capOpener = null;      // button that opened the card: gets the focus back when the card closes
+// Card opened from a button: the focus moves to the card. The automatic tour and clicks on the map leave it alone.
+function focusCaption(opener) {
+  capOpener = opener;
+  caption.focus({ preventScroll: true });
+}
+// New text in the card. A focused link in the old text goes with it, so the focus moves to the card.
+function setCapBody(html) {
+  const body = caption.querySelector('.cap-body'), had = body.contains(document.activeElement);
+  body.innerHTML = html;
+  if (had) caption.focus({ preventScroll: true });
+}
+// The list entry of the card on screen.
+function markCurrent(b, on) {
+  b.classList.toggle('active', on);
+  if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+}
 
 function showCaption(i) {
   const st = STOPS[i];
@@ -807,13 +856,13 @@ function showCaption(i) {
   caption.querySelector('.cap-kicker').textContent = 'Tour';
   caption.querySelector('h3').textContent = `${i + 1}. ${st.title}`;
   caption.dataset.kind = 'tour';
-  caption.querySelector('.cap-body').innerHTML = photoFigure(tourPhotos[`tour_${st.photo}`]) + `<p>${esc(st.caption)}</p>`;
-  document.querySelectorAll('.placelist button').forEach((b) => b.classList.remove('active'));
+  setCapBody(photoFigure(tourPhotos[`tour_${st.photo}`]) + `<p>${esc(st.caption)}</p>`);
+  document.querySelectorAll('.placelist button').forEach((b) => markCurrent(b, false));
   document.getElementById('cap-count').textContent = `${i + 1} / ${STOPS.length}`;
   document.getElementById('cap-prev').disabled = i === 0;
   document.getElementById('cap-next').disabled = i === STOPS.length - 1;
   caption.hidden = false;
-  document.querySelectorAll('#bookmarks button').forEach((b, j) => b.classList.toggle('active', j === i));
+  document.querySelectorAll('#bookmarks button').forEach((b, j) => markCurrent(b, j === i));
 }
 // Flags are DOM markers: they stand upright on the terrain whatever the pitch.
 let flagMarkers = [];
@@ -872,9 +921,11 @@ function showMarks(i) {
 }
 
 function hideCaption() {
+  const refocus = !caption.hidden && holdsFocus(caption);
   caption.hidden = true;
   current = -1;
-  document.querySelectorAll('#bookmarks button, .placelist button').forEach((b) => b.classList.remove('active'));
+  document.querySelectorAll('#bookmarks button, .placelist button').forEach((b) => markCurrent(b, false));
+  if (refocus) focusFirst(capOpener, document.getElementById('tour-stop'));   // Play is disabled while the tour runs
 }
 caption.querySelector('.caption-close').onclick = hideCaption;
 
@@ -928,9 +979,13 @@ function stopTour() {
   if (!tour) return;
   clearTimeout(tour.timer);
   tour = null;
-  document.getElementById('tour-play').disabled = false;
-  document.getElementById('tour-stop').disabled = true;
-  document.getElementById('cap-stop').hidden = true;
+  const play = document.getElementById('tour-play'), stop = document.getElementById('tour-stop'), capStop = document.getElementById('cap-stop');
+  const was = document.activeElement;   // a Stop button that goes away hands the focus to its neighbour
+  play.disabled = false;
+  stop.disabled = true;
+  capStop.hidden = true;
+  if (was === stop) play.focus();
+  if (was === capStop) focusFirst(document.getElementById('cap-next'), document.getElementById('cap-prev'));
 }
 
 function tourStep() {
@@ -941,7 +996,7 @@ function tourStep() {
   map.once('moveend', () => { if (tour) tour.timer = setTimeout(tourStep, DWELL_MS); });
 }
 
-function startTour() {
+function startTour(e) {
   stopTour();
   tour = { i: 0, timer: null };
   document.getElementById('tour-play').disabled = true;
@@ -950,13 +1005,14 @@ function startTour() {
   document.querySelector('details.explore').open = true;  // keep Stop/Home in reach in the panel too
   document.querySelector('details.tour').open = true;
   tourStep();
+  if (e) focusCaption(e.currentTarget);
 }
 
 function goHome() {
   stopTour();
+  showIntro();   // before the card goes: 'Take the tour' may be the button that gets the focus back
   hideCaption();
   clearMarks();
-  showIntro();
   const cam = map.cameraForBounds(PENINSULA, { padding: HOME_PADDING() });
   map.flyTo({ ...cam, pitch: HOME_PITCH(), bearing: 0, essential: true });
 }
@@ -966,7 +1022,7 @@ STOPS.forEach((st, i) => {
   const b = document.createElement('button');
   b.type = 'button';
   b.textContent = `${i + 1}. ${st.title}`;
-  b.onclick = () => { stopTour(); goTo(i); };
+  b.onclick = () => { stopTour(); goTo(i); focusCaption(b); };
   bm.appendChild(b);
 });
 document.getElementById('tour-play').onclick = startTour;
@@ -974,7 +1030,15 @@ document.getElementById('tour-stop').onclick = stopTour;
 document.getElementById('tour-home').onclick = goHome;
 document.getElementById('cap-stop').onclick = stopTour;
 // Prev / Next step through the stops by hand (and stop the automatic tour).
-const step = (d) => { const i = current + d; if (i < 0 || i >= STOPS.length) return; stopTour(); goTo(i); };
+const step = (d) => {
+  const i = current + d;
+  if (i < 0 || i >= STOPS.length) return;
+  stopTour();
+  goTo(i);
+  // At the first and last stop the button just pressed is disabled: the focus moves to the other one.
+  const [prev, next] = ['cap-prev', 'cap-next'].map((id) => document.getElementById(id));
+  if (prev.disabled) next.focus(); else if (next.disabled) prev.focus();
+};
 document.getElementById('cap-prev').onclick = () => step(-1);
 document.getElementById('cap-next').onclick = () => step(1);
 document.getElementById('cap-home').onclick = goHome;
@@ -988,7 +1052,7 @@ map.getCanvasContainer().addEventListener('wheel', stopTour, { passive: true });
 const intro = document.getElementById('intro');
 function hideIntro() { intro.hidden = true; }
 function showIntro() { intro.hidden = false; }
-intro.querySelector('.intro-close').onclick = hideIntro;
+intro.querySelector('.intro-close').onclick = () => { hideIntro(); map.getCanvas().focus(); };
 document.getElementById('intro-tour').onclick = startTour;
 
 // ---- Loading message: until the geology GeoJSON is parsed and drawn ----
@@ -1104,11 +1168,12 @@ function showPlace(kind, p, coords) {
     : kind === 'cap' ? `Capital · ${p.country}` : KIND_LABEL.volc;
   caption.dataset.kind = kind;
   caption.querySelector('h3').textContent = p.name;
-  caption.querySelector('.cap-body').innerHTML = placeBody(kind, p);
+  setCapBody(placeBody(kind, p));
+  capOpener = null;
   caption.hidden = false;
-  document.querySelectorAll('#bookmarks button').forEach((b) => b.classList.remove('active'));
+  document.querySelectorAll('#bookmarks button').forEach((b) => markCurrent(b, false));
   document.querySelectorAll('.placelist button').forEach((b) =>
-    b.classList.toggle('active', b.dataset.kind === kind && b.dataset.name === p.name));
+    markCurrent(b, b.dataset.kind === kind && b.dataset.name === p.name));
   if (isPhone()) document.body.classList.remove('panel-visible');
   // Volcanoes: outline the mapped lava-field polygons and frame them (properties from map clicks arrive as JSON strings).
   const parse = (v) => (typeof v === 'string' ? JSON.parse(v) : v);
@@ -1142,7 +1207,7 @@ function buildPlaceList(id, kind, feats) {
     b.dataset.name = p.name;
     const tag = kind === 'cap' ? p.country : kind === 'site' ? (p.kind === 'Geopark' ? `UNESCO ${p.unesco_year || ''}`.trim() : '') : yearText(p.last_eruption).replace('Holocene, date unknown', 'date unknown');
     b.innerHTML = `<span>${esc(p.name)}</span>${tag ? `<small>${esc(tag)}</small>` : ''}`;
-    b.onclick = () => showPlace(kind, p, f.geometry.coordinates);
+    b.onclick = () => { showPlace(kind, p, f.geometry.coordinates); focusCaption(b); };
     box.appendChild(b);
   }
 }
@@ -1197,7 +1262,7 @@ class ViewControl {
     const d = document.createElement('div');
     d.className = 'maplibregl-ctrl maplibregl-ctrl-group view-ctrl';
     d.innerHTML =
-      '<button type="button" id="tilt-btn" title="Tilt the view (3D) or look straight down (2D)" aria-label="Switch between 2D and 3D view">2D</button>' +
+      '<button type="button" id="tilt-btn" title="Tilt the view (3D) or look straight down (2D)" aria-label="Switch to 2D view">2D</button>' +
       '<button type="button" id="orbit-btn" title="Orbit around the centre of the view" aria-label="Orbit around the centre of the view" aria-pressed="false">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
       '<path d="M21 3v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
@@ -1242,7 +1307,11 @@ map.on('moveend', () => {
   orbitLeg(false);
 });
 
-const showTilt = () => { tiltBtn.textContent = map.getPitch() < 5 ? '3D' : '2D'; };
+const showTilt = () => {
+  const to = map.getPitch() < 5 ? '3D' : '2D';
+  tiltBtn.textContent = to;
+  tiltBtn.setAttribute('aria-label', `Switch to ${to} view`);
+};
 tiltBtn.onclick = () => {
   stopTour();
   if (orbit.on) stopOrbit();
@@ -1265,7 +1334,7 @@ class ProfileControl {
   onAdd() {
     const d = document.createElement('div');
     d.className = 'maplibregl-ctrl maplibregl-ctrl-group profile-ctrl';
-    d.innerHTML = '<button type="button" title="Elevation profile" aria-label="Elevation profile">' +
+    d.innerHTML = '<button type="button" title="Elevation profile" aria-label="Elevation profile" aria-pressed="false">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 19 L8 9 L12 14 L16 6 L22 19 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
       '<span>Profile</span></button>';
     d.querySelector('button').onclick = () => (prof.on ? closeProfile() : openProfile());
@@ -1326,9 +1395,12 @@ function openProfile() {
   prof.on = true;
   profEl.hidden = false;
   document.body.classList.add('profiling');
-  document.querySelector('.profile-ctrl button').classList.add('on');
+  const btn = document.querySelector('.profile-ctrl button');
+  btn.classList.add('on');
+  btn.setAttribute('aria-pressed', 'true');
   if (isPhone()) document.body.classList.remove('panel-visible');
   resetProfile();
+  profEl.focus({ preventScroll: true });
 }
 function resetProfile() {
   prof.pts = [];
@@ -1341,20 +1413,24 @@ function resetProfile() {
   document.getElementById('prof-chart').innerHTML = '';
   document.getElementById('prof-legend').innerHTML = '';
   document.getElementById('prof-info').textContent = '';
-  document.getElementById('prof-new').hidden = true;
+  const again = document.getElementById('prof-new'), had = document.activeElement === again;
+  again.hidden = true;
+  if (had) profEl.focus({ preventScroll: true });
   setHint('Click the start point on the map.');
 }
 function closeProfile() {
+  const btn = document.querySelector('.profile-ctrl button'), refocus = holdsFocus(profEl);
   resetProfile();
   prof.on = false;
   profEl.hidden = true;
   document.body.classList.remove('profiling');
-  document.querySelector('.profile-ctrl button')?.classList.remove('on');
+  btn.classList.remove('on');
+  btn.setAttribute('aria-pressed', 'false');
+  if (refocus) btn.focus();
   map.getCanvas().style.cursor = '';
 }
 document.getElementById('prof-close').onclick = closeProfile;
 document.getElementById('prof-new').onclick = resetProfile;
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && prof.on) closeProfile(); });
 
 function endMarker(label) {
   const el = document.createElement('div');
@@ -1576,8 +1652,21 @@ document.querySelector('[data-open="strat-win"]').addEventListener('click', () =
 });
 
 // ---- Phone panel toggle ----
-document.getElementById('panel-open').onclick = () => document.body.classList.add('panel-visible');
-document.getElementById('panel-close').onclick = () => document.body.classList.remove('panel-visible');
+const panel = document.getElementById('panel');
+function closePanel() {
+  const refocus = holdsFocus(panel);
+  document.body.classList.remove('panel-visible');
+  if (refocus) document.getElementById('panel-open').focus();
+}
+document.getElementById('panel-open').onclick = () => {
+  document.body.classList.add('panel-visible');
+  document.getElementById('panel-close').focus({ preventScroll: true });
+};
+document.getElementById('panel-close').onclick = closePanel;
+// Tabbing out of the open sheet folds it away, because it would cover what has the focus. Taps on the map do not.
+document.addEventListener('focusin', (e) => {
+  if (isPhone() && !panel.contains(e.target) && e.target.matches(':focus-visible')) document.body.classList.remove('panel-visible');
+});
 
 // Keep the map sized to its container when the layout changes.
 window.addEventListener('resize', () => map.resize());

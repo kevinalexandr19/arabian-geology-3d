@@ -35,6 +35,7 @@ Arabia 3D is an interactive 3D map of the generalized bedrock geology of the Ara
 - **Explore:** pick a tour stop, geoheritage site, geopark, capital or volcano to fly there.
 - **Profile:** the button under the zoom controls; click a start and an end point. **↺ New line** starts again, **×** or Esc closes the tool.
 - **Overlays:** switch the sites, volcanoes, plate boundaries and sea-floor shading on or off.
+- **Keyboard:** Tab moves through the panel, the map and its buttons; Enter or Space presses. With the focus on the map, the arrow keys pan, **+ / −** zoom and Shift + arrows rotate and tilt. Esc closes the open window or card.
 - **About the project:** opens a window with the author, links, data credits and the date of the last update.
 
 The map is a generalized 1:2,000,000-scale compilation for teaching and outreach. It is not for site-specific use.

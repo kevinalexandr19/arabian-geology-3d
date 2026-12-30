@@ -33,4 +33,5 @@ Status (2026-12-26): milestones M1–M5 are done. Open items, grouped by area.
 - [x] CI (2026-12-26): `.github/workflows/checks.yml` runs `notebooks/view3d_check.py` and `notebooks/ui_check.py` with Playwright on each PR.
 - [x] Versioning (v1.0.0, 2026-12-17): tag `v1.0.0` with a GitHub release, add `CHANGELOG.md` and `CITATION.cff`, and show the version in the About window.
   No Zenodo DOI: the map is an educational tool, not a research output (owner decision, 2026-12-17). Revisit only if it is cited in a publication.
-- [ ] Accessibility: keyboard navigation of the panel and the windows.
+- [x] Accessibility: keyboard navigation of the panel, windows, cards, tour and map buttons (2026-12-30), checked by `notebooks/ui_check.py`.
+- [ ] Accessibility: keyboard way to pick a point on the map (centre of the view), for the elevation profile and the polygon popups. Owner decision pending.
