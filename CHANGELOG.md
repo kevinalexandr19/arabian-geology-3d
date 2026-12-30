@@ -4,6 +4,10 @@ Versions follow [semantic versioning](https://semver.org/): major for a change i
 
 ## [Unreleased]
 
+- 66 more islands and reefs moved onto their real position, including the main Farasan islands, Failaka, Hawar, Dalma, Perim and Al Hallaniyah. Classes, labels and polygon IDs are unchanged.
+- Eight offshore polygons removed, because no island or reef clearly matches them: `AG02339`, `AG02403`, `AG02865`, `AG02872`, `AG04760`, `AG05010`, `AG05439`, `AG05942`.
+- Elevation statistics recomputed for the new outlines.
+
 ## [1.2.0] — 2026-12-30
 
 Polygon outlines corrected after the owner's review. A minor release, like v1.1.0: the eight classes and the map extent are unchanged.

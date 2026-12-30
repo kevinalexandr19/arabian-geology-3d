@@ -1515,7 +1515,6 @@ AG02335,2335,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,3
 AG02336,2336,pC,Precambrian basement,#E8456B,,unit,114.95,40.5874,25.4902
 AG02337,2337,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,19.67,56.3335,25.4283
 AG02338,2338,pC,Precambrian basement,#E8456B,,unit,5.7,37.4485,25.4199
-AG02339,2339,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,2.4,36.7224,25.3683
 AG02340,2340,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,1.42,50.8098,25.6773
 AG02341,2341,pC,Precambrian basement,#E8456B,,unit,181.27,42.8568,25.5803
 AG02342,2342,pC,Precambrian basement,#E8456B,,unit,456.21,37.431,25.2791
@@ -1578,7 +1577,6 @@ AG02399,2399,OCm,Paleozoic,#9DBF95,Cambrian-Ordovician,unit,1751.53,44.2971,25.1
 AG02400,2400,pC,Precambrian basement,#E8456B,,unit,35.37,38.7541,25.3035
 AG02401,2401,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,4.18,37.1331,25.2419
 AG02402,2402,pC,Precambrian basement,#E8456B,,unit,38.4,37.9543,25.263
-AG02403,2403,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,2.97,37.1021,25.229
 AG02404,2404,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,16.0,46.3281,25.5453
 AG02405,2405,pC,Precambrian basement,#E8456B,,unit,972.99,40.9726,25.1854
 AG02406,2406,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,22.2,44.0666,25.5016
@@ -2036,14 +2034,12 @@ AG02861,2861,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,65.45,44.9858,24.3963
 AG02862,2862,pC,Precambrian basement,#E8456B,,unit,46.92,44.3011,24.4122
 AG02863,2863,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,8.72,53.0704,24.3201
 AG02864,2864,J,Jurassic,#2BA6C9,,unit,103.97,46.3701,24.4105
-AG02865,2865,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,6.98,53.5355,24.303
 AG02866,2866,pC,Precambrian basement,#E8456B,,unit,96.53,39.2819,24.1836
 AG02867,2867,pC,Precambrian basement,#E8456B,,unit,37.94,42.1684,24.2951
 AG02868,2868,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,11.97,50.8605,24.3643
 AG02869,2869,P,Paleozoic,#9DBF95,Carboniferous-Permian,unit,14.7,44.9609,24.4056
 AG02870,2870,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,47.2,53.2754,24.285
 AG02871,2871,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,19.75,48.6099,24.4118
-AG02872,2872,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,6.62,53.5863,24.2819
 AG02873,2873,pC,Precambrian basement,#E8456B,,unit,11.46,38.3545,24.1685
 AG02874,2874,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,31.11,55.4548,24.1727
 AG02875,2875,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,6.72,53.1837,24.2907
@@ -3929,7 +3925,6 @@ AG04756,4756,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,5
 AG04757,4757,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,10.56,53.3862,20.0816
 AG04758,4758,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,50.1,54.0771,20.0468
 AG04759,4759,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,24.71,43.7081,20.1405
-AG04760,4760,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,8.7,40.3064,20.0604
 AG04761,4761,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,5.4,43.2354,20.1624
 AG04762,4762,Qsk,Neogene-Quaternary surficial deposits,#F5EFAA,Sabkha,unit,22.76,53.4561,20.0473
 AG04763,4763,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,32.64,55.1369,19.9608
@@ -4177,7 +4172,6 @@ AG05006,5006,pC,Precambrian basement,#E8456B,,unit,40.1,42.2582,19.2943
 AG05007,5007,Qe,Neogene-Quaternary surficial deposits,#F5EFAA,Eolian sand,unit,2.76,44.9196,19.3872
 AG05008,5008,K,Cretaceous,#097F08,,unit,1.96,57.8177,18.9876
 AG05009,5009,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,22.69,54.1036,19.1936
-AG05010,5010,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,2.82,40.9509,19.2733
 AG05011,5011,TKi,Cenozoic igneous rocks,#D9B400,Cenozoic intrusives,unit,23.07,41.3305,19.2496
 AG05012,5012,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,7.94,46.4096,19.3924
 AG05013,5013,P,Paleozoic,#9DBF95,Carboniferous-Permian,unit,248.56,45.139,18.9599
@@ -4594,7 +4588,6 @@ AG05435,5435,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,25.88,49.9304,18.2249
 AG05436,5436,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,10.86,50.3353,18.2267
 AG05437,5437,pC,Precambrian basement,#E8456B,,unit,16.7,43.9934,18.2147
 AG05438,5438,pC,Precambrian basement,#E8456B,,unit,20.47,42.0936,18.139
-AG05439,5439,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,2.89,41.4959,18.1486
 AG05440,5440,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,156.53,56.1466,17.918
 AG05441,5441,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,7.46,45.3632,18.2323
 AG05442,5442,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,859.05,44.981,18.0052
@@ -5073,7 +5066,6 @@ AG05937,5937,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,131.77,48.2917,16.07
 AG05938,5938,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,396.52,50.0325,15.9341
 AG05939,5939,K,Cretaceous,#097F08,,unit,69.78,48.9005,16.1001
 AG05940,5940,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,946.99,49.5548,15.8754
-AG05942,5942,Qf,Neogene-Quaternary surficial deposits,#F5EFAA,Alluvium and gravel,unit,3.87,42.6934,16.1043
 AG05943,5943,pC,Precambrian basement,#E8456B,,unit,56.7,45.08,16.1212
 AG05944,5944,T,Paleogene-Neogene sedimentary,#EE8E4A,,unit,73.19,48.8014,16.0657
 AG05945,5945,K,Cretaceous,#097F08,,unit,7.25,47.1123,16.16
