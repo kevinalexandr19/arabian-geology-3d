@@ -4,6 +4,10 @@ Versions follow [semantic versioning](https://semver.org/): major for a change i
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-12-30
+
+Polygon outlines corrected after the owner's review. A minor release, like v1.1.0: the eight classes and the map extent are unchanged.
+
 - Jebel Hafeet (`AG02883`) now sits on its ridge. geo2bg maps it a few kilometres to the northwest; the outline is redrawn along the foot of the slope in the terrain data.
 - Four more small ridges had the same problem and are redrawn the same way: `AG03597` (Oman), `AG02575` (UAE), `AG03994` (east of Jeddah) and `AG05848` (Yemen).
 - 39 polygons redrawn after the owner's review, from elevation data and satellite images (`scripts/polygon_shapes.geojson`): small islands now sit on the real islands, five coastal strips in southern Oman and eastern Yemen are back on the shore, and valley floors, hills and two sabkhas follow the terrain. Their neighbours were adjusted to match.
@@ -60,6 +64,7 @@ First tagged release. It covers all the work from 2026-11-04 to 2026-12-17.
 - README with rebuild steps, sources and licences; published on GitHub Pages from `/docs`.
 - `TODO.md` with open items; `CITATION.cff`.
 
+[1.2.0]: https://github.com/kevinalexandr19/arabian-geology-3d/releases/tag/v1.2.0
 [1.1.1]: https://github.com/kevinalexandr19/arabian-geology-3d/releases/tag/v1.1.1
 [1.1.0]: https://github.com/kevinalexandr19/arabian-geology-3d/releases/tag/v1.1.0
 [1.0.0]: https://github.com/kevinalexandr19/arabian-geology-3d/releases/tag/v1.0.0
