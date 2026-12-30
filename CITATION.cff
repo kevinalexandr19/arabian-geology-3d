@@ -4,7 +4,7 @@ title: "Arabia 3D: Geology × Topography of the Arabian Peninsula"
 type: software
 authors:
   - name: "Kevin Alexander Gomez"
-version: 1.2.0
+version: 1.2.1
 date-released: 2026-12-30
 license: MIT
 repository-code: "https://github.com/kevinalexandr19/arabian-geology-3d"
