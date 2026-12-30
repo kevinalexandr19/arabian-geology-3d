@@ -1,7 +1,7 @@
 """Source data for redrawing the polygons of the 2026-12-29 review: WorldCover, Copernicus DEM, Sentinel-2.
 
 Run order: src.py, wide.py, oman.py (downloads), build2.py (new shapes, imports build1.py), assemble.py (one gap-free
-coverage). The result is scripts/polygon_shapes.geojson. Working files go to data/interim/redraw/ (gitignored).
+coverage), islands.py (the second batch of islands, 2026-12-30). The result is scripts/polygon_shapes.geojson. Working files go to data/interim/redraw/ (gitignored).
 Extra packages for these scripts only: mgrs (Sentinel-2 tile names), scipy and matplotlib."""
 import os,json,math,re,sys,time
 os.environ['GDAL_DISABLE_READDIR_ON_OPEN']='EMPTY_DIR';os.environ['GDAL_HTTP_MAX_RETRY']='4'

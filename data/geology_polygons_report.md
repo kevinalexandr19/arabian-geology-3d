@@ -5,9 +5,10 @@ Written by `notebooks/polygon_audit.py`; rerun it after any change. Anything you
 ## In short
 
 - **The clear mistakes are fixed.** Two classes were renamed and 28 polygons relabelled. 1 polygon moved to another class.
-- **Your decisions of 25 December are applied.** 63 polygons with known doubts were left as they are, on purpose.
+- **Your decisions of 25 December are applied.** 64 polygons with known doubts were left as they are, on purpose.
 - **Your review of 29 December is applied.** 39 polygons were redrawn from terrain and satellite images (`scripts/polygon_shapes.geojson`); the Oman domes and four reefs are approximate. `area_km2` is the area before redrawing. Removed, because there is only open water: AG02379.
-- **Nothing is waiting for you.**
+- **The other misplaced islands were redrawn on 30 December.** 66 island and reef polygons now follow satellite images (`notebooks/redraw_polygons/islands.py`). Eight more have no island or reef that clearly matches and were left as they are: AG02339, AG02403, AG02865, AG02872, AG04760, AG05010, AG05439, AG05942.
+- **Waiting for you:** whether to keep, move or remove those eight polygons.
 - **The biggest limit is detail, not error.** Two source codes, `pC` (Precambrian) and `T` ("Tertiary"), cover 38.5% of the map with no subdivision.
 
 
@@ -22,7 +23,7 @@ Written by `notebooks/polygon_audit.py`; rerun it after any change. Anything you
 | Core of Jabal Akhdar too simple | [AG03178](https://kevinalexandr19.github.io/arabian-geology-3d/#8.6/23.251/57.6432), [AG03203](https://kevinalexandr19.github.io/arabian-geology-3d/#9.0/23.2767/57.486), [AG03222](https://kevinalexandr19.github.io/arabian-geology-3d/#9.2/23.2767/57.2936) | 1,799 | Redrawn on 2026-12-29 after the owner's review, approximate | Traced on Sentinel-2 images and relief, so the Jabal Shams summit is now Cretaceous. A larger-scale map would still be better |
 | Uneven sabkha on the Red Sea coast | [AG04197](https://kevinalexandr19.github.io/arabian-geology-3d/#11.7/21.1585/39.1876) | 12 | Redrawn on 2026-12-29 | Follows the closed low ground behind the coast road |
 | Other units with a very broad age (`Pz`, `Q`, `MzPz`, `PzpC`) | 59 | 7,897 | Left as they are | The source gives no finer age |
-| Polygons lying mostly over the sea | 4 | 195 | Left as they are | Mostly small islands; the 1963 coastline and the terrain disagree there |
+| Polygons lying mostly over the sea | 5 | 204 | Left as they are | Mostly small islands; the 1963 coastline and the terrain disagree there |
 
 ## Fixed on 25 December 2026
 

@@ -178,6 +178,8 @@ moved = int(ov.level1_class.fillna("").ne("").sum())
 lf, dc = flags[flags.status == "LEFT"], flags[flags.status == "DECIDE"]
 BROKEN = "**No longer holds: check**"
 drawn = [f for f in json.loads((ROOT / "scripts/polygon_shapes.geojson").read_text())["features"] if f["properties"]["method"] != "neighbour"]
+reviewed = set(pd.read_csv(ROOT / "data/polygon_review_2026-12-29.csv").query("decision == 'change'").pid)
+n_rev = sum(f["properties"]["pid"] in reviewed for f in drawn)
 out = [f"""# Status of the geology polygons
 
 Written by `notebooks/polygon_audit.py`; rerun it after any change. Anything you write after **Your decision:** is kept.
@@ -186,8 +188,9 @@ Written by `notebooks/polygon_audit.py`; rerun it after any change. Anything you
 
 - **The clear mistakes are fixed.** Two classes were renamed and {n(len(ov))} polygons relabelled. {n(moved)} polygon moved to another class.
 - **Your decisions of 25 December are applied.** {n(len(lf.pid.unique()))} polygons with known doubts were left as they are, on purpose.
-- **Your review of 29 December is applied.** {n(len(drawn))} polygons were redrawn from terrain and satellite images (`scripts/polygon_shapes.geojson`); the Oman domes and four reefs are approximate. `area_km2` is the area before redrawing. Removed, because there is only open water: {", ".join(gone.pid)}.
-- {f"**Still open:** {len(blocks)} question(s), about {n(dc.pid.nunique())} polygon(s) ({n(A(t.pid.isin(dc.pid)))} km²)." if blocks else "**Nothing is waiting for you.**"}
+- **Your review of 29 December is applied.** {n(n_rev)} polygons were redrawn from terrain and satellite images (`scripts/polygon_shapes.geojson`); the Oman domes and four reefs are approximate. `area_km2` is the area before redrawing. Removed, because there is only open water: {", ".join(gone.pid)}.
+- **The other misplaced islands were redrawn on 30 December.** {n(len(drawn) - n_rev)} island and reef polygons now follow satellite images (`notebooks/redraw_polygons/islands.py`). Eight more have no island or reef that clearly matches and were left as they are: AG02339, AG02403, AG02865, AG02872, AG04760, AG05010, AG05439, AG05942.
+- {f"**Still open:** {len(blocks)} question(s), about {n(dc.pid.nunique())} polygon(s) ({n(A(t.pid.isin(dc.pid)))} km²)." if blocks else "**Waiting for you:** whether to keep, move or remove those eight polygons."}
 - **The biggest limit is detail, not error.** Two source codes, `pC` (Precambrian) and `T` ("Tertiary"), cover {pct(A(t.GLG.isin(['pC', 'T'])))} of the map with no subdivision.
 
 """]
