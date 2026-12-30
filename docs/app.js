@@ -1660,7 +1660,9 @@ function closePanel() {
 }
 document.getElementById('panel-open').onclick = () => {
   document.body.classList.add('panel-visible');
-  document.getElementById('panel-close').focus({ preventScroll: true });
+  const x = document.getElementById('panel-close');
+  x.focus({ preventScroll: true });
+  if (x.matches(':focus-visible')) panel.scrollTop = 0;   // keyboard: show what has the focus; a tap keeps the scroll position
 };
 document.getElementById('panel-close').onclick = closePanel;
 // Tabbing out of the open sheet folds it away, because it would cover what has the focus. Taps on the map do not.

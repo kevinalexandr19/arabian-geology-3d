@@ -1024,6 +1024,7 @@ def phone_keyboard(phone):
           folded and folded[0]["id"] == "panel-open" and not any(s["where"] == "panel" for s in folded) and not bad_stops(folded),
           stops=[s["id"] for s in folded], bad=bad_stops(folded))
 
+    phone.evaluate("document.getElementById('panel').scrollTop = 300")      # left scrolled down, as after a visit to its last sections
     press(phone, "#panel-open")
     at_rest(phone, "#panel")      # the sheet slides in: measure where the focus is once it is up
     first = focus(phone)
