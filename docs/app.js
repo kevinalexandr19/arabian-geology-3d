@@ -46,10 +46,14 @@ const demSource = () => ({
   attribution: TERRAIN_ATTR,
 });
 
-const isPhone = () => window.matchMedia('(max-width: 700px)').matches;
+// Phone layout: narrow screens, and low ones (a phone held sideways). Same query as in style.css.
+const PHONE = window.matchMedia('(max-width: 700px), (max-height: 500px)');
+const isPhone = () => PHONE.matches;
+const isSideways = () => isPhone() && window.innerWidth > 700;
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Home view: whole peninsula. Phones get a flatter camera and room below for the intro card.
 const HOME_PITCH = () => (isPhone() ? 20 : 45);
-const HOME_PADDING = () => (isPhone() ? { top: 60, bottom: 170, left: 10, right: 10 } : 30);
+const HOME_PADDING = () => (isSideways() ? { top: 15, bottom: 45, left: 20, right: 60 } : isPhone() ? { top: 60, bottom: 170, left: 10, right: 10 } : 30);
 
 const style = {
   version: 8,
@@ -313,7 +317,7 @@ map.addControl({
     b.title = 'Vertical exaggeration of the 3D terrain (set in Display)';
     b.onclick = () => {
       const sec = document.querySelector('details.controls');
-      sec.open = true;
+      openSection(sec);
       document.body.classList.add('panel-visible');
       sec.scrollIntoView({ block: 'nearest' });
       sec.querySelector('summary').focus({ preventScroll: true });
@@ -478,14 +482,19 @@ function buildStats(classes, e) {
 
 // ---- Keyboard focus ----
 // Focus the first of these elements that can take it: a hidden or disabled one, or one in a folded section, refuses.
-// The Legend button (phone, panel folded away) and the map are the last resorts, so the focus is never lost.
+// The buttons that open the panel (phone, panel folded away) and the map are the last resorts, so it is never lost.
+let panelOpener = document.getElementById('panel-open');
 function focusFirst(...els) {
-  for (const el of [...els, document.getElementById('panel-open'), map.getCanvas()]) {
+  for (const el of [...els, panelOpener, map.getCanvas()]) {
     el?.focus();
     if (el && document.activeElement === el) return;
   }
 }
 // True if hiding this element would lose the focus (some browsers have already dropped it to the page by then).
+// Spoken by screen readers, not shown.
+const announce = (t) => { document.getElementById('live').textContent = t; };
+document.getElementById('skip').onclick = () => map.getCanvas().focus();
+map.getCanvas().setAttribute('aria-describedby', 'map-help');
 const holdsFocus = (el) => el.contains(document.activeElement) || document.activeElement === document.body;
 
 // ---- Windows (elevation statistics, about): open from the panel, close on ×, backdrop or Esc ----
@@ -515,15 +524,19 @@ document.querySelectorAll('.win-backdrop').forEach((w) => {
 });
 // The table of values scrolls sideways on phones: a tab stop then, so the arrow keys can scroll it.
 document.querySelector('.stable-wrap').addEventListener('toggle', (e) => {
-  const s = e.target.querySelector('.stable-scroll');
+  const s = e.currentTarget.querySelector('.stable-scroll');
   if (s.scrollWidth > s.clientWidth) s.tabIndex = 0; else s.removeAttribute('tabindex');
 });
+// Phone: the explanations under the window titles start folded, so the figures come first.
+const foldHow = () => document.querySelectorAll('.win-how').forEach((d) => { d.open = !isPhone(); });
+foldHow();
+PHONE.addEventListener('change', foldHow);
 // Esc closes one thing at a time, the topmost first: window, popup, phone panel, profile tool, card.
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   const popupClose = document.querySelector('.maplibregl-popup-close-button');
   if (document.querySelector('.win-backdrop:not([hidden])')) closeWins();
-  else if (popupClose) { popupClose.click(); if (document.activeElement === document.body) focusFirst(); }
+  else if (popupClose) { popupClose.click(); if (document.activeElement === document.body) map.getCanvas().focus(); }
   else if (isPhone() && document.body.classList.contains('panel-visible')) closePanel();
   else if (prof.on && !caption.contains(document.activeElement)) closeProfile();
   else if (!caption.hidden) { stopTour(); hideCaption(); }
@@ -621,6 +634,42 @@ function roadText(p) {
   return `${parts.join(' · ') || '<i>unnamed</i>'} <span style="color:#5d6873">(${esc(p.class)})</span>`;
 }
 
+let lastPopup = null;   // polygon or plate-boundary popup
+
+// Keyboard: with the focus on the map a crosshair marks its centre, and Enter does there what a click does.
+const crosshair = document.createElement('div');
+crosshair.className = 'crosshair';
+map.getCanvas().after(crosshair);
+const centreEvent = () => {
+  const r = map.getCanvas().getBoundingClientRect();
+  return new maplibregl.MapMouseEvent('click', map, new MouseEvent('click', { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
+};
+const onMapByKey = () => map.getCanvas().matches(':focus-visible');
+function pickCentre() {
+  const canvas = map.getCanvas(), before = capOpener, had = lastPopup;
+  capOpener = undefined;
+  map.fire(centreEvent());
+  if (capOpener === null) { focusCaption(canvas); return; }   // a place card opened
+  capOpener = before;
+  if (prof.on) return;
+  if (lastPopup === had) { announce('No mapped geology at the centre of the map.'); return; }
+  const popup = lastPopup, box = popup.getElement().querySelector('.maplibregl-popup-content');
+  box.tabIndex = -1;
+  box.setAttribute('role', 'group');
+  box.setAttribute('aria-label', box.querySelector('h3').textContent);
+  box.focus({ preventScroll: true });
+  popup.once('close', () => { if (document.activeElement === document.body) canvas.focus(); });
+}
+map.getCanvas().addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.repeat) return;
+  e.preventDefault();
+  pickCentre();
+});
+// The readout follows the crosshair.
+const readCentre = () => { if (onMapByKey()) updateReadout(centreEvent().lngLat); };
+map.on('moveend', readCentre);
+map.getCanvas().addEventListener('focus', readCentre);
+
 const PLACE_LAYERS = ['volcs', 'sites'];
 const CITY_LAYERS = ['city-dot-a', 'city-dot-b', 'city-dot-c', 'city-label-a', 'city-label-b', 'city-label-c'];
 const visibleLayers = (ls) => ls.filter((l) => map.getLayer(l) && map.getLayoutProperty(l, 'visibility') !== 'none');
@@ -667,7 +716,7 @@ map.on('click', (e) => {
     (p.contact_adjusted ? `<tr><th>Outline</th><td>${OUTLINE_NOTE[p.contact_adjusted] || OUTLINE_NOTE[1]}</td></tr>` : '') +
     `<tr><th>Source</th><td><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.short)}</a></td></tr>` +
     `</table></details></div>`;
-  const popup = new maplibregl.Popup({ maxWidth: '280px' }).setLngLat(e.lngLat).setHTML(html).addTo(map);
+  const popup = lastPopup = new maplibregl.Popup({ maxWidth: '280px' }).setLngLat(e.lngLat).setHTML(html).addTo(map);
   // The popup grows when the details open: let MapLibre choose its side of the point again.
   popup.getElement().querySelector('details').addEventListener('toggle', () => popup.setLngLat(e.lngLat));
 });
@@ -862,6 +911,7 @@ function showCaption(i) {
   document.getElementById('cap-prev').disabled = i === 0;
   document.getElementById('cap-next').disabled = i === STOPS.length - 1;
   caption.hidden = false;
+  announce(`Tour, stop ${i + 1} of ${STOPS.length}: ${st.title}`);
   document.querySelectorAll('#bookmarks button').forEach((b, j) => markCurrent(b, j === i));
 }
 // Flags are DOM markers: they stand upright on the terrain whatever the pitch.
@@ -929,16 +979,26 @@ function hideCaption() {
 }
 caption.querySelector('.caption-close').onclick = hideCaption;
 
-// Phone: the card covers the top of the map, so places and tour stops are framed in the free part below it.
-const cardBottom = () => caption.getBoundingClientRect().bottom - map.getContainer().getBoundingClientRect().top;
-// Middle of the free part, measured from the middle of the map: half the height of the covered part.
-const belowCard = () => [0, isPhone() ? cardBottom() / 2 : 0];
+// Phone: the card shows its first lines; Details unfolds the photo and the full text, for the next cards too.
+const capMore = document.getElementById('cap-more');
+capMore.onclick = () => {
+  const open = caption.classList.toggle('expanded');
+  capMore.setAttribute('aria-expanded', String(open));
+  caption.scrollTop = 0;
+};
+
+// Phone: the card covers the top of the map (sideways: its left), so places and tour stops are framed in the free part.
+const cardBottom = () => (isSideways() ? 0 : caption.getBoundingClientRect().bottom - map.getContainer().getBoundingClientRect().top);
+const cardRight = () => (isSideways() ? caption.getBoundingClientRect().right : 0);
+// Middle of the free part, measured from the middle of the map: half the size of the covered part.
+const belowCard = () => (isPhone() ? [cardRight() / 2, cardBottom() / 2] : [0, 0]);
 
 // flyTo that ends with the camera centred on the ground at its target. MapLibre 5.6 works out the ground level
 // during a flight but then overwrites it with the level at the start, and leaves its updates off afterwards. From
 // the home view (16x) the camera thus aimed kilometres above the ground, and places ended low or off the screen.
 function flyToGround(options) {
-  map.flyTo({ ...options, essential: true });   // first: it ends a running flight, whose moveend is not ours
+  if (reducedMotion()) map.easeTo({ ...options, duration: 1, essential: true });   // system setting: no flights
+  else map.flyTo({ ...options, essential: true });   // first: it ends a running flight, whose moveend is not ours
   map.transformCameraUpdate = () => ({ elevation: map.transform.elevation });
   map.once('moveend', () => {
     map.transformCameraUpdate = null;
@@ -956,12 +1016,12 @@ function stopCamera(st) {
     const m = st.marks, b = new maplibregl.LngLatBounds(st.camera.center, st.camera.center);
     (m.flags || []).forEach((f) => b.extend([f[2], f[3]]));
     (m.areas || []).forEach((a) => b.extend([a[1], a[2]]));
-    const v = cardBottom() / 2 + 20;
-    const { center, zoom } = map.cameraForBounds(b, { padding: { top: v, bottom: v, left: 80, right: 80 }, bearing: st.camera.bearing, maxZoom: st.camera.zoom });
+    const v = cardBottom() / 2 + 20, h = isSideways() ? cardRight() / 2 + 40 : 80;
+    const { center, zoom } = map.cameraForBounds(b, { padding: { top: v, bottom: v, left: h, right: h }, bearing: st.camera.bearing, maxZoom: st.camera.zoom });
     return { ...st.camera, center, zoom, offset: belowCard() };
   }
   // Desktop: keep the framed area clear of the caption card (top-left, ~460 px wide).
-  const padding = isPhone() ? { top: cardBottom() + 15, bottom: 30, left: 10, right: 10 } : { top: 60, bottom: 40, left: 500, right: 60 };
+  const padding = isPhone() ? { top: cardBottom() + 15, bottom: 30, left: cardRight() + 10, right: isSideways() ? 60 : 10 } : { top: 60, bottom: 40, left: 500, right: 60 };
   const cam = map.cameraForBounds(st.bounds, { padding, bearing: st.bearing || 0 });
   return { ...cam, pitch: st.pitch || 0, bearing: st.bearing || 0 };
 }
@@ -1002,7 +1062,7 @@ function startTour(e) {
   document.getElementById('tour-play').disabled = true;
   document.getElementById('tour-stop').disabled = false;
   document.getElementById('cap-stop').hidden = false;
-  document.querySelector('details.explore').open = true;  // keep Stop/Home in reach in the panel too
+  openSection(document.querySelector('details.explore'));  // keep Stop/Home in reach in the panel too
   document.querySelector('details.tour').open = true;
   tourStep();
   if (e) focusCaption(e.currentTarget);
@@ -1014,7 +1074,8 @@ function goHome() {
   hideCaption();
   clearMarks();
   const cam = map.cameraForBounds(PENINSULA, { padding: HOME_PADDING() });
-  map.flyTo({ ...cam, pitch: HOME_PITCH(), bearing: 0, essential: true });
+  const home = { ...cam, pitch: HOME_PITCH(), bearing: 0, essential: true };
+  if (reducedMotion()) map.easeTo({ ...home, duration: 1 }); else map.flyTo(home);
 }
 
 const bm = document.getElementById('bookmarks');
@@ -1186,7 +1247,7 @@ function showPlace(kind, p, coords) {
     }
   }
   if (bbox) {
-    const padding = isPhone() ? { top: cardBottom() + 15, bottom: 30, left: 20, right: 20 } : { top: 60, bottom: 60, left: 520, right: 80 };
+    const padding = isPhone() ? { top: cardBottom() + 15, bottom: 30, left: cardRight() + 20, right: isSideways() ? 60 : 20 } : { top: 60, bottom: 60, left: 520, right: 80 };
     const fit = map.cameraForBounds([[bbox[0], bbox[1]], [bbox[2], bbox[3]]], { padding, maxZoom: 11 });
     flyToGround({ ...fit, pitch: 45, bearing: 0 });
     return;
@@ -1226,7 +1287,7 @@ getJSON('data/photos.json').then((j) => { tourPhotos = j; if (current >= 0) show
 // ---- Plate boundaries: click for plates and relative velocity ----
 const PLATE_CLS = { spreading: 'Spreading ridge / rift', transform: 'Transform', convergent: 'Convergent (collision or subduction)' };
 function plateTip(p, lngLat) {
-  new maplibregl.Popup({ maxWidth: '260px' }).setLngLat(lngLat).setHTML(
+  lastPopup = new maplibregl.Popup({ maxWidth: '260px' }).setLngLat(lngLat).setHTML(
     `<div class="pop"><h3>${esc(p.name)}</h3><table>` +
     `<tr><th>Type</th><td>${esc(PLATE_CLS[p.cls] || p.cls)}</td></tr>` +
     `<tr><th>Rate</th><td>${esc(p.v_mm)} mm/yr (relative, model)</td></tr></table>` +
@@ -1315,7 +1376,7 @@ const showTilt = () => {
 tiltBtn.onclick = () => {
   stopTour();
   if (orbit.on) stopOrbit();
-  map.easeTo({ pitch: map.getPitch() < 5 ? 60 : 0, duration: 800, essential: true });
+  map.easeTo({ pitch: map.getPitch() < 5 ? 60 : 0, duration: reducedMotion() ? 1 : 800, essential: true });
 };
 map.on('pitchend', showTilt);
 map.on('moveend', showTilt);
@@ -1337,7 +1398,7 @@ class ProfileControl {
     d.innerHTML = '<button type="button" title="Elevation profile" aria-label="Elevation profile" aria-pressed="false">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 19 L8 9 L12 14 L16 6 L22 19 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
       '<span>Profile</span></button>';
-    d.querySelector('button').onclick = () => (prof.on ? closeProfile() : openProfile());
+    d.querySelector('button').onclick = (e) => (prof.on ? closeProfile() : openProfile(e.detail === 0));   // detail 0: pressed by key
     this.el = d;
     return d;
   }
@@ -1383,12 +1444,16 @@ function geologyAt(idx, x, y) {
   return null;
 }
 
+// What to do next, for the way the map is being used.
+const pickHint = (which) => (onMapByKey() ? `Move the map so that the crosshair is on the ${which} point, then press Enter.`
+  : `${matchMedia('(hover: none)').matches ? 'Tap' : 'Click'} the ${which} point on the map.`);
 function setHint(t) {
   const h = document.getElementById('prof-hint');
   h.textContent = t;
   h.hidden = !t;
 }
-function openProfile() {
+// By key the focus goes to the map, where the points are picked at the crosshair; otherwise to the window.
+function openProfile(byKey = false) {
   closeWins();
   stopTour();
   hideIntro();
@@ -1399,8 +1464,10 @@ function openProfile() {
   btn.classList.add('on');
   btn.setAttribute('aria-pressed', 'true');
   if (isPhone()) document.body.classList.remove('panel-visible');
+  prof.byKey = byKey;
+  if (byKey) map.getCanvas().focus(); else profEl.focus({ preventScroll: true });
   resetProfile();
-  profEl.focus({ preventScroll: true });
+  if (byKey) announce(`Elevation profile. ${pickHint('start')}`);
 }
 function resetProfile() {
   prof.pts = [];
@@ -1415,11 +1482,11 @@ function resetProfile() {
   document.getElementById('prof-info').textContent = '';
   const again = document.getElementById('prof-new'), had = document.activeElement === again;
   again.hidden = true;
-  if (had) profEl.focus({ preventScroll: true });
-  setHint('Click the start point on the map.');
+  if (had) { if (prof.byKey) map.getCanvas().focus(); else profEl.focus({ preventScroll: true }); }
+  setHint(pickHint('start'));
 }
 function closeProfile() {
-  const btn = document.querySelector('.profile-ctrl button'), refocus = holdsFocus(profEl);
+  const btn = document.querySelector('.profile-ctrl button'), refocus = holdsFocus(profEl) || onMapByKey();
   resetProfile();
   prof.on = false;
   profEl.hidden = true;
@@ -1445,7 +1512,7 @@ map.on('click', (e) => {
   prof.pts.push(p);
   prof.markers.push(new maplibregl.Marker({ element: endMarker(prof.pts.length === 1 ? 'A' : 'B'), opacityWhenCovered: '1' })
     .setLngLat(p).addTo(map));
-  if (prof.pts.length === 1) { setHint('Now click the end point.'); return; }
+  if (prof.pts.length === 1) { setHint(pickHint('end')); if (onMapByKey()) announce(`Start point set. ${pickHint('end')}`); return; }
   map.getSource('profile').setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: prof.pts } });
   runProfile();
 });
@@ -1453,7 +1520,7 @@ map.on('click', (e) => {
 async function runProfile() {
   const [a, b] = prof.pts;
   const L = haversineKm(a, b);
-  if (L < 0.5) { resetProfile(); setHint('Line too short. Click the start point on the map.'); return; }
+  if (L < 0.5) { resetProfile(); setHint(`Line too short. ${pickHint('start')}`); return; }
   const z = L < 25 ? 12 : L < 60 ? 11 : L < 150 ? 10 : L < 350 ? 9 : L < 800 ? 8 : 7;
   setHint(`Sampling ${PROF_N} points…`);
   document.getElementById('prof-new').hidden = false;
@@ -1470,6 +1537,7 @@ async function runProfile() {
   });
   setHint('');
   drawProfile();
+  announce(`Elevation profile drawn: ${document.getElementById('prof-info').textContent}`);
 }
 
 function niceStep(range, n) {
@@ -1481,7 +1549,7 @@ function drawProfile() {
   const D = prof.data;
   if (!D) return;
   const box = document.getElementById('prof-chart');
-  const W = Math.max(280, box.clientWidth), H = isPhone() ? 150 : 180;
+  const W = Math.max(280, box.clientWidth), H = isSideways() ? 95 : isPhone() ? 130 : 180;
   const m = { l: 46, r: 10, t: 10, b: 24 };
   const pw = W - m.l - m.r, ph = H - m.t - m.b;
   const L = D[D.length - 1].d;
@@ -1506,7 +1574,7 @@ function drawProfile() {
   let grid = '';
   const ys = niceStep(hi - lo, 4);
   for (let v = Math.ceil(lo / ys) * ys; v <= hi; v += ys) {
-    grid += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" class="g"/><text x="${m.l - 5}" y="${Y(v) + 3.5}" text-anchor="end">${fmt(Math.round(v))}</text>`;
+    grid += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" class="g"/><text x="${m.l - 5}" y="${Y(v) + 3.5}" text-anchor="end">${fmt(Math.round(v) || 0)}</text>`;
   }
   const xs = niceStep(L, isPhone() ? 4 : 7);
   for (let v = 0; v <= L + 1e-9; v += xs) {
@@ -1515,7 +1583,7 @@ function drawProfile() {
   }
   const sea = lo < 0 ? `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}" class="sea"/>` : '';
   box.innerHTML =
-    `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" class="prof-svg" role="img" aria-label="Elevation profile chart">` +
+    `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" class="prof-svg" role="slider" tabindex="0" aria-label="Position along the elevation profile" aria-valuemin="0" aria-valuemax="${+L.toFixed(1)}" aria-valuenow="0" aria-valuetext="Arrow keys read the profile">` +
     `${grid}<g class="fill">${fills}</g>${sea}<path d="${line}" class="ln"/>` +
     `<text x="${W - m.r}" y="${H - 6}" text-anchor="end" class="unit">km</text>` +
     `<text x="${m.l - 5}" y="${m.t - 1}" text-anchor="end" class="unit">m</text>` +
@@ -1530,14 +1598,17 @@ function drawProfile() {
     `<span><i style="background:${v.col}"></i>${esc(c)} <b>${Math.round(v.n / D.length * 100)}%</b></span>`).join('');
   // Hover / touch: crosshair on the chart, dot on the map.
   const svg = box.querySelector('svg'), hov = svg.querySelector('.hover');
-  const move = (ev) => {
-    const r = svg.getBoundingClientRect();
-    const d = Math.min(L, Math.max(0, (ev.clientX - r.left - m.l) / pw * L));
-    const p = D[Math.round(d / L * (D.length - 1))];
+  let at = 0;
+  const show = (i) => {
+    at = Math.min(D.length - 1, Math.max(0, i));
+    const p = D[at];
     hov.setAttribute('visibility', 'visible');
     hov.querySelector('line').setAttribute('x1', X(p.d)); hov.querySelector('line').setAttribute('x2', X(p.d));
     hov.querySelector('circle').setAttribute('cx', X(p.d)); hov.querySelector('circle').setAttribute('cy', Y(p.h));
-    setHint(`${fmt(+p.d.toFixed(1))} km · ${fmt(Math.round(p.h))} m · ${p.cls || 'no geology mapped'}${p.gl?.level2_label ? ` (${p.gl.level2_label})` : ''}`);
+    const text = `${fmt(+p.d.toFixed(1))} km · ${fmt(Math.round(p.h))} m · ${p.cls || 'no geology mapped'}${p.gl?.level2_label ? ` (${p.gl.level2_label})` : ''}`;
+    setHint(text);
+    svg.setAttribute('aria-valuenow', p.d.toFixed(1));
+    svg.setAttribute('aria-valuetext', text);
     if (!prof.hover) {
       const el = document.createElement('div');
       el.className = 'prof-hover';
@@ -1546,6 +1617,11 @@ function drawProfile() {
     prof.hover.setLngLat([p.x, p.y]).addTo(map);
   };
   const leave = () => { hov.setAttribute('visibility', 'hidden'); prof.hover?.remove(); setHint(''); };
+  const move = (ev) => show(Math.round((ev.clientX - svg.getBoundingClientRect().left - m.l) / pw * (D.length - 1)));
+  const STEP = { ArrowLeft: -4, ArrowDown: -4, ArrowRight: 4, ArrowUp: 4, PageDown: -40, PageUp: 40, Home: -Infinity, End: Infinity };   // samples of 400
+  svg.addEventListener('keydown', (e) => { if (e.key in STEP) { e.preventDefault(); show(at + STEP[e.key]); } });
+  svg.addEventListener('focus', () => { if (svg.matches(':focus-visible')) show(at); });
+  svg.addEventListener('blur', leave);
   svg.addEventListener('pointermove', move);
   svg.addEventListener('pointerdown', move);
   svg.addEventListener('pointerleave', leave);
@@ -1605,8 +1681,11 @@ function stratSVG() {
   document.querySelectorAll('#legend li').forEach((li) => {
     colour[li.dataset.cls] = li.querySelector('.swatch').style.background;
   });
-  const W = 660, perX = 0, perW = 118, colX = perW + 8, colW = 130, txtX = colX + colW + 18;
-  const hOf = (u) => (u.lith === 'base' ? 62 : Math.max(26, Math.round(u.th * 0.11)));
+  // Phone: narrow bars and one or two short lines per unit, so the text is shown at its real size.
+  const small = isPhone();
+  const W = small ? 348 : 660, perX = 0, perW = small ? 24 : 118, colX = perW + (small ? 4 : 8), colW = small ? 84 : 130, txtX = colX + colW + 18;
+  const hOf = (u) => (u.lith === 'base' ? (small ? 46 : 62) : Math.max(small ? (u.esc ? 46 : 32) : 26, Math.round(u.th * 0.11)));
+  const short = (t) => t.replace(/ \(.*\)$/, '');
   const widthOf = (u) => colW * (u.res === 3 ? 1 : u.res === 2 ? 0.8 : 0.6);
   let y = 8, body = '', per = '';
   for (const g of STRAT) {
@@ -1621,7 +1700,12 @@ function stratSVG() {
         `<path d="${top}" fill="url(#p-${u.lith})" stroke="none"/>`;
       if (u.esc) body += `<text x="${colX + w + 4}" y="${y + 13}" class="esc">▲</text>`;
       const mid = y + h / 2;
-      body += `<text x="${txtX}" y="${mid - (h >= 34 ? 6 : 1)}" class="un">${esc(u.n)}` +
+      if (small) {
+        const t0 = mid - (u.esc ? 10 : 3);
+        body += `<text x="${txtX}" y="${t0}" class="un">${esc(short(u.n))}</text>` +
+          `<text x="${txtX}" y="${t0 + 13}" class="ua">${esc(short(u.age))}${u.th ? ` · ~${fmt(u.th)} m` : ''}</text>` +
+          (u.esc ? `<text x="${txtX}" y="${t0 + 26}" class="ua escn">${esc(u.esc)}</text>` : '');
+      } else body += `<text x="${txtX}" y="${mid - (h >= 34 ? 6 : 1)}" class="un">${esc(u.n)}` +
         (u.th ? ` <tspan class="th">~${fmt(u.th)} m</tspan>` : '') + `</text>` +
         `<text x="${txtX}" y="${mid + (h >= 34 ? 8 : 11)}" class="ua">${esc(u.age)}${u.esc ? ` · <tspan class="escn">${esc(u.esc)}</tspan>` : ''}</text>` +
         (h >= 48 ? `<text x="${txtX}" y="${mid + 21}" class="un2">${esc(u.note)}</text>` : '');
@@ -1629,7 +1713,11 @@ function stratSVG() {
       y += h;
     }
     const lines = g.period.includes('–') && y - y0 >= 40 ? g.period.replace('–', '–\n').split('\n') : [g.period];
-    per += `<rect x="${perX}" y="${y0}" width="${perW}" height="${y - y0}" fill="${c}" stroke="rgba(0,0,0,.45)"/>` +
+    const px = perX + perW / 2, py = (y0 + y) / 2;
+    if (small) {
+      per += `<rect x="${perX}" y="${y0}" width="${perW}" height="${y - y0}" fill="${c}" stroke="rgba(0,0,0,.45)"/>` +
+        (y - y0 >= 90 ? `<text transform="translate(${px + 4} ${py}) rotate(-90)" text-anchor="middle" class="per${DARK_FILL.has(g.cls) ? ' on-dark' : ''}">${esc(g.period)}</text>` : '');
+    } else per += `<rect x="${perX}" y="${y0}" width="${perW}" height="${y - y0}" fill="${c}" stroke="rgba(0,0,0,.45)"/>` +
       `<text x="${perX + perW / 2}" y="${(y0 + y) / 2 + 4 - (lines.length - 1) * 6}" text-anchor="middle" class="per${DARK_FILL.has(g.cls) ? ' on-dark' : ''}">` +
       lines.map((t, k) => `<tspan x="${perX + perW / 2}" dy="${k ? 12 : 0}">${esc(t)}</tspan>`).join('') + `</text>`;
   }
@@ -1648,22 +1736,42 @@ function stratSVG() {
 }
 document.querySelector('[data-open="strat-win"]').addEventListener('click', () => {
   const box = document.getElementById('strat-col');
-  if (!box.innerHTML) box.innerHTML = stratSVG();
+  box.innerHTML = stratSVG();   // drawn for the current screen width
 });
 
 // ---- Phone panel toggle ----
+// Phone: one section open at a time, so every heading stays within a short scroll.
 const panel = document.getElementById('panel');
+const sections = [...document.querySelectorAll('.sec')];
+function openSection(sec) {
+  if (isPhone()) sections.forEach((s) => { if (s !== sec) s.open = false; });
+  sec.open = true;
+}
+sections.forEach((s) => s.querySelector('summary').addEventListener('click', () => {
+  if (!isPhone() || s.open) return;   // about to close
+  openSection(s);
+  s.open = false;                     // the click itself opens it
+  requestAnimationFrame(() => s.scrollIntoView({ block: 'nearest' }));
+}));
+if (isPhone()) openSection(document.querySelector('details.geology'));
 function closePanel() {
   const refocus = holdsFocus(panel);
   document.body.classList.remove('panel-visible');
-  if (refocus) document.getElementById('panel-open').focus();
+  if (refocus) panelOpener.focus();
 }
-document.getElementById('panel-open').onclick = () => {
-  document.body.classList.add('panel-visible');
-  const x = document.getElementById('panel-close');
-  x.focus({ preventScroll: true });
-  if (x.matches(':focus-visible')) panel.scrollTop = 0;   // keyboard: show what has the focus; a tap keeps the scroll position
-};
+for (const [id, section] of [['panel-open', 'geology'], ['explore-open', 'explore']]) {
+  const b = document.getElementById(id);
+  b.onclick = () => {
+    panelOpener = b;
+    openSection(document.querySelector(`details.${section}`));
+    document.body.classList.add('panel-visible');
+    const sum = document.querySelector(`details.${section} > summary`);
+    panel.scrollTop = 0;
+    if (section === 'geology') { document.getElementById('panel-close').focus({ preventScroll: true }); return; }
+    sum.scrollIntoView({ block: 'start' });
+    sum.focus({ preventScroll: true });
+  };
+}
 document.getElementById('panel-close').onclick = closePanel;
 // Tabbing out of the open sheet folds it away, because it would cover what has the focus. Taps on the map do not.
 document.addEventListener('focusin', (e) => {

@@ -28,14 +28,14 @@ Arabia 3D is an interactive 3D map of the generalized bedrock geology of the Ara
 ## How to use it
 
 - **Move:** drag to pan, scroll or pinch to zoom. **Tilt and rotate:** right-drag on desktop, two-finger drag on a phone, or use the **2D / 3D** and **Orbit** buttons under the zoom controls. Any drag or zoom stops the orbit.
-- **Tour:** press **Take the tour** on the intro card, or open **Explore → Tour** in the side panel and pick a stop. Each stop shows a landscape photo with its caption; **◀ Prev / Next ▶** in the caption move one stop at a time. Any drag or zoom stops the automatic tour; **Home** returns to the whole peninsula.
-- **Legend:** switch classes on and off, or use **All on / All off**. On a phone, the **Legend** button opens the panel.
+- **Tour:** press **Take the tour** on the intro card, or open **Explore → Tour** in the side panel and pick a stop. Each stop shows a landscape photo with its caption (on a phone, tap **Details** for the photo and the full text); **◀ Prev / Next ▶** in the caption move one stop at a time. Any drag or zoom stops the automatic tour; **Home** returns to the whole peninsula.
+- **Legend:** switch classes on and off, or use **All on / All off**. On a phone, the **Legend** and **Explore** buttons open the panel.
 - **Display:** vertical exaggeration (**Auto** follows the zoom; moving the slider sets a fixed factor), relief shading, light direction and geology opacity. Turn the light to bring out escarpments that face another way; lower the opacity to read the shading through the colours. The chip beside the scale bar shows the exaggeration in force and opens this section.
 - **Elevation statistics** and **Stratigraphic column:** the two icon buttons at the top of the side panel open these windows.
 - **Explore:** pick a tour stop, geoheritage site, geopark, capital or volcano to fly there.
 - **Profile:** the button under the zoom controls; click a start and an end point. **↺ New line** starts again, **×** or Esc closes the tool.
 - **Overlays:** switch the sites, volcanoes, plate boundaries and sea-floor shading on or off.
-- **Keyboard:** Tab moves through the panel, the map and its buttons; Enter or Space presses. With the focus on the map, the arrow keys pan, **+ / −** zoom and Shift + arrows rotate and tilt. Esc closes the open window or card.
+- **Keyboard:** Tab moves through the panel, the map and its buttons; Enter or Space presses. With the focus on the map, the arrow keys pan, **+ / −** zoom and Shift + arrows rotate and tilt, and Enter shows what is at the crosshair in the centre (with the profile tool open, it sets the start and end points). Esc closes the open window or card. The full list is under **Keyboard shortcuts** in the side panel.
 - **About the project:** opens a window with the author, links, data credits and the date of the last update.
 
 The map is a generalized 1:2,000,000-scale compilation for teaching and outreach. It is not for site-specific use.

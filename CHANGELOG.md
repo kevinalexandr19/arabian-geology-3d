@@ -4,15 +4,32 @@ Versions follow [semantic versioning](https://semver.org/): major for a change i
 
 ## [Unreleased]
 
-The viewer can be used with the keyboard alone, except for picking points on the map (polygon popups and the elevation profile).
+The viewer can be used with the keyboard alone, and on phones the map keeps most of the screen.
 
-- Cards (tour stops, geosites, capitals, volcanoes) and the profile window take the focus when opened from a button. Esc closes them and returns the focus to that button; on a phone, where that button is in the folded panel, to the Legend button.
+Keyboard and screen readers:
+
+- With the focus on the map, a crosshair marks its centre and Enter shows what is there: a polygon popup, a place card or a plate boundary. With the profile tool open, Enter sets the start and end points, and the arrow keys read the finished chart.
+- "Skip to the map" is the first tab stop, and a Keyboard shortcuts window lists the keys.
+- Tour stops and profile results are announced to screen readers.
+- With the system's "reduce motion" setting, the camera jumps to a place instead of flying. Orbit still turns, because it only starts on request.
+
+- Cards (tour stops, geosites, capitals, volcanoes) take the focus when opened from a button. Esc closes them and returns the focus to that button; on a phone, where that button is in the folded panel, to the button that opened the panel.
 - Tab stays inside an open window (elevation statistics, stratigraphic column, about). The profile window does not hold the focus.
 - Esc closes one thing at a time, the topmost first.
 - On a phone, the folded side panel no longer takes the focus.
 - The focus is no longer lost when a pressed button disappears or is disabled (Take the tour, Stop, Prev / Next at the ends, Home, New line, ×).
 - One visible focus ring for every control. The Profile button and the open list entry report their state to screen readers, and the 2D / 3D button names the view it switches to.
-- `notebooks/ui_check.py` checks all this at desktop and phone width.
+
+Phones:
+
+- Cards show the title, two lines and the buttons; **Details** unfolds the photo and the full text. They take 13–17% of the screen instead of 28–42%.
+- The panel takes half the screen instead of 62%, keeps its × in view and opens one section at a time. A second button, **Explore**, opens it at the tour and the places.
+- Windows take 72% of the screen instead of 91–93%, with the map visible above. Their explanations are folded under "How to read this", and the × stays in reach while scrolling (on desktop too).
+- The stratigraphic column is redrawn for narrow screens, at a readable text size.
+- A phone held sideways gets the phone layout, with the panel and cards on the left. Before, cards ran off the screen and covered the map buttons.
+- Larger map buttons and close buttons.
+
+`notebooks/ui_check.py` checks all this, including the share of the screen, at two upright phone sizes and sideways.
 
 ## [1.2.1] — 2026-12-30
 
