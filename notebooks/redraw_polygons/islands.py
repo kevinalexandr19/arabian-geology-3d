@@ -5,7 +5,7 @@ Islands are the WorldCover land bodies picked by the seed points; reefs with no 
 shallow water in Sentinel-2. Each polygon keeps to itself, so no neighbour changes. Then run
 scripts/02_geology.py --shapes-only.
 
-Not redrawn, because no island or reef matches them clearly: see UNMATCHED."""
+No island or reef clearly matches the polygons in UNMATCHED; the owner had them removed (EXCLUDE in polygon_overrides.csv)."""
 from build_tools import *
 
 UNMATCHED = 'AG02339 AG02403 AG02865 AG02872 AG04760 AG05010 AG05439 AG05942'.split()
