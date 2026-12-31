@@ -110,6 +110,16 @@ def still(page):
     page.wait_for_timeout(500)
 
 
+# A wheel notch just before the end of an orbit leg. MapLibre takes 40 ms to recognise the wheel and then waits for a
+# frame; the next leg starts in between, as the moveend handler would start it. Blocking the page makes both timers
+# due together, so that no frame gets between them.
+WHEEL_AT_LEG_END = """([x, y]) => new Promise((done) => {
+  const zoom = map.getZoom();
+  map.getCanvas().dispatchEvent(new WheelEvent('wheel', { deltaY: -120, clientX: x, clientY: y, bubbles: true, cancelable: true }));
+  setTimeout(() => { if (orbit.on) orbitLeg(false); done(zoom); }, 40);
+  for (const t = performance.now(); performance.now() - t < 80;);
+})"""
+
 # Bearing change in degrees per second over at least `ms`, sampled on the map's own move events (0 if it does not
 # move). Two things distort it when a frame takes seconds (no GPU), and are kept out:
 # - the recorder goes first in the listener list, because the listeners before it (markers reading the depth
@@ -333,6 +343,15 @@ with sync_playwright() as p:
     orbit_stopped(page)
     rate = turn_rate(page, 1200)
     check("a wheel zoom stops the orbit", not page.evaluate(is_on) and near(rate, 0, 0.01), deg_per_s=round(rate, 3))
+
+    orbit.click()
+    page.wait_for_timeout(1500)
+    before = page.evaluate(WHEEL_AT_LEG_END, [px, py])
+    page.wait_for_timeout(1000)
+    orbit_stopped(page)
+    after = page.evaluate("map.getZoom()")
+    check("a wheel zoom at the end of an orbit leg is not lost", not page.evaluate(is_on) and after > before + 0.01,
+          zoom=[round(before, 2), round(after, 2)])
 
     orbit.click()
     page.wait_for_timeout(1200)
