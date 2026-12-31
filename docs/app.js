@@ -1317,7 +1317,7 @@ document.querySelectorAll('.toggles input[data-layer]').forEach((cb) => {
 // Orbit turns the camera slowly around the map centre: motion parallax is the strongest cue for relief.
 // It runs as chained linear easeTo legs and stops on any other camera movement (gesture, tour stop, Home).
 const ORBIT_DEG_S = 6;   // one turn per minute
-const orbit = { on: false, self: false, until: 0 };
+const orbit = { on: false, self: false, until: 0, done: false };   // done: the leg ran to its end
 class ViewControl {
   onAdd() {
     const d = document.createElement('div');
@@ -1342,7 +1342,8 @@ function orbitLeg(first) {
   const deg = tilt ? 6 : 120, ms = deg / ORBIT_DEG_S * 1000;
   orbit.until = performance.now() + ms;
   orbit.self = true;
-  map.easeTo({ bearing: map.getBearing() + deg, ...(tilt ? { pitch: 55 } : {}), duration: ms, easing: (t) => t, essential: true });
+  orbit.done = false;
+  map.easeTo({ bearing: map.getBearing() + deg, ...(tilt ? { pitch: 55 } : {}), duration: ms, easing: (t) => { orbit.done = t >= 1; return t; }, essential: true });
   orbit.self = false;
 }
 function setOrbit(on) {
@@ -1361,10 +1362,13 @@ function stopOrbit() {
   map.stop();
 }
 orbitBtn.onclick = () => (orbit.on ? stopOrbit() : startOrbit());
+// Starting a leg makes MapLibre drop a gesture that still waits for its frame, so a wheel zoom at the end of a leg
+// was lost and the orbit went on. The wheel stops the orbit itself, before MapLibre sees it (capture).
+map.getCanvasContainer().addEventListener('wheel', stopOrbit, { passive: true, capture: true });
 map.on('movestart', () => { if (orbit.on && !orbit.self) setOrbit(false); });   // another movement took over
 map.on('moveend', () => {
   if (!orbit.on || orbit.self) return;   // orbit.self: our own easeTo ending the animation it replaces
-  if (performance.now() < orbit.until - 80) { setOrbit(false); return; }   // the leg was interrupted
+  if (!orbit.done) { setOrbit(false); return; }   // the leg was interrupted
   orbitLeg(false);
 });
 

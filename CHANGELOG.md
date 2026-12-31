@@ -29,6 +29,10 @@ Phones:
 - A phone held sideways gets the phone layout, with the panel and cards on the left. Before, cards ran off the screen and covered the map buttons.
 - Larger map buttons and close buttons.
 
+Fixed:
+
+- A wheel zoom just as one orbit leg passed into the next was lost and the orbit went on, mostly on slow machines. The wheel now always stops the orbit.
+
 `notebooks/ui_check.py` checks all this, including the share of the screen, at two upright phone sizes and sideways.
 
 ## [1.2.1] — 2026-12-30
