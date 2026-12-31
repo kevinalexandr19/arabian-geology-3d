@@ -60,6 +60,7 @@ body { display: flex; }
 }
 .panel-head { position: relative; margin-bottom: 10px; }
 .panel h1 { font-size: 18px; margin: 0; }
+.panel-head h1 { padding-inline-end: 80px; }   /* room for the language button: Arabic fonts differ in width, so a long title wraps */
 .subtitle { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 .panel h2 {
   font-size: 12px; text-transform: uppercase; letter-spacing: .05em;
