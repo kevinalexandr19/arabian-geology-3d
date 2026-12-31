@@ -7,7 +7,7 @@ const AR_TERMS = {
   'Paleozoic': 'حقب الحياة القديمة',
   'Triassic': 'الترياسي',
   'Jurassic': 'الجوراسي',
-  'Cretaceous': 'الكريتاسي',
+  'Cretaceous': 'الطباشيري',
   'Paleogene-Neogene sedimentary': 'رسوبيات الباليوجين–النيوجين',
   'Cenozoic igneous rocks': 'الصخور النارية لحقب الحياة الحديثة',
   'Neogene-Quaternary surficial deposits': 'الرواسب السطحية للنيوجين–الرباعي',
@@ -16,14 +16,14 @@ const AR_TERMS = {
   'Cambrian-Ordovician': 'الكمبري–الأوردوفيشي',
   'Carboniferous-Permian': 'الكربوني–البرمي',
   'Cenozoic intrusives': 'متداخلات نارية من حقب الحياة الحديثة',
-  'Cretaceous-Paleogene': 'الكريتاسي–الباليوجين',
-  'Devonian and Cretaceous sandstone': 'حجر رملي ديفوني وكريتاسي',
+  'Cretaceous-Paleogene': 'الطباشيري–الباليوجين',
+  'Devonian and Cretaceous sandstone': 'حجر رملي ديفوني وطباشيري',
   'Eolian sand': 'رمال ريحية',
   'Harrats (Oligocene-Quaternary)': 'الحرات (الأوليجوسين–الرباعي)',
   'Harrats (Oligocene–Quaternary)': 'الحرات (الأوليجوسين–الرباعي)',
   'Harrats (Quaternary)': 'الحرات (الرباعي)',
   'Hormuz salt dome': 'قبة ملح هرمز',
-  'Jurassic-Cretaceous': 'الجوراسي–الكريتاسي',
+  'Jurassic-Cretaceous': 'الجوراسي–الطباشيري',
   'Masirah ophiolite': 'أفيوليت مصيرة',
   'Neogene-Quaternary gravels': 'حصى النيوجين–الرباعي',
   'Ordovician-Devonian': 'الأوردوفيشي–الديفوني',
@@ -33,8 +33,8 @@ const AR_TERMS = {
   'Reef limestone': 'حجر جيري شعابي',
   'Sabkha': 'سبخة',
   'Triassic-Jurassic': 'الترياسي–الجوراسي',
-  'Yemen traps (Oligocene-Miocene)': 'مصاطب اليمن البازلتية (الأوليجوسين–الميوسين)',
-  'Yemen traps': 'مصاطب اليمن البازلتية',
+  'Yemen traps (Oligocene-Miocene)': 'بركانيات اليمن (الأوليجوسين–الميوسين)',
+  'Yemen traps': 'بركانيات اليمن',
 
   'Sandstone': 'حجر رملي',
   'Limestone / dolomite': 'حجر جيري / دولوميت',
@@ -59,7 +59,7 @@ const AR_TERMS = {
   "Rub' al Khali": 'الربع الخالي',
   'Highway 10: the straight road': 'الطريق 10: الطريق المستقيم',
   'Hajar Mountains': 'جبال الحجر',
-  'Yemen highlands and traps': 'مرتفعات اليمن ومصاطبها البازلتية',
+  'Yemen highlands and traps': 'مرتفعات اليمن وبركانياتها',
   'Dhofar': 'ظفار',
   'UAE coastal sabkhas and Musandam': 'سبخات ساحل الإمارات ومسندم',
 
@@ -92,7 +92,7 @@ const AR_TERMS = {
 
   // Geoheritage sites and geoparks
   'Al Wahbah crater': 'فوهة الوعبة',
-  'Wabar impact craters': 'فوهات وبار النيزكية',
+  'Wabar impact craters': 'فوهات الوبر النيزكية',
   'North Riyadh UNESCO Global Geopark: Edge of the World': 'جيوبارك شمال الرياض العالمي لليونسكو: حافة العالم',
   "Salma UNESCO Global Geopark (Ha'il)": 'جيوبارك سلمى العالمي لليونسكو (حائل)',
   'Jabal Qidr (Harrat Khaybar)': 'جبل القدر (حرة خيبر)',
@@ -114,7 +114,7 @@ const AR_TERMS = {
   'Wadi Hadramawt': 'وادي حضرموت',
 
   // Holocene volcanoes
-  'Harrat Ithnayn': 'حرة إثنين',
+  'Harrat Ithnayn': 'حرة اثنين',
   'Harrat Lunayyir': 'حرة لونير',
   'Harrat Kishb': 'حرة كشب',
   'Harrat al Birk': 'حرة البرك',
@@ -186,9 +186,9 @@ const AR_UI = {
     'المصدر: برنامج البراكين العالمي التابع لمؤسسة سميثسونيان. تقع كل نقطة في وسط حقل الحمم المرسوم على الخريطة، ويُحدَّد الحقل بالأحمر عند فتحها.',
   'Click a name (or a point on the map) to fly there.': 'انقر اسمًا (أو نقطة على الخريطة) للانتقال إليه.',
   'Display': 'العرض',
-  'Vertical exaggeration': 'التضخيم الرأسي',
+  'Vertical exaggeration': 'المبالغة الرأسية',
   'auto': 'تلقائي',
-  'Auto: more exaggeration when zoomed out': 'تلقائي: يزداد التضخيم عند التصغير',
+  'Auto: more exaggeration when zoomed out': 'تلقائي: تزداد المبالغة عند التصغير',
   'Relief shading': 'تظليل التضاريس',
   'Light': 'الإضاءة',
   'from north': 'من الشمال',
@@ -201,7 +201,7 @@ const AR_UI = {
   'from north-west': 'من الشمال الغربي',
   'Geology opacity': 'عتامة طبقة الجيولوجيا',
   'Relief is small next to regional distances, so Auto raises the vertical exaggeration as you zoom out: 16× for the whole peninsula, 1.5× close in. The factor in force is shown beside the scale bar. Turn the light to bring out escarpments that face another way.':
-    'التضاريس صغيرة مقارنةً بالمسافات الإقليمية، لذلك يزيد الوضع التلقائي التضخيم الرأسي كلما صغّرت الخريطة: 16 ضعفًا لشبه الجزيرة كاملة، و1.5 ضعف عند التقريب. تظهر القيمة المستخدمة بجانب مقياس الرسم. غيّر اتجاه الإضاءة لإبراز الجروف المواجهة لاتجاهات أخرى.',
+    'التضاريس صغيرة مقارنةً بالمسافات الإقليمية، لذلك يزيد الوضع التلقائي المبالغة الرأسية كلما صغّرت الخريطة: 16 ضعفًا لشبه الجزيرة كاملة، و1.5 ضعف عند التقريب. تظهر القيمة المستخدمة بجانب مقياس الرسم. غيّر اتجاه الإضاءة لإبراز الجروف المواجهة لاتجاهات أخرى.',
   'Overlays': 'الطبقات الإضافية',
   'Motorway': 'طريق سريع',
   'Trunk': 'طريق رئيسي',
@@ -214,7 +214,7 @@ const AR_UI = {
   'Geoheritage sites': 'مواقع التراث الجيولوجي',
   'Plate boundaries': 'حدود الصفائح',
   'Sea-floor depth': 'عمق قاع البحر',
-  'Spreading / rift': 'تباعد / خسف',
+  'Spreading / rift': 'تباعد / أخدود',
   'Transform': 'تحويلي',
   'Convergent': 'تقاربي',
   '5,000 m': '5,000 م',
@@ -293,7 +293,7 @@ const AR_UI = {
   'Volcanoes': 'البراكين',
   'Plates': 'الصفائح',
   'Photos': 'الصور',
-  'Stratigraphy': 'الطبقات',
+  'Stratigraphy': 'التتابع الطبقي',
   'Cities': 'المدن',
   'Map library': 'مكتبة الخرائط',
   'Generalized 1:2,000,000-scale map for teaching and outreach; not for site-specific use.': 'خريطة معمّمة بمقياس 1:2,000,000 للتعليم والتوعية، وليست للاستخدام في دراسة مواقع محددة.',
@@ -303,8 +303,8 @@ const AR_UI = {
   // Texts written by app.js
   'm': 'م',
   'km': 'كم',
-  'Vertical exaggeration of the 3D terrain (set in Display)': 'التضخيم الرأسي للتضاريس ثلاثية الأبعاد (يُضبط من قسم العرض)',
-  'Vertical {x}': 'التضخيم الرأسي {x}',
+  'Vertical exaggeration of the 3D terrain (set in Display)': 'المبالغة الرأسية للتضاريس ثلاثية الأبعاد (تُضبط من قسم العرض)',
+  'Vertical {x}': 'المبالغة الرأسية {x}',
   'min {min} · p10 {p10} · median {median} · p90 {p90} · max {max} m': 'الأدنى {min} · المئين 10: {p10} · الوسيط {median} · المئين 90: {p90} · الأعلى {max} م',
   'unnamed': 'بلا اسم',
   'No mapped geology at the centre of the map.': 'لا توجد جيولوجيا مرسومة في وسط الخريطة.',
@@ -340,7 +340,7 @@ const AR_UI = {
   'UNESCO {y}': 'اليونسكو {y}',
   'Type': 'النوع',
   'Rate': 'المعدل',
-  'Spreading ridge / rift': 'حيد تباعد / خسف',
+  'Spreading ridge / rift': 'حيد تباعد / أخدود',
   'Convergent (collision or subduction)': 'تقاربي (تصادم أو اندساس)',
   '{v} mm/yr (relative, model)': '{v} مم/سنة (نسبي، من النموذج)',
   'Tilt the view (3D) or look straight down (2D)': 'إمالة المنظور (3D) أو النظر عموديًا من الأعلى (2D)',
@@ -361,7 +361,7 @@ const AR_UI = {
   'Elevation profile drawn': 'رُسم المقطع الطبوغرافي',
   'Position along the elevation profile': 'الموضع على المقطع الطبوغرافي',
   'Arrow keys read the profile': 'استخدم مفاتيح الأسهم لقراءة المقطع',
-  '{km} km · {lo} to {hi} m · vertical exaggeration ≈ {ve}': '{km} كم · من {lo} إلى {hi} م · التضخيم الرأسي ≈ {ve}',
+  '{km} km · {lo} to {hi} m · vertical exaggeration ≈ {ve}': '{km} كم · من {lo} إلى {hi} م · المبالغة الرأسية ≈ {ve}',
   'Sea': 'البحر',
   'no geology mapped': 'لا توجد جيولوجيا مرسومة',
 
@@ -379,13 +379,13 @@ const AR_UI = {
 const AR_CONTENT = {
   // Tour captions
   'The Arabian Shield is the exposed Neoproterozoic basement of the Arabian Plate: island arcs, ophiolite belts and granites accreted during the East African Orogeny and stabilized by about 550 Ma, now cropping out over some 500,000 km² along the Red Sea. It is a block tilted to the east, highest on the uplifted rift shoulder of the Hijaz and Asir (2,000–3,000 m) and descending eastward to a few hundred metres, where it passes beneath the sedimentary cover.':
-    'الدرع العربي هو صخور القاعدة المنكشفة للصفيحة العربية من دهر الطلائع الحديثة: أقواس جزر وأحزمة أفيوليت وجرانيت تلاحمت خلال تجبّل شرق أفريقيا واستقرت قبل نحو 550 مليون سنة، وتنكشف اليوم على مساحة تقارب 500,000 كم² على امتداد البحر الأحمر. وهو كتلة مائلة نحو الشرق، أعلاها على كتف الخسف المرفوع في الحجاز وعسير (2,000–3,000 م)، ثم تنحدر شرقًا إلى بضع مئات من الأمتار حيث تختفي تحت الغطاء الرسوبي.',
+    'الدرع العربي هو صخور القاعدة المنكشفة للصفيحة العربية من حقب الطلائع الحديثة: أقواس جزر وأحزمة أفيوليت وجرانيت تلاحمت خلال تجبّل شرق أفريقيا واستقرت قبل نحو 550 مليون سنة، وتنكشف اليوم على مساحة تقارب 500,000 كم² على امتداد البحر الأحمر. وهو كتلة مائلة نحو الشرق، أعلاها على كتف الأخدود المرفوع في الحجاز وعسير (2,000–3,000 م)، ثم تنحدر شرقًا إلى بضع مئات من الأمتار حيث تختفي تحت الغطاء الرسوبي.',
   'The Arabian Shield is Neoproterozoic crystalline basement (island-arc volcanics, metasediments and granites accreted c. 870–550 Ma), exposed where the Red Sea rift flank was uplifted. The Asir highlands reach nearly 3,000 m and fall in a steep west-facing escarpment to the Tihamah coastal plain, while the Shield surface slopes gently east beneath the sedimentary cover.':
-    'الدرع العربي صخور قاعدة متبلورة من دهر الطلائع الحديثة (بركانيات أقواس جزر ورسوبيات متحولة وجرانيت تلاحمت قبل نحو 870–550 مليون سنة)، انكشفت حيث ارتفع جناح خسف البحر الأحمر. تبلغ مرتفعات عسير قرابة 3,000 م، وتهبط في جرف شديد الانحدار يواجه الغرب إلى سهل تهامة الساحلي، بينما ينحدر سطح الدرع برفق نحو الشرق تحت الغطاء الرسوبي.',
+    'الدرع العربي صخور قاعدة متبلورة من حقب الطلائع الحديثة (بركانيات أقواس جزر ورسوبيات متحولة وجرانيت تلاحمت قبل نحو 870–550 مليون سنة)، انكشفت حيث ارتفع جانب أخدود البحر الأحمر. تبلغ مرتفعات عسير قرابة 3,000 م، وتهبط في جرف شديد الانحدار يواجه الغرب إلى سهل تهامة الساحلي، بينما ينحدر سطح الدرع برفق نحو الشرق تحت الغطاء الرسوبي.',
   'Harrat Rahat and Harrat Khaybar are Cenozoic alkali-basalt lava fields erupted through the Shield along north–south vent alignments; the youngest Rahat flow, south-east of Madinah, erupted in AD 1256. They form broad dark lava plateaux at about 1,000–2,000 m, studded with scoria cones and domes and standing above the eroded basement around them.':
     'حرة رهط وحرة خيبر حقلا حمم من البازلت القلوي من حقب الحياة الحديثة، ثارا عبر الدرع على امتداد صفوف من الفوهات تتجه من الشمال إلى الجنوب؛ وأحدث تدفقات رهط، جنوب شرق المدينة المنورة، ثار عام 1256 للميلاد. وتكوّن الحرتان هضابًا واسعة داكنة من الحمم على ارتفاع نحو 1,000–2,000 م، تنتشر فيها المخاريط البركانية والقباب، وتعلو صخور القاعدة المتآكلة من حولها.',
   'The Arabian Platform is the Phanerozoic sedimentary cover that laps onto the Shield: Paleozoic to Neogene sandstones, shales and carbonates thickening to about 10 km toward the Gulf, host to the giant oil and gas fields of the region. The layers dip gently east and north-east, so successively younger units crop out eastward in a belt of west-facing cuestas while the land surface falls from about 1,000 m to sea level at the Gulf.':
-    'الرصيف العربي هو الغطاء الرسوبي من دهر الحياة الظاهرة الذي يمتد فوق حافة الدرع: أحجار رملية وطفل صفحي وكربونات من حقب الحياة القديمة إلى النيوجين، يزداد سمكها إلى نحو 10 كم باتجاه الخليج، وتضم حقول النفط والغاز العملاقة في المنطقة. تميل الطبقات برفق نحو الشرق والشمال الشرقي، فتنكشف وحدات أحدث فأحدث باتجاه الشرق في حزام من الكويستات المواجهة للغرب، بينما ينخفض سطح الأرض من نحو 1,000 م إلى مستوى سطح البحر عند الخليج.',
+    'الرصيف العربي (ويُسمى أيضًا الرف العربي) هو الغطاء الرسوبي من دهر الحياة الظاهرة الذي يمتد فوق حافة الدرع: أحجار رملية وطفل صفحي وكربونات من حقب الحياة القديمة إلى النيوجين، يزداد سمكها إلى نحو 10 كم باتجاه الخليج، وتضم حقول النفط والغاز العملاقة في المنطقة. تميل الطبقات برفق نحو الشرق والشمال الشرقي، فتنكشف وحدات أحدث فأحدث باتجاه الشرق في حزام من الكويستات المواجهة للغرب، بينما ينخفض سطح الأرض من نحو 1,000 م إلى مستوى سطح البحر عند الخليج.',
   'The Tuwaiq escarpment is held up by resistant Middle–Upper Jurassic limestones (Tuwaiq Mountain and Jubaila formations) that dip gently east off the Shield. It is the largest of the central Arabian cuestas: a west-facing cliff several hundred metres high that arcs for about 1,000 km past Riyadh.':
     'يقوم جرف طويق على أحجار جيرية مقاومة من الجوراسي الأوسط–العلوي (متكونا جبل طويق والجبيلة) تميل برفق نحو الشرق بعيدًا عن الدرع. وهو أكبر كويستات وسط الجزيرة العربية: جرف يواجه الغرب بارتفاع عدة مئات من الأمتار، ويمتد في قوس طوله نحو 1,000 كم مارًّا بالرياض.',
   'The Rub\' al Khali is the largest continuous sand sea on Earth: Quaternary eolian sand with interdune sabkhas over a thick Cenozoic basin fill. Its relief is made of dunes, not bedrock, with linear and star mega-dunes up to about 250 m high on a floor that falls from about 800 m in the south-west to near sea level in the north-east.':
@@ -393,36 +393,36 @@ const AR_CONTENT = {
   'Between Haradh and Al Batha, Highway 10 runs about 240 km without a bend or an appreciable gradient, recognized by Guinness World Records as the longest straight road in the world. It crosses the northern margin of the Rub\' al Khali, where Quaternary eolian sand and gravel plains (about nine-tenths of the straight section on this map) blanket flat-lying Paleogene–Neogene strata, so there is no relief to steer around.':
     'بين حرض والبطحاء يمتد الطريق 10 نحو 240 كم بلا منعطف ولا انحدار يُذكر، وتعترف به موسوعة غينيس للأرقام القياسية أطول طريق مستقيم في العالم. ويعبر الطريق الحافة الشمالية للربع الخالي، حيث تغطي الرمال الريحية والسهول الحصوية من العصر الرباعي (نحو تسعة أعشار الجزء المستقيم على هذه الخريطة) طبقات أفقية من الباليوجين–النيوجين، فلا توجد تضاريس يلتف حولها.',
   'The Hajar Mountains expose the Semail ophiolite and Hawasina deep-water sediments thrust onto the Arabian margin in the Late Cretaceous (both kept within the Cretaceous class here), with the underlying Paleozoic–Mesozoic shelf succession exposed in the Jabal Akhdar and Saih Hatat windows. Neogene uplift raised the Jabal Akhdar dome to about 3,000 m, and the range rises abruptly above the Batinah gravel plain and the interior foreland.':
-    'تكشف جبال الحجر أفيوليت سمائل ورواسب حواسنة العميقة التي اندفعت فوق الحافة العربية في الكريتاسي المتأخر (وكلاهما ضمن فئة الكريتاسي هنا)، ومن تحتها تتابع الرف القاري من حقبي الحياة القديمة والمتوسطة، المنكشف في نافذتي الجبل الأخضر وسيح حطاط. وقد رفع النهوض في النيوجين قبة الجبل الأخضر إلى نحو 3,000 م، وترتفع السلسلة فجأة فوق سهل الباطنة الحصوي وأرض المقدّمة الداخلية.',
+    'تكشف جبال الحجر أفيوليت سمائل ورواسب حواسنة العميقة التي اندفعت فوق الحافة العربية في الطباشيري المتأخر (وكلاهما ضمن فئة الطباشيري هنا)، ومن تحتها تتابع الرف القاري من حقبي الحياة القديمة والمتوسطة، المنكشف في نافذتي الجبل الأخضر وسيح حطاط. وقد رفع النهوض في النيوجين قبة الجبل الأخضر إلى نحو 3,000 م، وترتفع السلسلة فجأة فوق سهل الباطنة الحصوي وأرض المقدّمة الداخلية.',
   'The Yemen highlands are capped by the Oligocene–Miocene Yemen traps, flood basalts and silicic volcanics erupted c. 31–29 Ma over Jurassic–Cretaceous sediments and Precambrian basement. The traps build a plateau at 2,000–3,000 m, cut by deep wadis and topped by Jabal an-Nabi Shu\'ayb (c. 3,660 m, the highest point of the peninsula), which drops steeply west to the Tihamah.':
-    'تعلو مرتفعات اليمن مصاطب اليمن البازلتية من الأوليجوسين–الميوسين، وهي بازلت فيضي وبركانيات سيليسية ثارت قبل نحو 31–29 مليون سنة فوق رسوبيات الجوراسي–الكريتاسي وصخور القاعدة لما قبل الكمبري. وتبني هذه المصاطب هضبة على ارتفاع 2,000–3,000 م تقطعها أودية عميقة، ويتوّجها جبل النبي شعيب (نحو 3,660 م، أعلى نقطة في شبه الجزيرة) الذي ينحدر بشدة غربًا إلى تهامة.',
+    'تغطي أعالي مرتفعات اليمن «بركانيات اليمن» من الأوليجوسين–الميوسين، وهي بازلت الفيضانات وبركانيات سيليسية ثارت قبل نحو 31–29 مليون سنة فوق رسوبيات الجوراسي–الطباشيري وصخور القاعدة لما قبل الكمبري. وتبني هذه الصخور هضبة على ارتفاع 2,000–3,000 م تقطعها أودية عميقة، ويتوّجها جبل النبي شعيب (نحو 3,660 م، أعلى نقطة في شبه الجزيرة) الذي ينحدر بشدة غربًا إلى تهامة.',
   'Dhofar is a plateau of Paleocene–Eocene shelf limestones uplifted on the northern shoulder of the Gulf of Aden rift. The Qara and Samhan mountains rise in a south-facing escarpment up to about 2,000 m above the Salalah plain and slope gently north into the interior.':
-    'ظفار هضبة من الأحجار الجيرية الرفّية من الباليوسين–الإيوسين، ارتفعت على الكتف الشمالي لخسف خليج عدن. ترتفع جبال القرا وسمحان في جرف يواجه الجنوب إلى نحو 2,000 م فوق سهل صلالة، ثم تنحدر برفق شمالًا نحو الداخل.',
+    'ظفار هضبة من الأحجار الجيرية الرفّية من الباليوسين–الإيوسين، ارتفعت على الكتف الشمالي لأخدود خليج عدن. ترتفع جبال القرا وسمحان في جرف يواجه الجنوب إلى نحو 2,000 م فوق سهل صلالة، ثم تنحدر برفق شمالًا نحو الداخل.',
   'The Abu Dhabi coastal sabkhas are Holocene supratidal evaporite flats along the Gulf, while the Musandam peninsula exposes Mesozoic shelf carbonates folded and uplifted with the Oman mountains. The sabkhas are almost flat surfaces within a few metres of sea level; Musandam rises to about 2,000 m and drops straight into the sea along drowned valleys (khawrs).':
     'سبخات أبوظبي الساحلية مسطحات تبخرية فوق مدّية من الهولوسين على امتداد الخليج، أما شبه جزيرة مسندم فتكشف كربونات رفّية من حقب الحياة المتوسطة طُويت وارتفعت مع جبال عُمان. والسبخات أسطح شبه مستوية لا يتجاوز ارتفاعها بضعة أمتار عن مستوى سطح البحر، بينما ترتفع مسندم إلى نحو 2,000 م وتهبط مباشرة إلى البحر على امتداد أودية غارقة (أخوار).',
   // Place cards: capitals, geoheritage sites and geoparks
   'Capital of Saudi Arabia and its largest city, grown from a walled oasis town in Wadi Hanifa into a metropolis of more than seven million people on the Najd plateau at about 600 m. The city sits on gently east-dipping Upper Jurassic limestones (Hanifa, Jubaila and Arab formations); Wadi Hanifa cuts a canyon through them on the west side, and the Tuwaiq escarpment rises beyond it to the west.':
-    'عاصمة المملكة العربية السعودية وأكبر مدنها، نمت من بلدة واحات مسوّرة في وادي حنيفة إلى حاضرة يزيد سكانها على سبعة ملايين نسمة على هضبة نجد عند ارتفاع نحو 600 م. تقوم المدينة على أحجار جيرية من الجوراسي العلوي تميل برفق نحو الشرق (متكونات حنيفة والجبيلة والعرب)؛ ويشق وادي حنيفة فيها واديًا عميقًا في الجانب الغربي، ويرتفع جرف طويق وراءه إلى الغرب.',
+    'عاصمة المملكة العربية السعودية وأكبر مدنها، نمت من بلدة مسوّرة في واحة بوادي حنيفة إلى حاضرة يزيد سكانها على سبعة ملايين نسمة على هضبة نجد عند ارتفاع نحو 600 م. تقوم المدينة على أحجار جيرية من الجوراسي العلوي تميل برفق نحو الشرق (متكونات حنيفة والجبيلة والعرب)؛ ويشق وادي حنيفة فيها واديًا عميقًا في الجانب الغربي، ويرتفع جرف طويق وراءه إلى الغرب.',
   'Capital of Kuwait, built around the sheltered southern shore of Kuwait Bay, once a pearling and dhow-trading port. The land is almost flat: Neogene–Quaternary sands and gravels of the Dibdibba plain with coastal sabkha, while across the bay the Jal Az-Zor escarpment rises about 140 m as the only marked relief in the country.':
     'عاصمة الكويت، بُنيت حول الشاطئ الجنوبي المحمي لجون الكويت، وكانت قديمًا ميناءً للغوص على اللؤلؤ وتجارة السفن الشراعية. الأرض شبه مستوية: رمال وحصى من النيوجين–الرباعي في سهل الدبدبة مع سبخات ساحلية، وعلى الجانب الآخر من الجون يرتفع جرف جال الزور نحو 140 م، وهو التضريس البارز الوحيد في البلاد.',
   'Capital of Bahrain, on the north-east tip of the main island, much of it on land reclaimed from the shallow Gulf. Bahrain is the exposed crest of a broad dome of Paleogene limestones; freshwater springs, on land and offshore, once fed by the Dammam and Umm er Radhuma aquifers, made the island an oasis and a trading centre since the Dilmun period.':
-    'عاصمة البحرين، على الطرف الشمالي الشرقي للجزيرة الرئيسية، وجزء كبير منها على أرض مستصلحة من مياه الخليج الضحلة. والبحرين هي القمة المنكشفة لقبة واسعة من الأحجار الجيرية من الباليوجين؛ وقد جعلت الينابيع العذبة في البر والبحر، التي كانت تغذيها طبقتا الدمام وأم الرضمة المائيتان، الجزيرةَ واحةً ومركزًا تجاريًا منذ عصر دلمون.',
+    'عاصمة البحرين، على الطرف الشمالي الشرقي للجزيرة الرئيسية، وجزء كبير منها على أرض مستصلحة من مياه الخليج الضحلة. والبحرين هي القمة المنكشفة لقبة واسعة من الأحجار الجيرية من الباليوجين؛ وقد جعلت الينابيع العذبة في البر والبحر، التي كانت تغذيها طبقتا الدمام وأم رضمة المائيتان، الجزيرةَ واحةً ومركزًا تجاريًا منذ عصر دلمون.',
   'Capital of Qatar, spread around a crescent-shaped bay on the peninsula\'s east coast, with an extensive waterfront on reclaimed land. Qatar is a low arch of Eocene Dammam and Rus limestones rarely more than 100 m high, fringed by coastal sabkhas and, in the south-east, by the dunes of Khor Al Udeid.':
     'عاصمة قطر، تنتشر حول خليج هلالي الشكل على الساحل الشرقي لشبه الجزيرة، ولها واجهة بحرية واسعة على أرض مستصلحة. وقطر قوس منخفض من الأحجار الجيرية لمتكوني الدمام والرس من الإيوسين، نادرًا ما يتجاوز ارتفاعه 100 م، تحفّ به سبخات ساحلية، وفي الجنوب الشرقي كثبان خور العديد.',
   'Capital of the United Arab Emirates, on an island just off the Gulf coast, linked to the mainland by bridges. Its coastline is the type area of the modern coastal sabkha: Holocene supratidal flats where gypsum, anhydrite and early dolomite form in the sediment, studied since the 1960s as an analogue for ancient evaporite–carbonate successions.':
     'عاصمة الإمارات العربية المتحدة، على جزيرة قريبة من ساحل الخليج تصلها الجسور بالبر الرئيسي. وساحلها هو المنطقة النموذجية للسبخات الساحلية الحديثة: مسطحات فوق مدّية من الهولوسين يتكوّن في رواسبها الجبس والأنهيدريت والدولوميت المبكر، وتُدرس منذ ستينيات القرن العشرين نظيرًا للتتابعات التبخرية–الكربوناتية القديمة.',
   'Capital of Oman, a string of coastal towns (Muttrah, Old Muscat, Ruwi, Qurum) squeezed between the Gulf of Oman and the bare mountains behind them. The dark, rugged hills around the old port are peridotite and gabbro of the Semail ophiolite, Late Cretaceous oceanic lithosphere thrust onto Arabia; the Saih Hatat window to the south-east exposes the deformed continental margin beneath it.':
-    'عاصمة عُمان، سلسلة من البلدات الساحلية (مطرح ومسقط القديمة وروي والقرم) محصورة بين بحر عُمان والجبال الجرداء خلفها. والتلال الداكنة الوعرة حول الميناء القديم من بيريدوتيت وجابرو أفيوليت سمائل، وهو غلاف صخري محيطي من الكريتاسي المتأخر اندفع فوق الجزيرة العربية؛ وتكشف نافذة سيح حطاط إلى الجنوب الشرقي الحافة القارية المشوهة تحته.',
+    'عاصمة عُمان، سلسلة من البلدات الساحلية (مطرح ومسقط القديمة وروي والقرم) محصورة بين بحر عُمان والجبال الجرداء خلفها. والتلال الداكنة الوعرة حول الميناء القديم من بيريدوتيت وجابرو أفيوليت سمائل، وهو غلاف صخري محيطي من الطباشيري المتأخر اندفع فوق الجزيرة العربية؛ وتكشف نافذة سيح حطاط إلى الجنوب الشرقي الحافة القارية المشوهة تحته.',
   'Capital of Yemen and one of the oldest continuously inhabited cities, at about 2,250 m on a high basin in the Yemen highlands; its old city of tower houses is a UNESCO World Heritage site. The basin is ringed by Oligocene–Miocene Yemen trap volcanics, with Jabal Nuqum rising above the city to the east and young basalt cones and flows of the Harra of Arhab to the north.':
-    'عاصمة اليمن وإحدى أقدم المدن المأهولة باستمرار، على ارتفاع نحو 2,250 م في حوض مرتفع بمرتفعات اليمن؛ ومدينتها القديمة ذات البيوت البرجية موقع للتراث العالمي لليونسكو. تحيط بالحوض بركانيات مصاطب اليمن من الأوليجوسين–الميوسين، ويعلو جبل نقم المدينة من الشرق، وإلى الشمال مخاريط وتدفقات بازلتية حديثة في حرة أرحب.',
+    'عاصمة اليمن وإحدى أقدم المدن المأهولة باستمرار، على ارتفاع نحو 2,250 م في حوض مرتفع بمرتفعات اليمن؛ ومدينتها القديمة ذات البيوت البرجية موقع للتراث العالمي لليونسكو. تحيط بالحوض بركانيات اليمن من الأوليجوسين–الميوسين، ويعلو جبل نقم المدينة من الشرق، وإلى الشمال مخاريط وتدفقات بازلتية حديثة في حرة أرحب.',
   'A maar about 2 km wide and 250 m deep at the edge of Harrat Kishb, blasted through Precambrian basement by a phreatomagmatic eruption when rising basalt met groundwater. Its floor is a white evaporite pan of sodium-carbonate and salt crusts.':
-    'فوهة مار عرضها نحو 2 كم وعمقها 250 م عند حافة حرة كشب، فجّرها في صخور القاعدة لما قبل الكمبري ثوران بخاري صهاري عندما التقى البازلت الصاعد بالمياه الجوفية. وقاعها مسطح تبخري أبيض من قشور كربونات الصوديوم والملح.',
+    'فوهة مار عرضها نحو 2 كم وعمقها 250 م عند حافة حرة كشب، فجّرها في صخور القاعدة لما قبل الكمبري ثوران مائي صهاري عندما التقى البازلت الصاعد بالمياه الجوفية. وقاعها مسطح تبخري أبيض من قشور كربونات الصوديوم والملح.',
   'A field of small impact craters in the eastern Rub\' al Khali, formed when an iron meteorite struck loose dune sand in the late Holocene. The site is known for black impact glass, white shock-lithified sand (\'instant rock\') and iron-nickel fragments, now partly buried by migrating dunes.':
-    'حقل من فوهات الارتطام الصغيرة في شرق الربع الخالي، تكوّن عندما ضرب نيزك حديدي رمال الكثبان السائبة في أواخر الهولوسين. ويُعرف الموقع بزجاج الارتطام الأسود، والرمل الأبيض المتصلب بفعل الصدمة («الصخر الفوري»)، وشظايا الحديد والنيكل، وقد طمرت الكثبان المتحركة جزءًا منه.',
+    'حقل من فوهات الارتطام الصغيرة في شرق الربع الخالي، تكوّن عندما ضرب نيزك حديدي رمال الكثبان المفككة في أواخر الهولوسين. ويُعرف الموقع بزجاج الارتطام الأسود، والرمل الأبيض المتصلب بفعل الصدمة («الصخر الفوري»)، وشظايا الحديد والنيكل، وقد طمرت الكثبان المتحركة جزءًا منه.',
   'Here the Tuwaiq escarpment drops about 300 m in vertical cliffs of Upper Jurassic Tuwaiq Mountain and Jubaila limestones to the plain below. The cliffs expose a shallow-marine carbonate succession that dips gently east beneath Riyadh and the Arabian Platform.':
     'هنا يهبط جرف طويق نحو 300 م في جروف رأسية من أحجار جيرية من الجوراسي العلوي (جبل طويق والجبيلة) إلى السهل في الأسفل. وتكشف الجروف تتابعًا كربوناتيًا بحريًا ضحلًا يميل برفق نحو الشرق تحت الرياض والرصيف العربي.',
   'The geopark covers about 3,145 km² south-east of Ha\'il, around Jabal Salma and the Harrat Hutaymah volcanic field. Neoproterozoic volcanic and plutonic rocks of the Arabian Shield, more than 740 million years old, build the mountains, while Harrat Hutaymah has more than 100 young vents, including broad maars blasted by magma–groundwater explosions and strewn with volcanic bombs, and onion-skin weathering shapes the exposed rock.':
-    'يغطي الجيوبارك نحو 3,145 كم² جنوب شرق حائل، حول جبل سلمى وحقل حرة الهتيمة البركاني. تبني الجبالَ صخورٌ بركانية وجوفية من الدرع العربي من دهر الطلائع الحديثة يزيد عمرها على 740 مليون سنة، بينما تضم حرة الهتيمة أكثر من 100 فوهة حديثة، منها فوهات مار واسعة فجّرها التقاء الصهارة بالمياه الجوفية وتتناثر حولها القنابل البركانية، وتشكّل التجوية القشرية الصخور المنكشفة.',
+    'يغطي الجيوبارك نحو 3,145 كم² جنوب شرق حائل، حول جبل سلمى وحقل حرة الهتيمة البركاني. تبني الجبالَ صخورٌ بركانية وجوفية من الدرع العربي من حقب الطلائع الحديثة يزيد عمرها على 740 مليون سنة، بينما تضم حرة الهتيمة أكثر من 100 فوهة حديثة، منها فوهات مار واسعة فجّرها التقاء الصهارة بالمياه الجوفية وتتناثر حولها القنابل البركانية، وتشكّل التجوية القشرية الصخور المنكشفة.',
   'A young basaltic stratocone in Harrat Khaybar with dark, little-weathered lava flows that run several kilometres across older lavas. Nearby Jabal Abyad, a pale trachyte–comendite dome, shows the evolved end of the same volcanic system.':
     'بركان طبقي مخروطي بازلتي حديث في حرة خيبر، له تدفقات حمم داكنة قليلة التجوية تمتد عدة كيلومترات فوق حمم أقدم. وبالقرب منه جبل أبيض، وهو قبة فاتحة اللون من التراكيت–الكومنديت، يمثل الطرف المتطور من النظام البركاني نفسه.',
   'One of the longest lava tubes in Arabia, about 1.5 km long, formed inside a pahoehoe basalt flow of Harrat Khaybar when the crust froze over a draining lava channel. Its collapse skylights and lava levees are well preserved on the surface.':
@@ -434,17 +434,17 @@ const AR_CONTENT = {
   'A deep, palm-filled canyon cut into Cambrian–Ordovician sandstones on the north-western edge of the Shield. Springs fed by the sandstone aquifer keep water at the surface, between near-vertical walls several hundred metres high.':
     'وادٍ عميق تملؤه أشجار النخيل، محفور في أحجار رملية من الكمبري–الأوردوفيشي عند الحافة الشمالية الغربية للدرع. وتُبقي الينابيع التي تغذيها طبقة الحجر الرملي المائية الماءَ على السطح، بين جدران شبه رأسية ارتفاعها عدة مئات من الأمتار.',
   'Low islands of uplifted Quaternary coral reef and lagoonal limestone on the Red Sea shelf off Jazan. They are pushed up by Miocene salt diapirs rising from the evaporites of the Red Sea rift fill.':
-    'جزر منخفضة من الشعاب المرجانية المرفوعة والحجر الجيري البحيري من العصر الرباعي على رصيف البحر الأحمر قبالة جازان. وقد دفعتها إلى أعلى قباب ملحية من الميوسين صاعدة من متبخرات حوض خسف البحر الأحمر.',
+    'جزر منخفضة من الشعاب المرجانية المرفوعة والحجر الجيري اللاغوني من العصر الرباعي على رصيف البحر الأحمر قبالة جازان. وقد دفعتها إلى أعلى قباب ملحية من الميوسين صاعدة من متبخرات حوض أخدود البحر الأحمر.',
   'The Dammam Dome is a broad anticline at Dhahran where low hills (jebels) of Eocene Dammam Formation limestone, its type locality, ring a core of Rus Formation anhydrite and marl. In March 1938 the Dammam No. 7 well (\'Prosperity Well\') found oil in the Upper Jurassic Arab Formation at about 1,440 m depth, the first commercial oil discovery in Saudi Arabia.':
     'قبة الدمام طية محدبة واسعة في الظهران، تحيط فيها تلال منخفضة (جبال) من الحجر الجيري لمتكون الدمام من الإيوسين، وهنا موقعه النموذجي، بنواة من أنهيدريت متكون الرس ومارله. وفي مارس 1938 عثرت بئر الدمام رقم 7 («بئر الخير») على النفط في متكون العرب من الجوراسي العلوي على عمق نحو 1,440 م، وهو أول اكتشاف نفطي تجاري في المملكة العربية السعودية.',
   'A flat-topped mesa of Neogene (Hofuf Formation) sandy marl and limestone at the edge of the Al-Ahsa oasis, within the UNESCO World Heritage site. Narrow solution and joint-controlled caves stay cool year round.':
     'تل مسطح القمة من المارل الرملي والحجر الجيري من النيوجين (متكون الهفوف) عند حافة واحة الأحساء، ضمن موقع التراث العالمي لليونسكو. وتبقى كهوفه الضيقة، التي تكوّنت بالإذابة وعلى امتداد الفواصل، باردة طوال العام.',
   'Oman\'s \'Grand Canyon\' is incised about 1,000 m into Permian–Cretaceous shelf carbonates of the Jebel Akhdar dome, beneath Jebel Shams, the highest summit of the Hajar Mountains. The walls expose the autochthonous platform that underlies the Semail ophiolite nappes.':
-    '«الأخدود العظيم» في عُمان محفور بعمق نحو 1,000 م في كربونات رفّية من البرمي–الكريتاسي في قبة الجبل الأخضر، أسفل جبل شمس، أعلى قمم جبال الحجر. وتكشف جدرانه الرصيف الأصلي غير المنقول الذي يقع تحت أغطية أفيوليت سمائل المندفعة.',
+    '«الأخدود العظيم» في عُمان محفور بعمق نحو 1,000 م في كربونات رفّية من البرمي–الطباشيري في قبة الجبل الأخضر، أسفل جبل شمس، أعلى قمم جبال الحجر. وتكشف جدرانه الرصيف الأصلي غير المنقول الذي يقع تحت أغطية أفيوليت سمائل المندفعة.',
   'A karst cave of about 4.5 km in Mesozoic limestones on the flank of the Jebel Akhdar dome, with a subterranean lake and speleothems. It records cave formation as the dome was uplifted and dissected in the Neogene.':
     'كهف كارستي طوله نحو 4.5 كم في أحجار جيرية من حقب الحياة المتوسطة على جناح قبة الجبل الأخضر، فيه بحيرة جوفية وترسبات كهفية. ويسجّل نشأة الكهوف أثناء ارتفاع القبة وتقطّعها في النيوجين.',
   'A collapse doline about 50 m across and 20 m deep in Paleogene limestone near the coast, floored by brackish water fed by seawater and groundwater. It formed by dissolution of the limestone and collapse of the cave roof.':
-    'حفرة انهيار عرضها نحو 50 م وعمقها 20 م في حجر جيري من الباليوجين قرب الساحل، في قاعها ماء مائل للملوحة تغذيه مياه البحر والمياه الجوفية. تكوّنت بإذابة الحجر الجيري وانهيار سقف الكهف.',
+    'حفرة انهيار عرضها نحو 50 م وعمقها 20 م في حجر جيري من الباليوجين قرب الساحل، في قاعها ماء قليل الملوحة تغذيه مياه البحر والمياه الجوفية. تكوّنت بإذابة الحجر الجيري وانهيار سقف الكهف.',
   'A sand sea of north–south megaridges up to about 100 m high between the Hajar Mountains and the Arabian Sea. Older lithified Pleistocene eolianites underlie the active dunes and record past monsoon climates.':
     'بحر رمال من حافات عملاقة تتجه من الشمال إلى الجنوب ويصل ارتفاعها إلى نحو 100 م، بين جبال الحجر وبحر العرب. وتحت الكثبان النشطة رمال ريحية أقدم متحجرة من البليستوسين تسجّل مناخات موسمية ماضية.',
   'An elongate anticline of Paleogene limestones about 1,250 m high on the foreland of the Oman mountains, near Al Ain. Folding is related to the Neogene Zagros/Oman compression, and its flanks are rich in nummulites and other marine fossils.':
@@ -452,7 +452,7 @@ const AR_CONTENT = {
   'Mushroom-shaped mesas and buttes of Eocene–Miocene limestone on the west coast of Qatar, carved by wind abrasion and salt weathering. Resistant caps protect softer marls below, producing undercut pedestals.':
     'موائد وتلال صخرية على شكل الفطر من حجر جيري من الإيوسين–الميوسين على الساحل الغربي لقطر، نحتها بري الرياح والتجوية الملحية. وتحمي الأغطية المقاومة المارل الأضعف تحتها، فتتكوّن قواعد منحوتة من أسفلها.',
   'The highest point of Bahrain (about 135 m) sits at the centre of a broad domal anticline whose concentric rims of Paleogene limestone ring a central depression. The dome is one of the clearest surface expressions of a Gulf salt-cored structure.':
-    'أعلى نقطة في البحرين (نحو 135 م)، تقع في مركز طية محدبة قبابية واسعة تحيط حوافها المتراكزة من الحجر الجيري من الباليوجين بمنخفض أوسط. والقبة من أوضح المظاهر السطحية للتراكيب ذات النواة الملحية في الخليج.',
+    'أعلى نقطة في البحرين (نحو 135 م)، تقع في مركز طية محدبة قبابية واسعة تحيط حوافها المتحدة المركز من الحجر الجيري من الباليوجين بمنخفض أوسط. والقبة من أوضح المظاهر السطحية للتراكيب ذات النواة الملحية في الخليج.',
   'A Neogene escarpment that rises about 140 m along the north shore of Kuwait Bay, cut in fluvial sandstones and gravels of the Dibdibba and Fars formations. It is Kuwait\'s main relief feature and a known site for Miocene vertebrate fossils.':
     'جرف من النيوجين يرتفع نحو 140 م على امتداد الشاطئ الشمالي لجون الكويت، مقطوع في أحجار رملية وحصى نهرية من متكوني الدبدبة وفارس. وهو أبرز تضاريس الكويت وموقع معروف لأحافير الفقاريات من الميوسين.',
   'A canyon system about 300 m deep cut into the flat-lying Paleocene–Eocene limestone plateau (the Jol) of southern Yemen. Its near-vertical walls follow the layering of the shelf carbonates, which is why the plateau surface is so uniform.':
@@ -463,7 +463,7 @@ const AR_CONTENT = {
   'A 2009 dyke intrusion caused an earthquake swarm and ground cracking, and the evacuation of Al Ays, without an eruption.':
     'تسبب تداخل قاطع صهاري عام 2009 في سرب من الزلازل وتشقق الأرض وإخلاء العيص، دون ثوران.',
   'The AD 1256 fissure eruption sent a basalt flow to within about 8 km of Madinah; the field covers some 20,000 km² of the Shield.':
-    'أرسل الثوران الشقي عام 1256 للميلاد تدفقًا بازلتيًا إلى مسافة نحو 8 كم من المدينة المنورة؛ ويغطي الحقل نحو 20,000 كم² من الدرع.',
+    'أرسل ثوران من شق بركاني عام 1256 للميلاد تدفقًا بازلتيًا إلى مسافة نحو 8 كم من المدينة المنورة؛ ويغطي الحقل نحو 20,000 كم² من الدرع.',
   'Basaltic cones near the Saudi–Yemeni Red Sea coastal plain; last activity reported around 1810.':
     'مخاريط بازلتية قرب سهل البحر الأحمر الساحلي السعودي–اليمني؛ وسُجل آخر نشاط قرابة عام 1810.',
   'Quaternary lava field north of Sana\'a on the Yemen plateau.': 'حقل حمم من العصر الرباعي شمال صنعاء على هضبة اليمن.',
@@ -471,7 +471,7 @@ const AR_CONTENT = {
     'جزيرة بركانية على محور البحر الأحمر؛ وكان ثوران 2007–2008 الأول منذ أكثر من قرن.',
   'A small field of cones and a fuming well in eastern Yemen.': 'حقل صغير من المخاريط وبئر تتصاعد منها الأبخرة في شرق اليمن.',
   'Two new islands were built by Surtseyan eruptions in 2011–2012 and 2013, on the axis of the southern Red Sea rift.':
-    'بنت ثورانات من النوع السرتسي جزيرتين جديدتين في 2011–2012 و2013، على محور خسف جنوب البحر الأحمر.',
+    'بنت ثورانات من النوع السرتسي جزيرتين جديدتين في 2011–2012 و2013، على محور أخدود جنوب البحر الأحمر.',
   'Lava fields and cones of the Yemen highlands south of Sana\'a.': 'حقول حمم ومخاريط في مرتفعات اليمن جنوب صنعاء.',
   'Lava field behind Aden; an eruption is reported for AD 1253.': 'حقل حمم خلف عدن؛ ويُذكر ثوران عام 1253 للميلاد.',
   // Photo captions
@@ -492,7 +492,7 @@ const AR_CONTENT = {
   'Dammam No. 7 in 1938: the first commercial oil well in Saudi Arabia': 'بئر الدمام رقم 7 عام 1938: أول بئر نفط تجارية في المملكة العربية السعودية',
   'Doha\'s West Bay skyline': 'أفق الخليج الغربي في الدوحة',
   'Dunes of the Rub\' al Khali, the sand sea that hosts the Wabar craters (photo near Shisr, Oman)':
-    'كثبان الربع الخالي، بحر الرمال الذي يضم فوهات وبار (الصورة قرب شصر، عُمان)',
+    'كثبان الربع الخالي، بحر الرمال الذي يضم فوهات الوبر (الصورة قرب شصر، عُمان)',
   'Dunes of the Wahiba (Sharqiya) Sands': 'كثبان رمال وهيبة (الشرقية)',
   'Elephant Rock: an eroded remnant of Cambrian–Ordovician sandstone': 'جبل الفيل: بقية متآكلة من الحجر الرملي من الكمبري–الأوردوفيشي',
   'Flat-lying Jurassic limestones of the platform cover along the Tuwaiq escarpment': 'أحجار جيرية أفقية من الجوراسي من غطاء الرصيف على امتداد جرف طويق',
@@ -516,25 +516,25 @@ const AR_CONTENT = {
   'Wadi Hadramawt below the limestone plateau': 'وادي حضرموت أسفل هضبة الحجر الجيري',
   // Popups: ages, rock types, formations and source units
   'Permian – Triassic': 'البرمي – الترياسي',
-  'Devonian in the west, probably Middle Cretaceous in the east': 'الديفوني في الغرب، والأرجح الكريتاسي الأوسط في الشرق',
-  'Jurassic – Cretaceous': 'الجوراسي – الكريتاسي',
-  'Precambrian (mainly Neoproterozoic, ~870–540 Ma)': 'ما قبل الكمبري (معظمه من دهر الطلائع الحديثة، نحو 870–540 مليون سنة)',
+  'Devonian in the west, probably Middle Cretaceous in the east': 'الديفوني في الغرب، والأرجح الطباشيري الأوسط في الشرق',
+  'Jurassic – Cretaceous': 'الجوراسي – الطباشيري',
+  'Precambrian (mainly Neoproterozoic, ~870–540 Ma)': 'ما قبل الكمبري (معظمه من حقب الطلائع الحديثة، نحو 870–540 مليون سنة)',
   'Triassic – Jurassic': 'الترياسي – الجوراسي',
-  'Late Jurassic – Early Cretaceous': 'الجوراسي المتأخر – الكريتاسي المبكر',
+  'Late Jurassic – Early Cretaceous': 'الجوراسي المتأخر – الطباشيري المبكر',
   'Oligocene – Quaternary': 'الأوليجوسين – الرباعي',
-  'Cenozoic (source code: Tertiary–Cretaceous)': 'حقب الحياة الحديثة (رمز المصدر: الثلاثي–الكريتاسي)',
+  'Cenozoic (source code: Tertiary–Cretaceous)': 'حقب الحياة الحديثة (رمز المصدر: الثلاثي–الطباشيري)',
   'Ordovician – Devonian': 'الأوردوفيشي – الديفوني',
   'Cenozoic': 'حقب الحياة الحديثة',
   'Ediacaran – Cambrian (the salt rose to the surface much later)': 'الإدياكاري – الكمبري (صعد الملح إلى السطح بعد ذلك بزمن طويل)',
   'Cambrian – Ordovician': 'الكمبري – الأوردوفيشي',
-  'Cretaceous – Paleogene': 'الكريتاسي – الباليوجين',
+  'Cretaceous – Paleogene': 'الطباشيري – الباليوجين',
   'Cambrian': 'الكمبري',
   'Paleogene – Neogene (Paleocene–Pliocene)': 'الباليوجين – النيوجين (الباليوسين–البليوسين)',
   'Permian': 'البرمي',
   'Quaternary': 'الرباعي',
   'Late Precambrian – early Paleozoic': 'أواخر ما قبل الكمبري – أوائل حقب الحياة القديمة',
   'Neogene – Quaternary': 'النيوجين – الرباعي',
-  'Oligocene – Miocene (source code: Tertiary–Cretaceous)': 'الأوليجوسين – الميوسين (رمز المصدر: الثلاثي–الكريتاسي)',
+  'Oligocene – Miocene (source code: Tertiary–Cretaceous)': 'الأوليجوسين – الميوسين (رمز المصدر: الثلاثي–الطباشيري)',
   'Paleozoic – Mesozoic': 'حقبا الحياة القديمة والمتوسطة',
   'Devonian': 'الديفوني',
   'Arc volcanic and volcaniclastic rocks, gneiss, ophiolite belts and granitoid plutons; most of it forms the Arabian Shield':
@@ -547,7 +547,7 @@ const AR_CONTENT = {
   'Uplifted coral-reef limestone and lagoonal deposits': 'حجر جيري مرجاني مرفوع ورواسب بحيرات ساحلية',
   'Sandstone, shale and glacial deposits': 'حجر رملي وطفل صفحي ورواسب جليدية',
   'Alluvial gravel, sand and silt of wadis and fans': 'حصى ورمل وغرين طميي في الأودية والمراوح',
-  'Yemen Volcanic Group: flood basalts and rhyolitic ignimbrites (Yemen traps)': 'مجموعة اليمن البركانية: بازلت فيضي وإجنمبريت ريوليتي (مصاطب اليمن البازلتية)',
+  'Yemen Volcanic Group: flood basalts and rhyolitic ignimbrites (Yemen traps)': 'مجموعة بركانيات اليمن: بازلت الفيضانات وإجنمبريت ريوليتي',
   'Sandstone and shale': 'حجر رملي وطفل صفحي',
   'Surficial deposits, undivided: alluvium, eolian sand, gravel plains and coastal deposits': 'رواسب سطحية غير مقسمة: طمي ورمال ريحية وسهول حصوية ورواسب ساحلية',
   'Gravel plains, conglomerate and silt': 'سهول حصوية ورصيص وغرين',
@@ -561,11 +561,11 @@ const AR_CONTENT = {
   'Sedimentary rocks, undivided': 'صخور رسوبية غير مقسمة',
   'Limestone, dolomite, marl, sandstone and evaporites': 'حجر جيري ودولوميت ومارل وحجر رملي ومتبخرات',
   'Late Neoproterozoic to early Paleozoic sedimentary and volcanic rocks and post-orogenic granites, undivided':
-    'صخور رسوبية وبركانية وجرانيت ما بعد التجبّل، من أواخر دهر الطلائع الحديثة إلى أوائل حقب الحياة القديمة، غير مقسمة',
+    'صخور رسوبية وبركانية وجرانيت ما بعد التجبّل، من أواخر حقب الطلائع الحديثة إلى أوائل حقب الحياة القديمة، غير مقسمة',
   'Limestone and sandstone, undivided': 'حجر جيري وحجر رملي، غير مقسمين',
   'Salt, gypsum and anhydrite with blocks of dolomite, shale and volcanic rock, brought up by a salt dome':
     'ملح وجبس وأنهيدريت مع كتل من الدولوميت والطفل الصفحي والصخور البركانية، حملتها إلى أعلى قبة ملحية',
-  'Granite, gabbro and dyke swarms related to Red Sea rifting': 'جرانيت وجابرو وأسراب قواطع مرتبطة بخسف البحر الأحمر',
+  'Granite, gabbro and dyke swarms related to Red Sea rifting': 'جرانيت وجابرو وأسراب قواطع مرتبطة بانفتاح أخدود البحر الأحمر',
   'Limestone, marl and shale, undivided': 'حجر جيري ومارل وطفل صفحي، غير مقسمة',
   'Shelf limestone, shale and anhydrite': 'حجر جيري رفّي وطفل صفحي وأنهيدريت',
   'Shale, sandstone and limestone': 'طفل صفحي وحجر رملي وحجر جيري',
@@ -574,10 +574,10 @@ const AR_CONTENT = {
   'Probably sandstone, like the units beside it (the source maps a sabkha here, but imagery shows hills)':
     'الأرجح حجر رملي، كالوحدات المجاورة (يرسم المصدر سبخة هنا، لكن الصور تُظهر تلالًا)',
   'Sabkha: evaporitic silt and sand with salt crusts': 'سبخة: غرين ورمل تبخريان مع قشور ملحية',
-  'Sudair, Jilh, Minjur formations': 'متكونات سدير والجلة والمنجور',
-  'Umm er Radhuma, Rus, Dammam, Hadrukh, Dam, Hofuf formations': 'متكونات أم الرضمة والرس والدمام والهيدروك والدام والهفوف',
+  'Sudair, Jilh, Minjur formations': 'متكونات سدير وجله والمنجور',
+  'Umm er Radhuma, Rus, Dammam, Hadrukh, Dam, Hofuf formations': 'متكونات أم رضمة والرس والدمام والهيدروك والدام والهفوف',
   'Marrat, Dhruma, Tuwaiq Mountain, Hanifa, Jubaila, Arab formations': 'متكونات مرات وضرما وجبل طويق وحنيفة والجبيلة والعرب',
-  'Saq, Qasim formations': 'متكونا الساق والقصيم',
+  'Saq, Qasim formations': 'متكونا ساق والقصيم',
   'Tabuk Formation and equivalents': 'متكون تبوك وما يعادله',
   'Khuff Formation and equivalents': 'متكون الخف وما يعادله',
   'Khuff to Sudair formations': 'من متكون الخف إلى متكون سدير',
@@ -589,13 +589,13 @@ const AR_CONTENT = {
   'Mesozoic-Paleozoic': 'حقبا الحياة المتوسطة والقديمة',
   'Triassic-Permian': 'الترياسي–البرمي',
   'Jurassic-Triassic': 'الجوراسي–الترياسي',
-  'Cretaceous-Jurassic': 'الكريتاسي–الجوراسي',
-  'Tertiary-Cretaceous': 'الثلاثي–الكريتاسي',
+  'Cretaceous-Jurassic': 'الطباشيري–الجوراسي',
+  'Tertiary-Cretaceous': 'الثلاثي–الطباشيري',
   'Tertiary': 'الثلاثي',
-  'Tertiary-Cretaceous volcanics': 'بركانيات الثلاثي–الكريتاسي',
+  'Tertiary-Cretaceous volcanics': 'بركانيات الثلاثي–الطباشيري',
   'Quaternary-Tertiary volcanics': 'بركانيات الرباعي–الثلاثي',
   'Quaternary volcanics': 'بركانيات الرباعي',
-  'Tertiary-Cretaceous intrusives': 'متداخلات الثلاثي–الكريتاسي',
+  'Tertiary-Cretaceous intrusives': 'متداخلات الثلاثي–الطباشيري',
   'Quaternary(eolian)': 'الرباعي (ريحي)',
   'Quaternary(fluvial)': 'الرباعي (نهري)',
   'Quaternary(sahbka)': 'الرباعي (سبخة)',
@@ -608,7 +608,7 @@ const AR_CONTENT = {
   'Hadrukh, Dam and Hofuf fms': 'متكونات الهيدروك والدام والهفوف',
   'Dammam Fm': 'متكون الدمام',
   'Rus Fm': 'متكون الرس',
-  'Umm er Radhuma Fm': 'متكون أم الرضمة',
+  'Umm er Radhuma Fm': 'متكون أم رضمة',
   'Aruma Fm': 'متكون العرمة',
   'Wasia Fm': 'متكون الوسيع',
   'Biyadh Sandstone': 'حجر البياض الرملي',
@@ -621,30 +621,30 @@ const AR_CONTENT = {
   'Dhruma Fm': 'متكون ضرما',
   'Marrat Fm': 'متكون مرات',
   'Minjur Sandstone': 'حجر المنجور الرملي',
-  'Jilh Fm': 'متكون الجلة',
+  'Jilh Fm': 'متكون جله',
   'Sudair Shale': 'طفل سدير',
   'Khuff Fm': 'متكون الخف',
   'Unayzah Fm': 'متكون عنيزة',
   'Tawil and Jauf fms': 'متكونا الطويل والجوف',
-  'Qalibah Group (Qusaiba Shale)': 'مجموعة القليبة (طفل القصيباء)',
+  'Qalibah Group (Qusaiba Shale)': 'مجموعة القليبة (طفل قصيباء)',
   'Qasim Fm': 'متكون القصيم',
-  'Saq Sandstone': 'حجر الساق الرملي',
+  'Saq Sandstone': 'حجر ساق الرملي',
   'Pliocene–Holocene': 'البليوسين–الهولوسين',
   'Miocene–Pliocene': 'الميوسين–البليوسين',
   'Eocene': 'الإيوسين',
   'Early Eocene': 'الإيوسين المبكر',
   'Paleocene–Early Eocene': 'الباليوسين–الإيوسين المبكر',
-  'Late Cretaceous (Campanian–Maastrichtian)': 'الكريتاسي المتأخر (الكامباني–الماستريختي)',
-  'Mid-Cretaceous (Cenomanian)': 'الكريتاسي الأوسط (السينوماني)',
-  'Early Cretaceous (Aptian–Albian)': 'الكريتاسي المبكر (الأبتي–الألبي)',
-  'Early Cretaceous (Berriasian–Valanginian)': 'الكريتاسي المبكر (البرياسي–الفالانجيني)',
+  'Late Cretaceous (Campanian–Maastrichtian)': 'الطباشيري المتأخر (الكامباني–الماسترخي)',
+  'Mid-Cretaceous (Cenomanian)': 'الطباشيري الأوسط (السينوماني)',
+  'Early Cretaceous (Aptian–Albian)': 'الطباشيري المبكر (الأبتي–الألبي)',
+  'Early Cretaceous (Berriasian–Valanginian)': 'الطباشيري المبكر (البرياسي–الفالانجيني)',
   'Late Jurassic (Tithonian)': 'الجوراسي المتأخر (التيثوني)',
-  'Late Jurassic (Kimmeridgian–Tithonian)': 'الجوراسي المتأخر (الكيميريدجي–التيثوني)',
-  'Late Jurassic (Kimmeridgian)': 'الجوراسي المتأخر (الكيميريدجي)',
+  'Late Jurassic (Kimmeridgian–Tithonian)': 'الجوراسي المتأخر (الكيمريدجي–التيثوني)',
+  'Late Jurassic (Kimmeridgian)': 'الجوراسي المتأخر (الكيمريدجي)',
   'Late Jurassic (Oxfordian)': 'الجوراسي المتأخر (الأكسفوردي)',
   'Middle Jurassic (Callovian)': 'الجوراسي الأوسط (الكالوفي)',
   'Middle Jurassic (Bajocian–Bathonian)': 'الجوراسي الأوسط (الباجوسي–الباثوني)',
-  'Early Jurassic (Toarcian)': 'الجوراسي المبكر (التوارسي)',
+  'Early Jurassic (Toarcian)': 'الجوراسي المبكر (التورسي)',
   'Late Triassic': 'الترياسي المتأخر',
   'Middle–Late Triassic': 'الترياسي الأوسط–المتأخر',
   'Early Triassic': 'الترياسي المبكر',
@@ -653,7 +653,7 @@ const AR_CONTENT = {
   'Silurian': 'السيلوري',
   'Ordovician': 'الأوردوفيشي',
   'Cambrian–Ordovician': 'الكمبري–الأوردوفيشي',
-  'Neoproterozoic (c. 870–550 Ma)': 'دهر الطلائع الحديثة (نحو 870–550 مليون سنة)',
+  'Neoproterozoic (c. 870–550 Ma)': 'حقب الطلائع الحديثة (نحو 870–550 مليون سنة)',
   'Summan plateau': 'هضبة الصمان',
   'Aruma escarpment': 'جرف العرمة',
   'Jubaila escarpment': 'جرف الجبيلة',
@@ -682,12 +682,12 @@ const AR_CONTENT = {
   'Glacial and fluvial sandstone; poorly exposed': 'حجر رملي جليدي ونهري؛ ضعيف الانكشاف',
   'Sandstone with limestone and shale (Jauf)': 'حجر رملي مع حجر جيري وطفل صفحي (الجوف)',
   'Graptolitic shale; main Paleozoic source rock': 'طفل صفحي جرابتوليتي؛ صخر المصدر الرئيسي في حقب الحياة القديمة',
-  'Sandstone and shale, incl. Late Ordovician glacial deposits (Sarah)': 'حجر رملي وطفل صفحي، مع رواسب جليدية من الأوردوفيشي المتأخر (الصارة)',
+  'Sandstone and shale, incl. Late Ordovician glacial deposits (Sarah)': 'حجر رملي وطفل صفحي، مع رواسب جليدية من الأوردوفيشي المتأخر (صارة)',
   'Fluvial to shallow-marine sandstone; major aquifer': 'حجر رملي نهري إلى بحري ضحل؛ طبقة مائية رئيسية',
   'Island-arc volcanic and sedimentary rocks, ophiolites, gneiss and granites': 'صخور بركانية ورسوبية لأقواس جزر، وأفيوليت ونايس وجرانيت',
   '~{h} m': 'نحو {h} م',
   '<b>Cenozoic volcanics</b> are not part of the layered platform succession: the Yemen traps (flood basalts and silicic volcanics, c. 31–29 Ma) cap the Yemen highlands, and the harrats (alkali basalt fields, Miocene–Holocene) lie directly on the Shield.':
-    '<b>بركانيات حقب الحياة الحديثة</b> ليست جزءًا من تتابع الرصيف الطبقي: فمصاطب اليمن البازلتية (بازلت فيضي وبركانيات سيليسية، قبل نحو 31–29 مليون سنة) تعلو مرتفعات اليمن، والحرات (حقول بازلت قلوي، الميوسين–الهولوسين) تستقر مباشرة على الدرع.',
+    '<b>بركانيات حقب الحياة الحديثة</b> ليست جزءًا من تتابع الرصيف الطبقي: فبركانيات اليمن (بازلت الفيضانات وبركانيات سيليسية، قبل نحو 31–29 مليون سنة) تعلو مرتفعات اليمن، والحرات (حقول بازلت قلوي، الميوسين–الهولوسين) تستقر مباشرة على الدرع.',
   // Statistics notes, volcano mapping notes, photo credits
   'Photo': 'الصورة',
   'via {source}': 'عبر {source}',
@@ -698,7 +698,7 @@ const AR_CONTENT = {
   'The highlighted polygon is the mapped lava field; the point marks a chain of maars and cones.':
     'المضلع المحدد هو حقل الحمم المرسوم على الخريطة، والنقطة تحدد سلسلة من فوهات المار والمخاريط.',
   'Lies within the Oligocene–Miocene Yemen traps on the 1:2,000,000 map; the Holocene field is not mapped separately, so the point is the GVP location.':
-    'يقع ضمن مصاطب اليمن البازلتية من الأوليجوسين–الميوسين على خريطة 1:2,000,000؛ وحقل الهولوسين غير مرسوم على حدة، فالنقطة هي موقع GVP.',
+    'يقع ضمن بركانيات اليمن من الأوليجوسين–الميوسين على خريطة 1:2,000,000؛ وحقل الهولوسين غير مرسوم على حدة، فالنقطة هي موقع GVP.',
   'Red Sea island: not mapped as volcanic rock in the generalized geology.': 'جزيرة في البحر الأحمر: غير مرسومة كصخور بركانية في الجيولوجيا المعمّمة.',
   'This small field is not mapped separately in the 1:2,000,000 geology; the point is the GVP location.':
     'هذا الحقل الصغير غير مرسوم على حدة في جيولوجيا 1:2,000,000؛ والنقطة هي موقع GVP.',
@@ -707,19 +707,19 @@ const AR_CONTENT = {
     'يفصل أكثر من نصف مليار سنة بين صخور القاعدة لما قبل الكمبري (ارتفاعها النموذجي {base}) والصخور النارية لحقب الحياة الحديثة ({ign})، وكلها تقريبًا حمم، ومع ذلك فلهما أعلى ارتفاعين نموذجيين على الخريطة. وهما متجاورتان: يقع معظمهما على الجانب الغربي من الجزيرة العربية، الذي ارتفع مع انفتاح البحر الأحمر خلال آخر 30 مليون سنة تقريبًا.',
   'Yemen is the roof of Arabia, and it is built of lava': 'اليمن سقف الجزيرة العربية، وهو مبني من الحمم',
   'About 30 million years ago, huge eruptions stacked lava flow upon lava flow across Yemen. What is left of that pile, the Yemen traps, typically stands at {traps}. Its highest point here, {top} m, is on Jabal an-Nabi Shu\'ayb, the highest mountain of the Arabian Peninsula.':
-    'قبل نحو 30 مليون سنة كدّست ثورانات هائلة تدفقات الحمم بعضها فوق بعض في أنحاء اليمن. وما بقي من هذا الركام، أي مصاطب اليمن البازلتية، ارتفاعه النموذجي {traps}. وأعلى نقطة فيه هنا، {top} م، على جبل النبي شعيب، أعلى جبال شبه الجزيرة العربية.',
+    'قبل نحو 30 مليون سنة كدّست ثورانات هائلة تدفقات الحمم بعضها فوق بعض في أنحاء اليمن. وما بقي من هذا الركام، أي بركانيات اليمن، ارتفاعه النموذجي {traps}. وأعلى نقطة فيه هنا، {top} م، على جبل النبي شعيب، أعلى جبال شبه الجزيرة العربية.',
   'The Shield is a tilted tabletop': 'الدرع سطح طاولة مائل',
   'Come from the Red Sea and the Hijaz–Asir escarpment is a wall, with a crest near 3,000 m in Asir. Come from the east and you barely notice the climb, because the top slopes gently down towards the interior until younger layers cover it. That tilt is why the Shield has such a long bar: the middle 80% of it lies anywhere from {lo} to {hi} m.':
     'إن جئت من البحر الأحمر بدا جرف الحجاز–عسير جدارًا تقارب قمته 3,000 م في عسير. وإن جئت من الشرق فلن تكاد تلاحظ الصعود، لأن السطح ينحدر برفق نحو الداخل حتى تغطيه طبقات أحدث. وهذا الميل هو سبب طول شريط الدرع: فالـ80% الوسطى من مساحته تقع بين {lo} و{hi} م.',
   'Walk east towards the Gulf and you walk downhill through time': 'سِر شرقًا نحو الخليج تنزل عبر الزمن',
   'The layers beside the Shield lie like a stack of slightly tilted pages. Heading east, each page you step onto is younger, and usually lower: Paleozoic ({pz}), Cretaceous ({k}), Paleogene–Neogene ({pg}), and finally the loose sand and gravel on top ({surf}).':
-    'الطبقات المجاورة للدرع أشبه بكومة صفحات مائلة قليلًا. وكلما اتجهت شرقًا كانت الصفحة التالية أحدث، وأخفض في الغالب: حقب الحياة القديمة ({pz})، ثم الكريتاسي ({k})، ثم الباليوجين–النيوجين ({pg})، وأخيرًا الرمال والحصى السائبة في الأعلى ({surf}).',
+    'الطبقات المجاورة للدرع أشبه بكومة صفحات مائلة قليلًا. وكلما اتجهت شرقًا كانت الصفحة التالية أحدث، وأخفض في الغالب: حقب الحياة القديمة ({pz})، ثم الطباشيري ({k})، ثم الباليوجين–النيوجين ({pg})، وأخيرًا الرمال والحصى المفككة في الأعلى ({surf}).',
   'The Jurassic breaks the pattern': 'الجوراسي يكسر القاعدة',
   'It is younger than the Triassic, so it should sit lower. Instead it is higher: {j} against {tr}. Part of the answer is Yemen, where Jurassic rocks are carried up into the highlands ({jsw}). Leave out the south-west and the Hajar Mountains and the gap shrinks to {gap} m, but it is still there. In central Arabia, hard Jurassic limestone forms the Tuwaiq escarpment, the long cliff west of Riyadh.':
     'هو أحدث من الترياسي، فكان ينبغي أن يكون أخفض منه، لكنه أعلى: {j} مقابل {tr}. وجزء من التفسير في اليمن، حيث رُفعت صخور الجوراسي إلى المرتفعات ({jsw}). وإذا استثنينا الجنوب الغربي وجبال الحجر تقلّص الفرق إلى {gap} م، لكنه يبقى قائمًا. وفي وسط الجزيرة العربية يكوّن الحجر الجيري الجوراسي الصلب جرف طويق، وهو الجرف الطويل غرب الرياض.',
-  'The Cretaceous leads a double life': 'للكريتاسي وجهان',
+  'The Cretaceous leads a double life': 'للطباشيري وجهان',
   'Most of it is modest, open country, typically {k}. But it also climbs to {ksw} m in the Yemen highlands and {khaj} m in the Hajar Mountains. In the Hajar, this class includes a slab of ancient ocean floor, the Semail ophiolite, that was pushed up onto Arabia in the Late Cretaceous.':
-    'معظمه أراضٍ مفتوحة متواضعة الارتفاع، ارتفاعها النموذجي {k}. لكنه يصعد أيضًا إلى {ksw} م في مرتفعات اليمن و{khaj} م في جبال الحجر. وتشمل هذه الفئة في جبال الحجر شريحة من قاع محيط قديم، هي أفيوليت سمائل، دُفعت فوق الجزيرة العربية في الكريتاسي المتأخر.',
+    'معظمه أراضٍ مفتوحة متواضعة الارتفاع، ارتفاعها النموذجي {k}. لكنه يصعد أيضًا إلى {ksw} م في مرتفعات اليمن و{khaj} م في جبال الحجر. وتشمل هذه الفئة في جبال الحجر شريحة من قاع محيط قديم، هي أفيوليت سمائل، دُفعت فوق الجزيرة العربية في الطباشيري المتأخر.',
   'Salt flats hug sea level, but sand climbs': 'السبخات تلازم مستوى البحر، أما الرمال فتصعد',
   'Sabkhas, the salt flats of the coast and of closed inland basins, are the lowest ground here: half of their area lies below {sab}. Dune sand is less predictable. Its typical elevation is {sand}, but the sands of the An Nafud area in the north lie on a plateau at about {nafud}.':
     'السبخات، وهي المسطحات الملحية على الساحل وفي الأحواض الداخلية المغلقة، أخفض الأراضي هنا: نصف مساحتها دون {sab}. أما رمال الكثبان فأقل انتظامًا: ارتفاعها النموذجي {sand}، لكن رمال منطقة النفود في الشمال تقع على هضبة ارتفاعها نحو {nafud}.',

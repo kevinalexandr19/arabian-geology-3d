@@ -4,7 +4,7 @@ Versions follow [semantic versioning](https://semver.org/): major for a change i
 
 ## [Unreleased]
 
-Arabic interface (first draft, wording not yet reviewed by an Arabic-speaking geologist):
+Arabic interface (wording checked against Arabic sources, see `notebooks/ar_sources.md`; not yet reviewed by an Arabic-speaking geologist):
 
 - A language button (العربية / English) in the panel, or beside Legend and Explore on phones. The choice is remembered; `?lang=ar` opens the site in Arabic.
 - Arabic panel, legend, windows, map buttons, tour and place titles, and names on the map. The page is mirrored; the map, the charts and the elevation profile are not. Digits stay Western.
