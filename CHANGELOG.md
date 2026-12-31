@@ -4,13 +4,15 @@ Versions follow [semantic versioning](https://semver.org/): major for a change i
 
 ## [Unreleased]
 
-The viewer can be used with the keyboard alone, on phones the map keeps most of the screen, and the interface is available in Arabic.
-
 Arabic interface (first draft, wording not yet reviewed by an Arabic-speaking geologist):
 
 - A language button (العربية / English) in the panel, or beside Legend and Explore on phones. The choice is remembered; `?lang=ar` opens the site in Arabic.
 - Arabic panel, legend, windows, map buttons, tour and place titles, and names on the map. The page is mirrored; the map, the charts and the elevation profile are not. Digits stay Western.
 - Arabic tour captions, place cards, popups, photo captions, statistics notes and stratigraphic column (the column is mirrored too). Only citations, author and licence names, and the source codes stay in English.
+
+## [1.3.0] — 2026-12-31
+
+The viewer can be used with the keyboard alone, and on phones the map keeps most of the screen.
 
 Keyboard and screen readers:
 
@@ -18,7 +20,6 @@ Keyboard and screen readers:
 - "Skip to the map" is the first tab stop, and a Keyboard shortcuts window lists the keys.
 - Tour stops and profile results are announced to screen readers.
 - With the system's "reduce motion" setting, the camera jumps to a place instead of flying. Orbit still turns, because it only starts on request.
-
 - Cards (tour stops, geosites, capitals, volcanoes) take the focus when opened from a button. Esc closes them and returns the focus to that button; on a phone, where that button is in the folded panel, to the button that opened the panel.
 - Tab stays inside an open window (elevation statistics, stratigraphic column, about). The profile window does not hold the focus.
 - Esc closes one thing at a time, the topmost first.
@@ -28,7 +29,7 @@ Keyboard and screen readers:
 
 Phones:
 
-- Cards show the title, two lines and the buttons; **Details** unfolds the photo and the full text. They take 13–17% of the screen instead of 28–42%.
+- Cards show the title, two lines and the buttons; **Details** unfolds the photo and the full text. They take 13–22% of the screen instead of 18–42%.
 - The panel takes half the screen instead of 62%, keeps its × in view and opens one section at a time. A second button, **Explore**, opens it at the tour and the places.
 - Windows take 72% of the screen instead of 91–93%, with the map visible above. Their explanations are folded under "How to read this", and the × stays in reach while scrolling (on desktop too).
 - The stratigraphic column is redrawn for narrow screens, at a readable text size.
@@ -109,6 +110,7 @@ First tagged release. It covers all the work from 2026-11-04 to 2026-12-17.
 - README with rebuild steps, sources and licences; published on GitHub Pages from `/docs`.
 - `TODO.md` with open items; `CITATION.cff`.
 
+[1.3.0]: https://github.com/kevinalexandr19/arabian-geology-3d/releases/tag/v1.3.0
 [1.2.1]: https://github.com/kevinalexandr19/arabian-geology-3d/releases/tag/v1.2.1
 [1.2.0]: https://github.com/kevinalexandr19/arabian-geology-3d/releases/tag/v1.2.0
 [1.1.1]: https://github.com/kevinalexandr19/arabian-geology-3d/releases/tag/v1.1.1
