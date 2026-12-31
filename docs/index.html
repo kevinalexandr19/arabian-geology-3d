@@ -20,6 +20,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
   <link rel="stylesheet" href="style.css">
+  <script src="i18n.js"></script>
 </head>
 <body>
   <button type="button" id="skip" class="skip">Skip to the map</button>
@@ -27,6 +28,8 @@
     <header class="panel-head">
       <h1>Arabia 3D</h1>
       <p class="subtitle">Geology × topography of the Arabian Peninsula</p>
+      <button type="button" class="lang" data-lang="ar" lang="ar" translate="no">العربية</button>
+      <button type="button" class="lang" data-lang="en" lang="en" translate="no" hidden>English</button>
       <button id="panel-close" class="panel-close" aria-label="Hide panel">×</button>
     </header>
 
@@ -127,6 +130,8 @@
   <div class="pills">
     <button type="button" id="panel-open" class="panel-open" aria-label="Show legend">Legend</button>
     <button type="button" id="explore-open" class="panel-open" aria-label="Explore: tour, sites, capitals and volcanoes">Explore</button>
+    <button type="button" class="panel-open" data-lang="ar" lang="ar" translate="no">العربية</button>
+    <button type="button" class="panel-open" data-lang="en" lang="en" translate="no" hidden>English</button>
   </div>
   <main id="map"></main>
   <p id="map-help" class="sr-only">Arrow keys pan, plus and minus zoom, Shift with the arrow keys rotates and tilts. Enter shows what is at the crosshair in the centre of the map.</p>
@@ -216,23 +221,23 @@
       <table class="keys">
         <tbody>
           <tr><th scope="rowgroup" colspan="2">Everywhere</th></tr>
-          <tr><td><kbd>Tab</kbd> <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Next or previous control</td></tr>
-          <tr><td><kbd>Enter</kbd> <kbd>Space</kbd></td><td>Press the button, switch the class or overlay</td></tr>
-          <tr><td><kbd>Esc</kbd></td><td>Close the window, popup, card or tool on top</td></tr>
+          <tr><td translate="no"><kbd>Tab</kbd> <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Next or previous control</td></tr>
+          <tr><td translate="no"><kbd>Enter</kbd> <kbd>Space</kbd></td><td>Press the button, switch the class or overlay</td></tr>
+          <tr><td translate="no"><kbd>Esc</kbd></td><td>Close the window, popup, card or tool on top</td></tr>
         </tbody>
         <tbody>
           <tr><th scope="rowgroup" colspan="2">On the map</th></tr>
-          <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>Pan</td></tr>
-          <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td>Zoom</td></tr>
-          <tr><td><kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd></td><td>Rotate</td></tr>
-          <tr><td><kbd>Shift</kbd>+<kbd>↑</kbd> <kbd>↓</kbd></td><td>Tilt</td></tr>
-          <tr><td><kbd>Enter</kbd></td><td>Show what is at the crosshair; with the profile tool open, set the start and end points</td></tr>
+          <tr><td translate="no"><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>Pan</td></tr>
+          <tr><td translate="no"><kbd>+</kbd> <kbd>−</kbd></td><td>Zoom</td></tr>
+          <tr><td translate="no"><kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd></td><td>Rotate</td></tr>
+          <tr><td translate="no"><kbd>Shift</kbd>+<kbd>↑</kbd> <kbd>↓</kbd></td><td>Tilt</td></tr>
+          <tr><td translate="no"><kbd>Enter</kbd></td><td>Show what is at the crosshair; with the profile tool open, set the start and end points</td></tr>
         </tbody>
         <tbody>
           <tr><th scope="rowgroup" colspan="2">On the profile chart</th></tr>
-          <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Move along the line</td></tr>
-          <tr><td><kbd>Page Up</kbd> <kbd>Page Down</kbd></td><td>Move in larger steps</td></tr>
-          <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>Go to the start or the end</td></tr>
+          <tr><td translate="no"><kbd>←</kbd> <kbd>→</kbd></td><td>Move along the line</td></tr>
+          <tr><td translate="no"><kbd>Page Up</kbd> <kbd>Page Down</kbd></td><td>Move in larger steps</td></tr>
+          <tr><td translate="no"><kbd>Home</kbd> <kbd>End</kbd></td><td>Go to the start or the end</td></tr>
         </tbody>
       </table>
     </section>
@@ -252,12 +257,12 @@
       </header>
       <div class="about-body">
         <div class="about-author">
-          <div class="avatar" aria-hidden="true">KG</div>
+          <div class="avatar" translate="no" aria-hidden="true">KG</div>
           <div>
-            <p class="author">Kevin Alexander Gomez</p>
+            <p class="author" translate="no">Kevin Alexander Gomez</p>
             <p class="links">
-              <a href="https://www.linkedin.com/in/kevin-alexander-gomez/" target="_blank" rel="noopener">LinkedIn</a>
-              <a href="https://github.com/kevinalexandr19" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://www.linkedin.com/in/kevin-alexander-gomez/" target="_blank" rel="noopener" translate="no">LinkedIn</a>
+              <a href="https://github.com/kevinalexandr19" target="_blank" rel="noopener" translate="no">GitHub</a>
               <a href="https://github.com/kevinalexandr19/arabian-geology-3d" target="_blank" rel="noopener">Source code</a>
             </p>
           </div>
@@ -265,20 +270,20 @@
         <p class="dedication">Dedicated to King Fahd University of Petroleum and Minerals (KFUPM) and its College of Petroleum Engineering and Geosciences (CPG).</p>
         <h3 class="win-h3">Data and software</h3>
         <ul class="credits">
-          <li><span class="cred-k">Geology</span><span><a href="https://doi.org/10.3133/ofr97470B" target="_blank" rel="noopener">USGS Open-File Report 97-470-B</a> (geo2bg; Pollastro, Karshbaum &amp; Viger, after the USGS–ARAMCO 1963 map). Public domain.</span></li>
-          <li><span class="cred-k">Terrain</span><span><a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles</a> (Mapzen; SRTM, GMTED2010, ETOPO1).</span></li>
-          <li><span class="cred-k">Roads</span><span>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL.</span></li>
-          <li><span class="cred-k">Redrawn outlines</span><span>© ESA WorldCover project 2021 (CC BY 4.0); Copernicus DEM (© DLR, © Airbus, EU and ESA); modified Copernicus Sentinel-2 data (2025–2026).</span></li>
-          <li><span class="cred-k">Volcanoes</span><span><a href="https://volcano.si.edu/" target="_blank" rel="noopener">Smithsonian Global Volcanism Program</a>, Volcanoes of the World (doi:10.5479/si.GVP.VOTW5).</span></li>
-          <li><span class="cred-k">Plates</span><span>Bird (2003), <a href="https://doi.org/10.1029/2001GC000252" target="_blank" rel="noopener">PB2002 plate boundary model</a>; GeoJSON by H. Ahlenius / Nordpil (ODC-BY 1.0).</span></li>
-          <li><span class="cred-k">Photos</span><span>Geosite photos from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>; author and licence under each photo.</span></li>
-          <li><span class="cred-k">Stratigraphy</span><span>Generalized after Powers et al. (1966, USGS PP 560-D), Le Nindre et al. (1990) and Sharland et al. (2001).</span></li>
-          <li><span class="cred-k">Cities</span><span><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. Public domain.</span></li>
-          <li><span class="cred-k">Map library</span><span><a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre GL JS</a> (BSD-3).</span></li>
+          <li><span class="cred-k">Geology</span><span lang="en" translate="no"><a href="https://doi.org/10.3133/ofr97470B" target="_blank" rel="noopener">USGS Open-File Report 97-470-B</a> (geo2bg; Pollastro, Karshbaum &amp; Viger, after the USGS–ARAMCO 1963 map). Public domain.</span></li>
+          <li><span class="cred-k">Terrain</span><span lang="en" translate="no"><a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles</a> (Mapzen; SRTM, GMTED2010, ETOPO1).</span></li>
+          <li><span class="cred-k">Roads</span><span lang="en" translate="no">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL.</span></li>
+          <li><span class="cred-k">Redrawn outlines</span><span lang="en" translate="no">© ESA WorldCover project 2021 (CC BY 4.0); Copernicus DEM (© DLR, © Airbus, EU and ESA); modified Copernicus Sentinel-2 data (2025–2026).</span></li>
+          <li><span class="cred-k">Volcanoes</span><span lang="en" translate="no"><a href="https://volcano.si.edu/" target="_blank" rel="noopener">Smithsonian Global Volcanism Program</a>, Volcanoes of the World (doi:10.5479/si.GVP.VOTW5).</span></li>
+          <li><span class="cred-k">Plates</span><span lang="en" translate="no">Bird (2003), <a href="https://doi.org/10.1029/2001GC000252" target="_blank" rel="noopener">PB2002 plate boundary model</a>; GeoJSON by H. Ahlenius / Nordpil (ODC-BY 1.0).</span></li>
+          <li><span class="cred-k">Photos</span><span lang="en" translate="no">Geosite photos from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>; author and licence under each photo.</span></li>
+          <li><span class="cred-k">Stratigraphy</span><span lang="en" translate="no">Generalized after Powers et al. (1966, USGS PP 560-D), Le Nindre et al. (1990) and Sharland et al. (2001).</span></li>
+          <li><span class="cred-k">Cities</span><span lang="en" translate="no"><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. Public domain.</span></li>
+          <li><span class="cred-k">Map library</span><span lang="en" translate="no"><a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre GL JS</a> (BSD-3).</span></li>
         </ul>
         <p class="disclaimer">Generalized 1:2,000,000-scale map for teaching and outreach; not for site-specific use.</p>
       </div>
-      <footer class="about-foot made">Made with <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> · Version 1.3.0 · Last updated <time datetime="2026-12-31">31 December 2026</time></footer>
+      <footer class="about-foot made" lang="en" translate="no">Made with <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> · Version 1.3.0 · Last updated <time datetime="2026-12-31">31 December 2026</time></footer>
     </section>
   </div>
 
@@ -286,6 +291,7 @@
   <div id="readout" class="readout" hidden></div>
 
   <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+  <script src="ar.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

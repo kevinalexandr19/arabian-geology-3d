@@ -115,6 +115,7 @@ Screenshots written by `ui_check.py`, `view3d_check.py`, `m4_screenshots.py` and
 | `python notebooks/contacts_before_after.py` | before/after maps of the contact adjustment → `notebooks/contacts/*.png` |
 | `python notebooks/make_preview.py` | renders the 1200×630 link-preview card → `docs/preview.png` |
 | `python notebooks/ui_check.py` | interface check, desktop and phone: loading message, cursor readout against the terrain tile, legend toggles, the three windows (statistics against `elev_stats.json`), overlay toggles, popup, Explore cards, tour and profile tool → PASS/FAIL lines and `notebooks/ui_*.png` |
+| `python notebooks/ar_check.py` | Arabic interface, desktop and phone: no missing or unmarked English text, same numbers as the English, mirrored layout, language button → PASS/FAIL lines and `notebooks/ar_review.csv` (terms and texts for review) |
 | `python notebooks/colour_blind_check.py` | the eight class colours under protanopia, deuteranopia and tritanopia → `notebooks/colour_blind_check.csv` and `.png` |
 | `python notebooks/polygon_audit.py` | status of the geology polygons → `data/geology_polygons_report.md` and `data/geology_polygons_flags.csv` |
 | `python notebooks/view3d_check.py` | 3D-view check: exaggeration against zoom, Display sliders, 2D / 3D, Orbit, flags on the terrain, popups against point-in-polygon and the profile tool on the exaggerated terrain → PASS/FAIL lines and `notebooks/view3d_*.png` |
@@ -122,7 +123,7 @@ Screenshots written by `ui_check.py`, `view3d_check.py`, `m4_screenshots.py` and
 | `python notebooks/m4_screenshots.py` | one screenshot per tour stop → `notebooks/m4_*.png` |
 | `python notebooks/live_check.py` | the same kind of check against the live Pages URL → `notebooks/m5_*.png` |
 
-GitHub Actions runs `ui_check.py` (desktop and phone) and `view3d_check.py` on every pull request ([`checks.yml`](.github/workflows/checks.yml)); the screenshots are attached to the run for seven days.
+GitHub Actions runs `ui_check.py` and `ar_check.py` (desktop and phone) and `view3d_check.py` on every pull request ([`checks.yml`](.github/workflows/checks.yml)); the screenshots are attached to the run for seven days.
 
 When you publish changes, update the version and the "Last updated" date in `docs/index.html` by hand, add an entry to [`CHANGELOG.md`](CHANGELOG.md), update `version` and `date-released` in [`CITATION.cff`](CITATION.cff), and tag the release (`vMAJOR.MINOR.PATCH`). Versions follow semantic versioning: major for a change in the classification or extent, minor for new features, patch for fixes.
 
@@ -130,7 +131,7 @@ When you publish changes, update the version and the "Last updated" date in `doc
 
 ```
 .github/       workflows/checks.yml: the viewer checks on each pull request
-docs/          the published site: index.html, app.js, style.css, favicons, preview.png, .nojekyll
+docs/          the published site: index.html, app.js, i18n.js and ar.js (Arabic), style.css, favicons, preview.png, .nojekyll
 docs/img/      photos/*.jpg: credited Commons photos for the geosite, capital and tour cards
 docs/data/     web layers: geology.geojson, cities.geojson, roads.geojson, units.json, elev_stats.json,
                volcanoes.geojson, plates.geojson, geoheritage.geojson
@@ -207,6 +208,7 @@ The OSM data are Geofabrik extracts (`gcc-states`, `yemen`, 2026-11-03) filtered
 
 `docs/` is the whole site, with no build step: `index.html`, `app.js`, `style.css` and `data/`. It uses MapLibre GL JS 5.6.0 from unpkg and no basemap (plain background, so no third-party borders). Terrain and hillshade come from the AWS Terrarium tiles; label glyphs (Noto Sans) from `demotiles.maplibre.org`. The page loads ~8.5 MB of GeoJSON uncompressed, ~2.2 MB gzipped. `docs/.nojekyll` tells GitHub Pages to serve the files as is, without a Jekyll build.
 
+- **Arabic** (`?lang=ar`, or the language button): English is the source language. `docs/i18n.js` picks the language and `t('English text')` looks the text up in `docs/ar.js`; edit the Arabic there. The English text is the key, so after changing an English caption, description or note, change its key in `ar.js` too; until then that text shows in English, and `ar_check.py` names it. City names come from `scripts/cities.csv` (`name_ar`), other map names from `ar.js`. Joined Arabic letters on the map need the `@mapbox/mapbox-gl-rtl-text` 0.3.0 plugin (BSD-2-Clause, from unpkg), loaded only in Arabic. In Arabic the card is on the right, so fixed tour cameras are shifted 110 px to the left.
 - **Tour stops** are the `STOPS` array in `docs/app.js`: a `camera` preset (or `bounds` fitted to the screen, for the overview stops), caption and `marks` (`marks.dim` fades every class not listed). Flags sit on the z7 DEM maxima near each summit (heights are the commonly quoted values). Flags and area labels are DOM markers, so terrain never hides them. The dashed escarpment traces for Asir and Tuwaiq were derived from the z7 Terrarium mosaic (steepest eastward rise over ~5–7 km every 0.25° of latitude) and are approximate at the ~1–5 km level. The tour waits ~4.5 s after each 3.5 s flight.
 - **Explore cards** reuse the tour caption (`showPlace` in `docs/app.js`). Geoheritage cameras (zoom, pitch, bearing) are columns in `scripts/geoheritage.csv`; volcanic fields open at zoom 8, single edifices at 10.5.
 - **Elevation profile:** 400 samples on a straight lon/lat line, elevations decoded from Terrarium tiles at a zoom that suits the line length (z12 below 25 km down to z7 above 800 km), geology by point-in-polygon on `geology.geojson`. The chart's vertical exaggeration is computed from its own axes.

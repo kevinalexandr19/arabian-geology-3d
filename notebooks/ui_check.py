@@ -882,9 +882,9 @@ def keyboard(page):
     want = page.evaluate("""() => ['#legend input', '#bookmarks button', '.placelist button', '#panel input[type=range]', '.toggles input', '#panel summary', '[data-open]'].map((s) => document.querySelectorAll(s).length)""")
     n_panel = sum(s["where"] == "panel" for s in stops)
     check("keyboard: Tab goes through the skip button, panel, map, map buttons and intro card in that order; every stop has a name and a focus ring and is in view",
-          order == ["page", "panel", "map", "intro"] and ids[0] == "skip" and not bad_stops(stops) and all(want) and n_panel == sum(want) + 5      # + All on, All off, Play tour, Home, Auto
+          order == ["page", "panel", "map", "intro"] and ids[0] == "skip" and not bad_stops(stops) and all(want) and n_panel == sum(want) + 6      # + language button, All on, All off, Play tour, Home, Auto
           and {"exag", "exag-auto", "shade", "light", "opacity", "tour-play", "tour-home", "all-on", "all-off", "tilt-btn", "orbit-btn", "ve-chip"} <= set(ids),
-          stops=len(stops), in_panel=n_panel, expected_in_panel=sum(want) + 5, order=order, bad=bad_stops(stops))
+          stops=len(stops), in_panel=n_panel, expected_in_panel=sum(want) + 6, order=order, bad=bad_stops(stops))
 
     press(page, "#legend input", "Space")
     off = page.evaluate(LEGEND)["items"][0][2:]

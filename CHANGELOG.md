@@ -2,6 +2,14 @@
 
 Versions follow [semantic versioning](https://semver.org/): major for a change in the geology classification or the map extent, minor for new features, patch for fixes.
 
+## [Unreleased]
+
+Arabic interface (wording checked against Arabic sources, see `notebooks/ar_sources.md`; not yet reviewed by an Arabic-speaking geologist):
+
+- A language button (العربية / English) in the panel, or beside Legend and Explore on phones. The choice is remembered; `?lang=ar` opens the site in Arabic.
+- Arabic panel, legend, windows, map buttons, tour and place titles, and names on the map. The page is mirrored; the map, the charts and the elevation profile are not. Digits stay Western.
+- Arabic tour captions, place cards, popups, photo captions, statistics notes and stratigraphic column (the column is mirrored too). Only citations, author and licence names, and the source codes stay in English.
+
 ## [1.3.0] — 2026-12-31
 
 The viewer can be used with the keyboard alone, and on phones the map keeps most of the screen.
