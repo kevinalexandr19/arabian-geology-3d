@@ -859,6 +859,7 @@ def key_profile(page):
 
 def key_map(page):
     """MapLibre's own keys: the arrow keys pan the map and + zooms in when the map has the focus."""
+    page.evaluate("map.jumpTo({ bearing: 0 })")      # north up: the Orbit check before this can leave the map turned, and 'right' is then not east
     page.locator(".maplibregl-canvas").focus()
     ring = focus(page)["ring"]
     a = page.evaluate("({ c: map.getCenter().toArray(), z: map.getZoom() })")
