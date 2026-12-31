@@ -751,7 +751,7 @@ kbd {
 
 /* ---- Arabic (html dir="rtl"): the page is mirrored through the logical properties above; here is the rest ---- */
 [dir="rtl"] * { letter-spacing: 0 !important; }   /* spacing would break the joined letters */
-[dir="rtl"] #map, [dir="rtl"] .schart, [dir="rtl"] .prof-chart, [dir="rtl"] .strat-svg, [dir="rtl"] .depth-key { direction: ltr; }   /* not mirrored */
+[dir="rtl"] #map, [dir="rtl"] .schart, [dir="rtl"] .prof-chart, [dir="rtl"] .depth-key { direction: ltr; }   /* not mirrored */
 [dir="rtl"] .maplibregl-popup-content, [dir="rtl"] .flag-cloth, [dir="rtl"] .area-label, [dir="rtl"] .ve-chip { direction: rtl; }
 [dir="rtl"] .maplibregl-popup-close-button { right: auto; left: 0; }
 [dir="rtl"] .maplibregl-ctrl-bottom-left .ve-chip { clear: none; margin: 6px 0 10px 6px; }
@@ -764,7 +764,8 @@ kbd {
 [dir="rtl"] .readout { font-family: system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 [dir="rtl"] .sec > summary::after, [dir="rtl"] .subsec > summary::after { content: "◂"; }
 [dir="rtl"] .sec[open] > summary::after, [dir="rtl"] .subsec[open] > summary::after { transform: rotate(-90deg); }
-[dir="rtl"] .dedication, [dir="rtl"] .disclaimer { font-style: normal; }
+[dir="rtl"] .strat-svg { direction: rtl; }
+[dir="rtl"] .strat-svg .un2, [dir="rtl"] .dedication, [dir="rtl"] .disclaimer { font-style: normal; }
 [dir="rtl"] [lang="en"]:not(button) { direction: ltr; }
 [dir="rtl"] .slabel { direction: rtl; }
 [dir="rtl"] .pop th { padding: 1px 0 1px 8px; }

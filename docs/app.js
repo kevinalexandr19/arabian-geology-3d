@@ -464,29 +464,34 @@ function buildStats(classes, e) {
   // What the numbers show: wording fixed, numbers read from elev_stats.json. Plain language, descriptive only: no
   // significance claims (neighbouring pixels are not independent). Each note: [L1 classes for the swatches, title, text].
   const V = 'Cenozoic igneous rocks', PG = 'Paleogene-Neogene sedimentary', SURF = 'Neogene-Quaternary surficial deposits';
-  const m = (st) => `<b>${fmt(st.median)} m</b>`;
+  const m = (st) => `<b>${fmt(st.median)} ${t('m')}</b>`;
   const J = e.regional.Jurassic, TR = e.regional.Triassic, K = e.regional.Cretaceous;
   const traps = L2['Yemen traps (Oligocene-Miocene)'], sab = L2.Sabkha, sand = L2['Eolian sand'], nafud = e.regional['Eolian sand'].nafud;
   const notes = [
     [[BASEMENT, V], 'The oldest rocks and the youngest lavas share the high ground',
-      `The Precambrian basement (typically ${m(L1[BASEMENT])}) and the Cenozoic igneous rocks (${m(L1[V])}), nearly all of them lava, are more than half a billion years apart in age, yet they have the two highest typical elevations on the map. They are neighbours: most of both lies along the western side of Arabia, which was pushed up as the Red Sea opened over roughly the last 30 million years.`],
+      'The Precambrian basement (typically {base}) and the Cenozoic igneous rocks ({ign}), nearly all of them lava, are more than half a billion years apart in age, yet they have the two highest typical elevations on the map. They are neighbours: most of both lies along the western side of Arabia, which was pushed up as the Red Sea opened over roughly the last 30 million years.',
+      { base: m(L1[BASEMENT]), ign: m(L1[V]) }],
     [[V], 'Yemen is the roof of Arabia, and it is built of lava',
-      `About 30 million years ago, huge eruptions stacked lava flow upon lava flow across Yemen. What is left of that pile, the Yemen traps, typically stands at ${m(traps)}. Its highest point here, ${fmt(traps.max)} m, is on Jabal an-Nabi Shu'ayb, the highest mountain of the Arabian Peninsula.`],
+      "About 30 million years ago, huge eruptions stacked lava flow upon lava flow across Yemen. What is left of that pile, the Yemen traps, typically stands at {traps}. Its highest point here, {top} m, is on Jabal an-Nabi Shu'ayb, the highest mountain of the Arabian Peninsula.",
+      { traps: m(traps), top: fmt(traps.max) }],
     [[BASEMENT], 'The Shield is a tilted tabletop',
-      `Come from the Red Sea and the Hijaz–Asir escarpment is a wall, with a crest near 3,000 m in Asir. Come from the east and you barely notice the climb, because the top slopes gently down towards the interior until younger layers cover it. That tilt is why the Shield has such a long bar: the middle 80% of it lies anywhere from ${fmt(L1[BASEMENT].p10)} to ${fmt(L1[BASEMENT].p90)} m.`],
+      'Come from the Red Sea and the Hijaz–Asir escarpment is a wall, with a crest near 3,000 m in Asir. Come from the east and you barely notice the climb, because the top slopes gently down towards the interior until younger layers cover it. That tilt is why the Shield has such a long bar: the middle 80% of it lies anywhere from {lo} to {hi} m.',
+      { lo: fmt(L1[BASEMENT].p10), hi: fmt(L1[BASEMENT].p90) }],
     [['Paleozoic', 'Cretaceous', PG, SURF], 'Walk east towards the Gulf and you walk downhill through time',
-      `The layers beside the Shield lie like a stack of slightly tilted pages. Heading east, each page you step onto is younger, and usually lower: Paleozoic (${m(L1.Paleozoic)}), Cretaceous (${m(L1.Cretaceous)}), Paleogene–Neogene (${m(L1[PG])}), and finally the loose sand and gravel on top (${m(L1[SURF])}).`],
+      'The layers beside the Shield lie like a stack of slightly tilted pages. Heading east, each page you step onto is younger, and usually lower: Paleozoic ({pz}), Cretaceous ({k}), Paleogene–Neogene ({pg}), and finally the loose sand and gravel on top ({surf}).',
+      { pz: m(L1.Paleozoic), k: m(L1.Cretaceous), pg: m(L1[PG]), surf: m(L1[SURF]) }],
     [['Jurassic', 'Triassic'], 'The Jurassic breaks the pattern',
-      `It is younger than the Triassic, so it should sit lower. Instead it is higher: ${m(L1.Jurassic)} against ${m(L1.Triassic)}. Part of the answer is Yemen, where Jurassic rocks are carried up into the highlands (${m(J.southwest)}). Leave out the south-west and the Hajar Mountains and the gap shrinks to ${fmt(J.rest.median - TR.rest.median)} m, but it is still there. In central Arabia, hard Jurassic limestone forms the Tuwaiq escarpment, the long cliff west of Riyadh.`],
+      'It is younger than the Triassic, so it should sit lower. Instead it is higher: {j} against {tr}. Part of the answer is Yemen, where Jurassic rocks are carried up into the highlands ({jsw}). Leave out the south-west and the Hajar Mountains and the gap shrinks to {gap} m, but it is still there. In central Arabia, hard Jurassic limestone forms the Tuwaiq escarpment, the long cliff west of Riyadh.',
+      { j: m(L1.Jurassic), tr: m(L1.Triassic), jsw: m(J.southwest), gap: fmt(J.rest.median - TR.rest.median) }],
     [['Cretaceous'], 'The Cretaceous leads a double life',
-      `Most of it is modest, open country, typically ${m(L1.Cretaceous)}. But it also climbs to ${fmt(K.southwest.max)} m in the Yemen highlands and ${fmt(K.hajar.max)} m in the Hajar Mountains. In the Hajar, this class includes a slab of ancient ocean floor, the Semail ophiolite, that was pushed up onto Arabia in the Late Cretaceous.`],
+      'Most of it is modest, open country, typically {k}. But it also climbs to {ksw} m in the Yemen highlands and {khaj} m in the Hajar Mountains. In the Hajar, this class includes a slab of ancient ocean floor, the Semail ophiolite, that was pushed up onto Arabia in the Late Cretaceous.',
+      { k: m(L1.Cretaceous), ksw: fmt(K.southwest.max), khaj: fmt(K.hajar.max) }],
     [[SURF], 'Salt flats hug sea level, but sand climbs',
-      `Sabkhas, the salt flats of the coast and of closed inland basins, are the lowest ground here: half of their area lies below ${m(sab)}. Dune sand is less predictable. Its typical elevation is ${m(sand)}, but the sands of the An Nafud area in the north lie on a plateau at about ${m(nafud)}.`],
+      'Sabkhas, the salt flats of the coast and of closed inland basins, are the lowest ground here: half of their area lies below {sab}. Dune sand is less predictable. Its typical elevation is {sand}, but the sands of the An Nafud area in the north lie on a plateau at about {nafud}.',
+      { sab: m(sab), sand: m(sand), nafud: m(nafud) }],
   ];
-  const list = document.getElementById('stats-notes');
-  if (AR) { list.lang = 'en'; list.dir = 'ltr'; }   // these texts have no Arabic yet
-  list.innerHTML = notes.map(([cls, title, text]) =>
-    `<li><h4><span class="note-sw" aria-hidden="true">${cls.map((c) => `<span class="sw" style="background:${colour[c]}"></span>`).join('')}</span>${title}</h4><p>${text}</p></li>`).join('');
+  document.getElementById('stats-notes').innerHTML = notes.map(([cls, title, text, vars]) =>
+    `<li><h4><span class="note-sw" aria-hidden="true">${cls.map((c) => `<span class="sw" style="background:${colour[c]}"></span>`).join('')}</span>${t(title)}</h4><p>${t(text, vars)}</p></li>`).join('');
 
   const head = `<tr>${['Class', 'min', 'p10', 'median', 'p90', 'max', 'pixels'].map((h) => `<th>${t(h)}</th>`).join('')}</tr>`;
   const body = classes.filter((c) => L1[c.name]).map((c) => {
@@ -729,7 +734,7 @@ map.on('click', (e) => {
     (road ? `<p class="road">${t('Road')}: ${roadText(road.properties)}</p>` : '') +
     `<details><summary>${t('Details')}</summary><table>` +
     `<tr><th>${t('ID')}</th><td class="pid"><bdi>${esc(p.pid)}</bdi></td></tr>` +
-    `<tr><th>${t('Unit')}</th>${content('td', '', `${p.GLG} — ${u.description}`)}</tr>` +
+    `<tr><th>${t('Unit')}</th><td><bdi>${esc(p.GLG)}</bdi> — ${esc(t(u.description))}</td></tr>` +
     (formations ? `<tr><th>${t('Includes')}</th>${content('td', '', formations)}</tr>` : '') +
     (p.contact_adjusted ? `<tr><th>${t('Outline')}</th><td>${t(OUTLINE_NOTE[p.contact_adjusted] || OUTLINE_NOTE[1])}</td></tr>` : '') +
     `<tr><th>${t('Source')}</th><td><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.short)}</a></td></tr>` +
@@ -1217,17 +1222,19 @@ function photoFigure(p) {
     ? `<a href="${esc(p.photo_licence_url)}" target="_blank" rel="noopener">${esc(p.photo_licence)}</a>`
     : esc(p.photo_licence);
   return `<figure class="cap-photo"><a href="${esc(p.photo_page)}" target="_blank" rel="noopener">` +
-    `<img src="${esc(p.photo)}" width="${esc(p.photo_w)}" height="${esc(p.photo_h)}" alt="${esc(p.photo_caption)}"></a>` +
-    `<figcaption${contentLang(p.photo_caption)}>${esc(p.photo_caption)}. Photo: <a href="${esc(p.photo_page)}" target="_blank" rel="noopener">${esc(p.photo_author)}</a>` +
-    `${p.photo_licence && p.photo_licence !== 'Used with credit' ? `, ${lic}` : ''}${p.photo_via ? `, via ${esc(p.photo_via)}` : ''} (resized).</figcaption></figure>`;
+    `<img src="${esc(p.photo)}" width="${esc(p.photo_w)}" height="${esc(p.photo_h)}" alt="${esc(t(p.photo_caption))}"></a>` +
+    `<figcaption>${esc(t(p.photo_caption))}. ${t('Photo')}: <a href="${esc(p.photo_page)}" target="_blank" rel="noopener"><bdi>${esc(p.photo_author)}</bdi></a>` +
+    `${p.photo_licence && p.photo_licence !== 'Used with credit' ? `${t(', ')}<bdi>${lic}</bdi>` : ''}${p.photo_via ? `${t(', ')}${t('via {source}', { source: `<bdi>${esc(p.photo_via)}</bdi>` })}` : ''} ${t('(resized)')}.</figcaption></figure>`;
 }
 
 const VOLC_MAPPED = {
-  centred: (p) => `The highlighted polygons are the mapped lava field; the point sits at its centre${p.moved_km >= 1 ? ` (${fmt(p.moved_km)} km from the GVP reference point)` : ''}.`,
-  override: () => 'The highlighted polygon is the mapped lava field; the point marks a chain of maars and cones.',
-  traps: () => 'Lies within the Oligocene–Miocene Yemen traps on the 1:2,000,000 map; the Holocene field is not mapped separately, so the point is the GVP location.',
-  island: () => 'Red Sea island: not mapped as volcanic rock in the generalized geology.',
-  not_mapped: () => 'This small field is not mapped separately in the 1:2,000,000 geology; the point is the GVP location.',
+  centred: (p) => (p.moved_km >= 1
+    ? t('The highlighted polygons are the mapped lava field; the point sits at its centre ({km} km from the GVP reference point).', { km: fmt(p.moved_km) })
+    : t('The highlighted polygons are the mapped lava field; the point sits at its centre.')),
+  override: () => t('The highlighted polygon is the mapped lava field; the point marks a chain of maars and cones.'),
+  traps: () => t('Lies within the Oligocene–Miocene Yemen traps on the 1:2,000,000 map; the Holocene field is not mapped separately, so the point is the GVP location.'),
+  island: () => t('Red Sea island: not mapped as volcanic rock in the generalized geology.'),
+  not_mapped: () => t('This small field is not mapped separately in the 1:2,000,000 geology; the point is the GVP location.'),
 };
 
 function placeBody(kind, p) {
@@ -1235,7 +1242,7 @@ function placeBody(kind, p) {
   const facts = [t(p.type), t(p.rock), p.elev_m != null ? t('summit {h} m', { h: fmt(p.elev_m) }) : ''].filter(Boolean).map(esc).join(' · ');
   return photoFigure(p) + `<p class="cap-facts"><b>${t('Last eruption')}: ${esc(yearText(p.last_eruption))}</b><br>${facts}</p>` +
     (p.note ? content('p', '', p.note) : '') +
-    (VOLC_MAPPED[p.mapped] ? content('p', 'cap-src', VOLC_MAPPED[p.mapped](p)) : '') +
+    (VOLC_MAPPED[p.mapped] ? `<p class="cap-src">${esc(VOLC_MAPPED[p.mapped](p))}</p>` : '') +
     `<p class="cap-src">${t('Source')}: <a href="https://volcano.si.edu/volcano.cfm?vn=${esc(p.vnum)}" target="_blank" rel="noopener"><bdi>Smithsonian GVP, volcano ${esc(p.vnum)}</bdi></a></p>`;
 }
 
@@ -1712,6 +1719,7 @@ function stratSVG() {
   // Phone: narrow bars and one or two short lines per unit, so the text is shown at its real size.
   const small = isPhone();
   const W = small ? 348 : 660, perX = 0, perW = small ? 24 : 118, colX = perW + (small ? 4 : 8), colW = small ? 84 : 130, txtX = colX + colW + 18;
+  const mx = (x) => (AR ? W - x : x), dir = AR ? -1 : 1;
   const hOf = (u) => (u.lith === 'base' ? (small ? 46 : 62) : Math.max(small ? (u.esc ? 46 : 32) : 26, Math.round(u.th * 0.11)));
   const short = (text) => text.replace(/ \(.*\)$/, '');
   const widthOf = (u) => colW * (u.res === 3 ? 1 : u.res === 2 ? 0.8 : 0.6);
@@ -1722,32 +1730,33 @@ function stratSVG() {
     for (const u of g.units) {
       const h = hOf(u), w = widthOf(u);
       const top = u.lith === 'base'
-        ? `M${colX},${y + 6} q${w / 8},-8 ${w / 4},0 t${w / 4},0 t${w / 4},0 t${w / 4},0 V${y + h} H${colX} Z`
-        : `M${colX},${y} H${colX + w} V${y + h} H${colX} Z`;
+        ? `M${mx(colX)},${y + 6} q${dir * w / 8},-8 ${dir * w / 4},0 t${dir * w / 4},0 t${dir * w / 4},0 t${dir * w / 4},0 V${y + h} H${mx(colX)} Z`
+        : `M${mx(colX)},${y} H${mx(colX + w)} V${y + h} H${mx(colX)} Z`;
       body += `<path d="${top}" fill="${c}" stroke="rgba(0,0,0,.45)" stroke-width="1"/>` +
         `<path d="${top}" fill="url(#p-${u.lith})" stroke="none"/>`;
-      if (u.esc) body += `<text x="${colX + w + 4}" y="${y + 13}" class="esc">▲</text>`;
+      if (u.esc) body += `<text x="${mx(colX + w + 4)}" y="${y + 13}" class="esc">▲</text>`;
       const mid = y + h / 2;
       if (small) {
         const t0 = mid - (u.esc ? 10 : 3);
-        body += `<text x="${txtX}" y="${t0}" class="un">${esc(short(u.n))}</text>` +
-          `<text x="${txtX}" y="${t0 + 13}" class="ua">${esc(short(u.age))}${u.th ? ` · ~${fmt(u.th)} m` : ''}</text>` +
-          (u.esc ? `<text x="${txtX}" y="${t0 + 26}" class="ua escn">${esc(u.esc)}</text>` : '');
-      } else body += `<text x="${txtX}" y="${mid - (h >= 34 ? 6 : 1)}" class="un">${esc(u.n)}` +
-        (u.th ? ` <tspan class="th">~${fmt(u.th)} m</tspan>` : '') + `</text>` +
-        `<text x="${txtX}" y="${mid + (h >= 34 ? 8 : 11)}" class="ua">${esc(u.age)}${u.esc ? ` · <tspan class="escn">${esc(u.esc)}</tspan>` : ''}</text>` +
-        (h >= 48 ? `<text x="${txtX}" y="${mid + 21}" class="un2">${esc(u.note)}</text>` : '');
-      body += `<title>${esc(`${u.n} — ${u.age}. ${u.note}`)}</title>`;
+        body += `<text x="${mx(txtX)}" y="${t0}" class="un">${esc(short(t(u.n)))}</text>` +
+          `<text x="${mx(txtX)}" y="${t0 + 13}" class="ua">${esc(short(t(u.age)))}${u.th ? ` · ${t('~{h} m', { h: fmt(u.th) })}` : ''}</text>` +
+          (u.esc ? `<text x="${mx(txtX)}" y="${t0 + 26}" class="ua escn">${esc(t(u.esc))}</text>` : '');
+      } else body += `<text x="${mx(txtX)}" y="${mid - (h >= 34 ? 6 : 1)}" class="un">${esc(t(u.n))}` +
+        (u.th ? ` <tspan class="th">${t('~{h} m', { h: fmt(u.th) })}</tspan>` : '') + `</text>` +
+        `<text x="${mx(txtX)}" y="${mid + (h >= 34 ? 8 : 11)}" class="ua">${esc(t(u.age))}${u.esc ? ` · <tspan class="escn">${esc(t(u.esc))}</tspan>` : ''}</text>` +
+        (h >= 48 ? `<text x="${mx(txtX)}" y="${mid + 21}" class="un2">${esc(t(u.note))}</text>` : '');
+      body += `<title>${esc(`${t(u.n)} — ${t(u.age)}. ${t(u.note)}`)}</title>`;
       y += h;
     }
-    const lines = g.period.includes('–') && y - y0 >= 40 ? g.period.replace('–', '–\n').split('\n') : [g.period];
-    const px = perX + perW / 2, py = (y0 + y) / 2;
+    const period = t(g.period);
+    const lines = period.includes('–') && y - y0 >= 40 ? period.replace('–', '–\n').split('\n') : [period];
+    const px = mx(perX + perW / 2), py = (y0 + y) / 2;
     if (small) {
-      per += `<rect x="${perX}" y="${y0}" width="${perW}" height="${y - y0}" fill="${c}" stroke="rgba(0,0,0,.45)"/>` +
-        (y - y0 >= 90 ? `<text transform="translate(${px + 4} ${py}) rotate(-90)" text-anchor="middle" class="per${DARK_FILL.has(g.cls) ? ' on-dark' : ''}">${esc(g.period)}</text>` : '');
-    } else per += `<rect x="${perX}" y="${y0}" width="${perW}" height="${y - y0}" fill="${c}" stroke="rgba(0,0,0,.45)"/>` +
-      `<text x="${perX + perW / 2}" y="${(y0 + y) / 2 + 4 - (lines.length - 1) * 6}" text-anchor="middle" class="per${DARK_FILL.has(g.cls) ? ' on-dark' : ''}">` +
-      lines.map((s, k) => `<tspan x="${perX + perW / 2}" dy="${k ? 12 : 0}">${esc(s)}</tspan>`).join('') + `</text>`;
+      per += `<rect x="${mx(perX + (AR ? perW : 0))}" y="${y0}" width="${perW}" height="${y - y0}" fill="${c}" stroke="rgba(0,0,0,.45)"/>` +
+        (y - y0 >= 90 ? `<text transform="translate(${px + 4} ${py}) rotate(-90)" text-anchor="middle" class="per${DARK_FILL.has(g.cls) ? ' on-dark' : ''}">${esc(period)}</text>` : '');
+    } else per += `<rect x="${mx(perX + (AR ? perW : 0))}" y="${y0}" width="${perW}" height="${y - y0}" fill="${c}" stroke="rgba(0,0,0,.45)"/>` +
+      `<text x="${px}" y="${(y0 + y) / 2 + 4 - (lines.length - 1) * 6}" text-anchor="middle" class="per${DARK_FILL.has(g.cls) ? ' on-dark' : ''}">` +
+      lines.map((s, k) => `<tspan x="${px}" dy="${k ? 12 : 0}">${esc(s)}</tspan>`).join('') + `</text>`;
   }
   const pat = `<defs>
     <pattern id="p-sand" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="rgba(0,0,0,.45)"/><circle cx="6" cy="6" r=".9" fill="rgba(0,0,0,.45)"/></pattern>
@@ -1757,10 +1766,10 @@ function stratSVG() {
     <pattern id="p-mixed" width="16" height="10" patternUnits="userSpaceOnUse"><path d="M0 0H16M4 0V5M0 5H16" stroke="rgba(0,0,0,.33)" stroke-width=".8"/><path d="M8 7.5H13" stroke="rgba(0,0,0,.4)" stroke-width=".9"/></pattern>
     <pattern id="p-base" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M3 3l3 6 3-6" fill="none" stroke="rgba(0,0,0,.4)" stroke-width=".9"/></pattern>
   </defs>`;
-  return `<svg viewBox="0 0 ${W} ${y + 10}" class="strat-svg"${AR ? ' lang="en"' : ''} role="img" aria-label="${t('Generalized stratigraphic column of the Arabian Platform')}">${pat}${per}${body}</svg>` +
+  return `<svg viewBox="0 0 ${W} ${y + 10}" class="strat-svg" role="img" aria-label="${t('Generalized stratigraphic column of the Arabian Platform')}">${pat}${per}${body}</svg>` +
     `<div class="strat-key"><span><i class="k-sand"></i>${t('Sandstone')}</span><span><i class="k-lime"></i>${t('Limestone / dolomite')}</span><span><i class="k-shale"></i>${t('Shale')}</span>` +
     `<span><i class="k-anhy"></i>${t('Anhydrite / gypsum')}</span><span><i class="k-mixed"></i>${t('Mixed carbonate–clastic')}</span><span><i class="k-base"></i>${t('Crystalline basement')}</span><span>${t('▲ escarpment-former')}</span></div>` +
-    `<p class="strat-vol"${AR ? ' lang="en" dir="ltr"' : ''}><i style="background:${colour['Cenozoic igneous rocks'] || '#D9B400'}"></i><span><b>Cenozoic volcanics</b> are not part of the layered platform succession: the Yemen traps (flood basalts and silicic volcanics, c. 31–29 Ma) cap the Yemen highlands, and the harrats (alkali basalt fields, Miocene–Holocene) lie directly on the Shield.</span></p>`;
+    `<p class="strat-vol"><i style="background:${colour['Cenozoic igneous rocks'] || '#D9B400'}"></i><span>${t('<b>Cenozoic volcanics</b> are not part of the layered platform succession: the Yemen traps (flood basalts and silicic volcanics, c. 31–29 Ma) cap the Yemen highlands, and the harrats (alkali basalt fields, Miocene–Holocene) lie directly on the Shield.')}</span></p>`;
 }
 document.querySelector('[data-open="strat-win"]').addEventListener('click', () => {
   const box = document.getElementById('strat-col');

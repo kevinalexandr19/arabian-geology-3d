@@ -24,7 +24,11 @@ function t(text, vars) {
   return vars ? s.replace(/\{(\w+)\}/g, (_, k) => vars[k]) : s;
 }
 /** Attributes for an element that holds content (not interface) text: marks it as English while it has no Arabic. */
-const contentLang = (text) => (AR && !Object.hasOwn(AR_TEXT, text) ? ' lang="en" dir="ltr"' : '');
+const contentLang = (text) => {
+  if (!AR || !text || Object.hasOwn(AR_TEXT, text)) return '';
+  untranslated.add(text);
+  return ' lang="en" dir="ltr"';
+};
 /** Content text as an escaped HTML element. */
 const content = (tag, cls, text) =>
   `<${tag}${cls ? ` class="${cls}"` : ''}${contentLang(text)}>${esc(AR && Object.hasOwn(AR_TEXT, text) ? AR_TEXT[text] : text)}</${tag}>`;
