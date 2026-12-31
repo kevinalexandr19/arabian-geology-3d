@@ -17,7 +17,9 @@ Status (2026-12-26): milestones M1–M5 are done. Open items, grouped by area.
 - [x] Cretaceous changed from `#6DBE45` to `#097F08` (owner decision, 2026-12-24).
 
 ## Deferred features (owner decisions in CLAUDE.md)
-- [ ] Arabic UI (Arabic city names are already in `scripts/cities.csv`).
+- [x] Arabic interface (2026-12-31): `docs/i18n.js`, `docs/ar.js`, checked by `notebooks/ar_check.py`.
+- [ ] Arabic terms: review by an Arabic-speaking geologist (`notebooks/ar_terms.csv`, last column for corrections).
+- [ ] Arabic for the longer texts (tour captions, place cards, popup age and rock type, statistics notes, stratigraphic column): owner to decide.
 - [ ] Aeromagnetic overlay.
 - [ ] Mineral occurrences, in a separate Arabian Shield repo.
 

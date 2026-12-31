@@ -4,7 +4,13 @@ Versions follow [semantic versioning](https://semver.org/): major for a change i
 
 ## [Unreleased]
 
-The viewer can be used with the keyboard alone, and on phones the map keeps most of the screen.
+The viewer can be used with the keyboard alone, on phones the map keeps most of the screen, and the interface is available in Arabic.
+
+Arabic interface (first draft, terms not yet reviewed by an Arabic-speaking geologist):
+
+- A language button (العربية / English) in the panel, or beside Legend and Explore on phones. The choice is remembered; `?lang=ar` opens the site in Arabic.
+- Arabic panel, legend, windows, map buttons, tour and place titles, and names on the map. The page is mirrored; the map, the charts and the elevation profile are not. Digits stay Western.
+- Still in English: tour captions, place descriptions, age and rock type in popups, the notes in Elevation statistics, the units of the stratigraphic column, photo captions and source citations.
 
 Keyboard and screen readers:
 

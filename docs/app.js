@@ -12,6 +12,15 @@ const GVP_ATTR = 'Volcanoes: <a href="https://volcano.si.edu/">Smithsonian Globa
 const PB_ATTR = 'Plate boundaries: <a href="https://doi.org/10.1029/2001GC000252">Bird (2003)</a>, ' +
   '<a href="https://github.com/fraxen/tectonicplates">Ahlenius/Nordpil</a> (ODC-BY)';
 
+translatePage();   // index.html in the language of the page (i18n.js, ar.js)
+// Arabic: the page is mirrored (panel and cards on the right), so the map buttons go to the left. The map is not.
+const END = AR ? 'left' : 'right';
+const mirrored = (p) => (AR ? { ...p, left: p.right, right: p.left } : p);   // camera padding
+// Arabic letters are joined, and written from right to left, by this MapLibre plugin.
+if (AR) maplibregl.setRTLTextPlugin('https://unpkg.com/@mapbox/mapbox-gl-rtl-text@0.3.0/dist/mapbox-gl-rtl-text.js', false);
+// Name of a map feature. Cities carry their Arabic name (scripts/cities.csv); the other names are in ar.js.
+const NAME = AR ? ['coalesce', ['get', 'name_ar'], ['match', ['get', 'name'], ...Object.entries(AR_TERMS).flat(), ['get', 'name']]] : ['get', 'name'];
+
 const DEFAULT_EXAG = 1.5;
 const DEFAULT_OPACITY = 0.75;
 
@@ -53,7 +62,7 @@ const isSideways = () => isPhone() && window.innerWidth > 700;
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Home view: whole peninsula. Phones get a flatter camera and room below for the intro card.
 const HOME_PITCH = () => (isPhone() ? 20 : 45);
-const HOME_PADDING = () => (isSideways() ? { top: 15, bottom: 45, left: 20, right: 60 } : isPhone() ? { top: 60, bottom: 170, left: 10, right: 10 } : 30);
+const HOME_PADDING = () => (isSideways() ? mirrored({ top: 15, bottom: 45, left: 20, right: 60 }) : isPhone() ? { top: 60, bottom: 170, left: 10, right: 10 } : 30);
 
 const style = {
   version: 8,
@@ -210,7 +219,7 @@ const style = {
     {
       id: 'volcs-label', type: 'symbol', source: 'volcanoes', minzoom: 5.5,
       layout: {
-        'text-field': ['get', 'name'], 'text-font': FONT_BOLD, 'text-size': 11.5,
+        'text-field': NAME, 'text-font': FONT_BOLD, 'text-size': 11.5,
         'text-variable-anchor': ['top', 'bottom', 'right', 'left'], 'text-radial-offset': 0.9, 'text-padding': 2,
       },
       paint: { 'text-color': '#9a3412', 'text-halo-color': 'rgba(255,255,255,0.95)', 'text-halo-width': 1.6 },
@@ -218,7 +227,7 @@ const style = {
     {
       id: 'sites-label', type: 'symbol', source: 'sites', minzoom: 6,
       layout: {
-        'text-field': ['get', 'name'], 'text-font': FONT_BOLD, 'text-size': 11.5,
+        'text-field': NAME, 'text-font': FONT_BOLD, 'text-size': 11.5,
         'text-variable-anchor': ['top', 'bottom', 'right', 'left'], 'text-radial-offset': 0.9, 'text-padding': 2,
         'text-max-width': 12,
       },
@@ -238,8 +247,8 @@ const style = {
     {
       id: 'tour-line-label', type: 'symbol', source: 'tour', filter: ['==', ['geometry-type'], 'LineString'],
       layout: {
-        'symbol-placement': 'line', 'text-field': ['get', 'name'], 'text-font': FONT_BOLD,
-        'text-size': 13, 'text-offset': [0, -1.1], 'text-letter-spacing': 0.05, 'symbol-spacing': 320,
+        'symbol-placement': 'line', 'text-field': NAME, 'text-font': FONT_BOLD,
+        'text-size': 13, 'text-offset': [0, -1.1], 'text-letter-spacing': AR ? 0 : 0.05, 'symbol-spacing': 320,
       },
       paint: { 'text-color': '#b3122e', 'text-halo-color': '#ffffff', 'text-halo-width': 2 },
     },
@@ -272,7 +281,7 @@ function cityLayers() {
     layers.push({
       id: `city-label-${t.id}`, type: 'symbol', source: 'cities', minzoom: t.minzoom, filter: t.filter,
       layout: {
-        'text-field': ['get', 'name'],
+        'text-field': NAME,
         'text-font': ['case', capital, ['literal', FONT_BOLD], ['literal', FONT]],
         'text-size': ['case', capital, 14, ['<=', ['get', 'scalerank'], 4], 13, 12],
         'text-variable-anchor': ['left', 'right', 'top', 'bottom'],
@@ -303,9 +312,14 @@ const map = new maplibregl.Map({
   rotateDegreesPerPixelMoved: 0.25,
   attributionControl: false,
   hash: true,
+  locale: Object.fromEntries(Object.entries({
+    'AttributionControl.ToggleAttribution': 'Toggle attribution', 'Map.Title': 'Map', 'Marker.Title': 'Map marker',
+    'NavigationControl.ResetBearing': 'Reset bearing to north', 'NavigationControl.ZoomIn': 'Zoom in',
+    'NavigationControl.ZoomOut': 'Zoom out', 'Popup.Close': 'Close popup', 'ScaleControl.Meters': 'm', 'ScaleControl.Kilometers': 'km',
+  }).map(([k, v]) => [k, t(v)])),
 });
 
-map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), `top-${END}`);
 // Vertical exaggeration in force (it changes with zoom in Auto mode), on the same line as the scale bar: added
 // before it, so it comes after it in the DOM and floats to its left. Click: Display section.
 map.addControl({
@@ -314,7 +328,7 @@ map.addControl({
     b.type = 'button';
     b.id = 've-chip';
     b.className = 'maplibregl-ctrl ve-chip';
-    b.title = 'Vertical exaggeration of the 3D terrain (set in Display)';
+    b.title = t('Vertical exaggeration of the 3D terrain (set in Display)');
     b.onclick = () => {
       const sec = document.querySelector('details.controls');
       openSection(sec);
@@ -326,12 +340,12 @@ map.addControl({
     return b;
   },
   onRemove() { this.el.remove(); },
-}, 'bottom-right');
-map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-right');
+}, `bottom-${END}`);
+map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), `bottom-${END}`);
 map.addControl(new maplibregl.AttributionControl({
   compact: true,
   customAttribution: '<a href="https://maplibre.org/">MapLibre</a>',
-}), 'bottom-right');
+}), `bottom-${END}`);
 
 map.on('load', () => {
   applyExag();   // switches the 3D terrain on (see Display: vertical exaggeration)
@@ -375,7 +389,8 @@ function loadContacts() {
 }
 map.on('load', () => { map.on('zoom', loadContacts); loadContacts(); });
 
-const fmt = (v) => v.toLocaleString('en-US').replace('-', '−');
+// In Arabic text a left-to-right mark keeps the minus sign in front of its number.
+const fmt = (v) => v.toLocaleString('en-US').replace('-', AR ? '\u200e−' : '−');
 
 function buildLegend(classes) {
   const ul = document.getElementById('legend');
@@ -386,7 +401,7 @@ function buildLegend(classes) {
     li.innerHTML =
       `<label><input type="checkbox" checked>` +
       `<span class="swatch" style="background:${c.colour}"></span>` +
-      `<span class="name">${c.name}</span></label>`;
+      `<span class="name">${t(c.name)}</span></label>`;
     li.querySelector('input').addEventListener('change', (e) => {
       if (e.target.checked) enabled.add(c.name); else enabled.delete(c.name);
       applyClassFilter();
@@ -420,7 +435,7 @@ const L2_FEATURES = [  // [L2 label in elev_stats.json, short name, parent L1 cl
 
 function boxPlot(st, colour) {
   const c = (v) => Math.min(Math.max(v, 0), ELEV_MAX) / ELEV_MAX * 100;
-  const tip = `min ${fmt(st.min)} · p10 ${fmt(st.p10)} · median ${fmt(st.median)} · p90 ${fmt(st.p90)} · max ${fmt(st.max)} m`;
+  const tip = t('min {min} · p10 {p10} · median {median} · p90 {p90} · max {max} m', Object.fromEntries(['min', 'p10', 'median', 'p90', 'max'].map((k) => [k, fmt(st[k])])));
   return `<div class="strack" title="${tip}">` +
     `<span class="whisk" style="left:${c(st.min)}%;width:${c(st.max) - c(st.min)}%"></span>` +
     `<span class="box" style="left:${c(st.p10)}%;width:${c(st.p90) - c(st.p10)}%;background:${colour}"></span>` +
@@ -428,12 +443,12 @@ function boxPlot(st, colour) {
 }
 
 function chart(rows) {
-  const ticks = [0, 1000, 2000, 3000].map((t) =>
-    `<span style="left:${t / ELEV_MAX * 100}%">${fmt(t)}${t === 3000 ? ' m' : ''}</span>`).join('');
+  const ticks = [0, 1000, 2000, 3000].map((v) =>
+    `<span style="left:${v / ELEV_MAX * 100}%">${fmt(v)}${v === 3000 ? ` ${t('m')}` : ''}</span>`).join('');
   return rows.map(([name, st, colour]) =>
-    `<div class="srow"><span class="slabel"><span class="sw" style="background:${colour}"></span>${esc(name)}</span>` +
+    `<div class="srow"><span class="slabel"><span class="sw" style="background:${colour}"></span><bdi>${esc(t(name))}</bdi></span>` +
     `${boxPlot(st, colour)}<span class="smed">${fmt(st.median)}</span></div>`).join('') +
-    `<div class="srow saxis"><span></span><div class="sticks">${ticks}</div><span class="smed">median</span></div>`;
+    `<div class="srow saxis"><span></span><div class="sticks">${ticks}</div><span class="smed">${t('median')}</span></div>`;
 }
 
 function buildStats(classes, e) {
@@ -468,13 +483,15 @@ function buildStats(classes, e) {
     [[SURF], 'Salt flats hug sea level, but sand climbs',
       `Sabkhas, the salt flats of the coast and of closed inland basins, are the lowest ground here: half of their area lies below ${m(sab)}. Dune sand is less predictable. Its typical elevation is ${m(sand)}, but the sands of the An Nafud area in the north lie on a plateau at about ${m(nafud)}.`],
   ];
-  document.getElementById('stats-notes').innerHTML = notes.map(([cls, title, text]) =>
+  const list = document.getElementById('stats-notes');
+  if (AR) { list.lang = 'en'; list.dir = 'ltr'; }   // these texts have no Arabic yet
+  list.innerHTML = notes.map(([cls, title, text]) =>
     `<li><h4><span class="note-sw" aria-hidden="true">${cls.map((c) => `<span class="sw" style="background:${colour[c]}"></span>`).join('')}</span>${title}</h4><p>${text}</p></li>`).join('');
 
-  const head = '<tr><th>Class</th><th>min</th><th>p10</th><th>median</th><th>p90</th><th>max</th><th>pixels</th></tr>';
+  const head = `<tr>${['Class', 'min', 'p10', 'median', 'p90', 'max', 'pixels'].map((h) => `<th>${t(h)}</th>`).join('')}</tr>`;
   const body = classes.filter((c) => L1[c.name]).map((c) => {
     const st = L1[c.name];
-    return `<tr><td><span class="sw" style="background:${c.colour}"></span>${esc(c.name)}</td>` +
+    return `<tr><td><span class="sw" style="background:${c.colour}"></span>${esc(t(c.name))}</td>` +
       [st.min, st.p10, st.median, st.p90, st.max, st.n_px].map((v) => `<td>${fmt(v)}</td>`).join('') + '</tr>';
   }).join('');
   document.getElementById('stats-table').innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
@@ -492,7 +509,7 @@ function focusFirst(...els) {
 }
 // True if hiding this element would lose the focus (some browsers have already dropped it to the page by then).
 // Spoken by screen readers, not shown.
-const announce = (t) => { document.getElementById('live').textContent = t; };
+const announce = (text) => { document.getElementById('live').textContent = text; };
 document.getElementById('skip').onclick = () => map.getCanvas().focus();
 map.getCanvas().setAttribute('aria-describedby', 'map-help');
 const holdsFocus = (el) => el.contains(document.activeElement) || document.activeElement === document.body;
@@ -546,12 +563,13 @@ document.addEventListener('keydown', (e) => {
 const exag = document.getElementById('exag');
 const exagAuto = document.getElementById('exag-auto');
 const view3d = { auto: true, manual: DEFAULT_EXAG };
-const fmtX = (v) => `${v >= 9.95 ? Math.round(v) : v.toFixed(1)}×`;
+const times = (v) => (AR ? `\u200e${v}×\u200e` : `${v}×`);   // the marks keep × to the right of the number in Arabic
+const fmtX = (v) => times(v >= 9.95 ? Math.round(v) : v.toFixed(1));
 function showExag(v) {
-  document.getElementById('exag-val').textContent = view3d.auto ? `auto · ${fmtX(v)}` : fmtX(v);
+  document.getElementById('exag-val').textContent = view3d.auto ? `${t('auto')} · ${fmtX(v)}` : fmtX(v);
   if (view3d.auto) exag.value = v;   // in Auto the slider follows the zoom
   const chip = document.getElementById('ve-chip');
-  if (chip) chip.textContent = `Vertical ${fmtX(v)}`;
+  if (chip) chip.textContent = t('Vertical {x}', { x: fmtX(v) });
 }
 // The terrain is built once, with setTerrain. After that the factor is changed on the live terrain object: there
 // it is a shader uniform and a multiplier in MapLibre's elevation queries, so it can follow the zoom frame by
@@ -603,7 +621,7 @@ const LIGHT_FROM = ['north', 'north-east', 'east', 'south-east', 'south', 'south
 function applyRelief() {
   const k = parseFloat(shade.value), d = parseFloat(light.value);
   document.getElementById('shade-val').textContent = `${Math.round(k * 100)}%`;
-  document.getElementById('light-val').textContent = `from ${LIGHT_FROM[Math.round(d / 45) % 8]}`;
+  document.getElementById('light-val').textContent = t(`from ${LIGHT_FROM[Math.round(d / 45) % 8]}`);
   if (!map.getLayer('hillshade')) return;
   map.setPaintProperty('hillshade', 'hillshade-exaggeration', shadeExpr(k));
   map.setPaintProperty('hillshade', 'hillshade-illumination-direction', lightFan(d));
@@ -630,8 +648,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const ROAD_LAYERS = ['roads-motorway', 'roads-trunk', 'roads-primary'];
 
 function roadText(p) {
-  const parts = [p.ref, p.name_en].filter(Boolean).map(esc);
-  return `${parts.join(' · ') || '<i>unnamed</i>'} <span style="color:#5d6873">(${esc(p.class)})</span>`;
+  const parts = [p.ref, (AR && p.name_ar) || p.name_en].filter(Boolean).map((s) => `<bdi>${esc(s)}</bdi>`);
+  return `${parts.join(' · ') || `<i>${t('unnamed')}</i>`} <span style="color:#5d6873">(${esc(t(p.class))})</span>`;
 }
 
 let lastPopup = null;   // polygon or plate-boundary popup
@@ -652,7 +670,7 @@ function pickCentre() {
   if (capOpener === null) { focusCaption(canvas); return; }   // a place card opened
   capOpener = before;
   if (prof.on) return;
-  if (lastPopup === had) { announce('No mapped geology at the centre of the map.'); return; }
+  if (lastPopup === had) { announce(t('No mapped geology at the centre of the map.')); return; }
   const popup = lastPopup, box = popup.getElement().querySelector('.maplibregl-popup-content');
   box.tabIndex = -1;
   box.setAttribute('role', 'group');
@@ -704,17 +722,17 @@ map.on('click', (e) => {
   const [, rock, formations] = /^(.*?)\s*(?:\(([^()]*formations?[^()]*)\))?$/i.exec(u.lithology || '');
   const html =
     `<div class="pop geo">` +
-    `<h3><span class="swatch" style="background:${esc(p.level1_colour)}"></span><span class="cls">${esc(p.level1_class)}</span></h3>` +
-    (label ? `<p class="label">${esc(label)}</p>` : '') +
-    `<p class="age">${esc(u.age)}</p>` +
-    `<p class="lith">${esc(rock)}</p>` +
-    (road ? `<p class="road">Road: ${roadText(road.properties)}</p>` : '') +
-    `<details><summary>Details</summary><table>` +
-    `<tr><th>ID</th><td class="pid">${esc(p.pid)}</td></tr>` +
-    `<tr><th>Unit</th><td>${esc(p.GLG)} — ${esc(u.description)}</td></tr>` +
-    (formations ? `<tr><th>Includes</th><td>${esc(formations)}</td></tr>` : '') +
-    (p.contact_adjusted ? `<tr><th>Outline</th><td>${OUTLINE_NOTE[p.contact_adjusted] || OUTLINE_NOTE[1]}</td></tr>` : '') +
-    `<tr><th>Source</th><td><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.short)}</a></td></tr>` +
+    `<h3><span class="swatch" style="background:${esc(p.level1_colour)}"></span><span class="cls">${esc(t(p.level1_class))}</span></h3>` +
+    (label ? `<p class="label">${esc(t(label))}</p>` : '') +
+    content('p', 'age', u.age) +
+    content('p', 'lith', rock) +
+    (road ? `<p class="road">${t('Road')}: ${roadText(road.properties)}</p>` : '') +
+    `<details><summary>${t('Details')}</summary><table>` +
+    `<tr><th>${t('ID')}</th><td class="pid"><bdi>${esc(p.pid)}</bdi></td></tr>` +
+    `<tr><th>${t('Unit')}</th>${content('td', '', `${p.GLG} — ${u.description}`)}</tr>` +
+    (formations ? `<tr><th>${t('Includes')}</th>${content('td', '', formations)}</tr>` : '') +
+    (p.contact_adjusted ? `<tr><th>${t('Outline')}</th><td>${t(OUTLINE_NOTE[p.contact_adjusted] || OUTLINE_NOTE[1])}</td></tr>` : '') +
+    `<tr><th>${t('Source')}</th><td><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.short)}</a></td></tr>` +
     `</table></details></div>`;
   const popup = lastPopup = new maplibregl.Popup({ maxWidth: '280px' }).setLngLat(e.lngLat).setHTML(html).addTo(map);
   // The popup grows when the details open: let MapLibre choose its side of the point again.
@@ -902,16 +920,16 @@ function showCaption(i) {
   const st = STOPS[i];
   current = i;
   caption.classList.remove('place');
-  caption.querySelector('.cap-kicker').textContent = 'Tour';
-  caption.querySelector('h3').textContent = `${i + 1}. ${st.title}`;
+  caption.querySelector('.cap-kicker').textContent = t('Tour');
+  caption.querySelector('h3').textContent = `${i + 1}. ${t(st.title)}`;
   caption.dataset.kind = 'tour';
-  setCapBody(photoFigure(tourPhotos[`tour_${st.photo}`]) + `<p>${esc(st.caption)}</p>`);
+  setCapBody(photoFigure(tourPhotos[`tour_${st.photo}`]) + content('p', '', st.caption));
   document.querySelectorAll('.placelist button').forEach((b) => markCurrent(b, false));
-  document.getElementById('cap-count').textContent = `${i + 1} / ${STOPS.length}`;
+  document.getElementById('cap-count').textContent = t('{i} / {n}', { i: i + 1, n: STOPS.length });
   document.getElementById('cap-prev').disabled = i === 0;
   document.getElementById('cap-next').disabled = i === STOPS.length - 1;
   caption.hidden = false;
-  announce(`Tour, stop ${i + 1} of ${STOPS.length}: ${st.title}`);
+  announce(t('Tour, stop {i} of {n}: {title}', { i: i + 1, n: STOPS.length, title: t(st.title) }));
   document.querySelectorAll('#bookmarks button').forEach((b, j) => markCurrent(b, j === i));
 }
 // Flags are DOM markers: they stand upright on the terrain whatever the pitch.
@@ -919,7 +937,7 @@ let flagMarkers = [];
 function makeFlag(name, note, side, pole) {
   const el = document.createElement('div');
   el.className = side === 'left' ? 'flag flag-left' : 'flag';
-  el.innerHTML = `<div class="flag-cloth">${esc(name)}${note ? `<small>${esc(note)}</small>` : ''}</div><div class="flag-pole"${pole ? ` style="height:${pole}px"` : ''}></div>`;
+  el.innerHTML = `<div class="flag-cloth">${esc(t(name))}${note ? `<small>${esc(t(note))}</small>` : ''}</div><div class="flag-pole"${pole ? ` style="height:${pole}px"` : ''}></div>`;
   return el;
 }
 // keepTour: the caller sets the tour source itself right after. Two back-to-back setData calls on the same
@@ -948,13 +966,13 @@ function showMarks(i) {
   for (const [name, lon, lat] of mk.areas || []) {
     const el = document.createElement('div');
     el.className = 'area-label';
-    el.textContent = name;
+    el.textContent = t(name);
     flagMarkers.push(new maplibregl.Marker({ element: el, anchor: 'center', opacityWhenCovered: '1' })
       .setLngLat([lon, lat]).addTo(map));
   }
   const features = [
     ...(mk.lines || []).map(([name, coords]) => ({
-      type: 'Feature', properties: { name }, geometry: { type: 'LineString', coordinates: coords },
+      type: 'Feature', properties: { name: t(name) }, geometry: { type: 'LineString', coordinates: coords },
     })),
   ];
   const fc = { type: 'FeatureCollection', features };
@@ -989,9 +1007,10 @@ capMore.onclick = () => {
 
 // Phone: the card covers the top of the map (sideways: its left), so places and tour stops are framed in the free part.
 const cardBottom = () => (isSideways() ? 0 : caption.getBoundingClientRect().bottom - map.getContainer().getBoundingClientRect().top);
-const cardRight = () => (isSideways() ? caption.getBoundingClientRect().right : 0);
+// Width covered beside the card, from the edge of the screen it sits at (right in Arabic).
+const cardRight = () => (!isSideways() ? 0 : AR ? window.innerWidth - caption.getBoundingClientRect().left : caption.getBoundingClientRect().right);
 // Middle of the free part, measured from the middle of the map: half the size of the covered part.
-const belowCard = () => (isPhone() ? [cardRight() / 2, cardBottom() / 2] : [0, 0]);
+const belowCard = () => (isPhone() ? [(AR ? -1 : 1) * cardRight() / 2, cardBottom() / 2] : [0, 0]);
 
 // flyTo that ends with the camera centred on the ground at its target. MapLibre 5.6 works out the ground level
 // during a flight but then overwrites it with the level at the start, and leaves its updates off afterwards. From
@@ -1010,7 +1029,8 @@ function flyToGround(options) {
 // Overview stops are fitted to the visible map area (leaving room for the caption).
 function stopCamera(st) {
   if (st.camera) {
-    if (!isPhone()) return st.camera;
+    // Arabic: the card is on the right, where these cameras show their labels: shift the scene to the left.
+    if (!isPhone()) return AR ? { ...st.camera, offset: [-110, 0] } : st.camera;
     // Phone: these cameras were framed on a wide screen. Fit the stop's flags and labels into the free part below
     // the card, never closer than on desktop. Wide side margins: the tilted view spreads out towards the bottom.
     const m = st.marks, b = new maplibregl.LngLatBounds(st.camera.center, st.camera.center);
@@ -1021,7 +1041,7 @@ function stopCamera(st) {
     return { ...st.camera, center, zoom, offset: belowCard() };
   }
   // Desktop: keep the framed area clear of the caption card (top-left, ~460 px wide).
-  const padding = isPhone() ? { top: cardBottom() + 15, bottom: 30, left: cardRight() + 10, right: isSideways() ? 60 : 10 } : { top: 60, bottom: 40, left: 500, right: 60 };
+  const padding = mirrored(isPhone() ? { top: cardBottom() + 15, bottom: 30, left: cardRight() + 10, right: isSideways() ? 60 : 10 } : { top: 60, bottom: 40, left: 500, right: 60 });
   const cam = map.cameraForBounds(st.bounds, { padding, bearing: st.bearing || 0 });
   return { ...cam, pitch: st.pitch || 0, bearing: st.bearing || 0 };
 }
@@ -1082,7 +1102,7 @@ const bm = document.getElementById('bookmarks');
 STOPS.forEach((st, i) => {
   const b = document.createElement('button');
   b.type = 'button';
-  b.textContent = `${i + 1}. ${st.title}`;
+  b.textContent = `${i + 1}. ${t(st.title)}`;
   b.onclick = () => { stopTour(); goTo(i); focusCaption(b); };
   bm.appendChild(b);
 });
@@ -1121,7 +1141,7 @@ const loading = document.getElementById('loading');
 function hideLoading() { loading.hidden = true; }
 map.on('sourcedata', (e) => { if (e.sourceId === 'geology' && map.isSourceLoaded('geology')) hideLoading(); });
 map.on('error', (e) => {
-  if (e.sourceId === 'geology') { loading.textContent = 'Could not load the geology layer. Please reload.'; }
+  if (e.sourceId === 'geology') { loading.textContent = t('Could not load the geology layer. Please reload.'); }
 });
 
 // ---- Cursor readout: geographic coordinates + elevation ----
@@ -1164,17 +1184,18 @@ async function elevationAt(lng, lat, zoom) {
   return img.data[i] * 256 + img.data[i + 1] + img.data[i + 2] / 256 - 32768;
 }
 
-const hemi = (v, pos, neg) => `${Math.abs(v).toFixed(4)}° ${v >= 0 ? pos : neg}`;
+const latText = (v) => t(v >= 0 ? '{lat}° N' : '{lat}° S', { lat: Math.abs(v).toFixed(4) });
+const lonText = (v) => t(v >= 0 ? '{lon}° E' : '{lon}° W', { lon: Math.abs(v).toFixed(4) });
 let readoutSeq = 0;
 async function updateReadout(lngLat) {
   const seq = ++readoutSeq;
   const { lng, lat } = lngLat;
-  const coords = `${hemi(lat, 'N', 'S')}, ${hemi(lng, 'E', 'W')}`;
+  const coords = latText(lat) + t(', ') + lonText(lng);
   readout.hidden = false;
   readout.textContent = coords;
   const h = await elevationAt(lng, lat);
   if (seq !== readoutSeq) return;  // a newer position arrived meanwhile
-  readout.textContent = h == null ? coords : `${coords} · ${fmt(Math.round(h))} m`;
+  readout.textContent = h == null ? coords : `${coords} · ${fmt(Math.round(h))} ${t('m')}`;
 }
 let readoutTimer = null;
 map.on('mousemove', (e) => {
@@ -1187,7 +1208,7 @@ map.getCanvasContainer().addEventListener('mouseleave', () => { if (!isPhone()) 
 // ---- Explore: geoheritage sites and Holocene volcanoes ----
 // Lists in the panel; a click flies to the place and shows a card (like a tour stop, but outside the tour).
 const KIND_LABEL = { site: 'Geoheritage site', volc: 'Holocene volcano', cap: 'Capital' };
-const yearText = (y) => (y == null ? 'Holocene, date unknown' : y < 0 ? `${fmt(-y)} BCE` : y < 1500 ? `AD ${y}` : `${y}`);
+const yearText = (y) => (y == null ? t('Holocene, date unknown') : y < 0 ? t('{y} BCE', { y: fmt(-y) }) : y < 1500 ? t('AD {y}', { y }) : `${y}`);
 
 // Photo (Wikimedia Commons, credited with author and licence as the licences require).
 function photoFigure(p) {
@@ -1197,7 +1218,7 @@ function photoFigure(p) {
     : esc(p.photo_licence);
   return `<figure class="cap-photo"><a href="${esc(p.photo_page)}" target="_blank" rel="noopener">` +
     `<img src="${esc(p.photo)}" width="${esc(p.photo_w)}" height="${esc(p.photo_h)}" alt="${esc(p.photo_caption)}"></a>` +
-    `<figcaption>${esc(p.photo_caption)}. Photo: <a href="${esc(p.photo_page)}" target="_blank" rel="noopener">${esc(p.photo_author)}</a>` +
+    `<figcaption${contentLang(p.photo_caption)}>${esc(p.photo_caption)}. Photo: <a href="${esc(p.photo_page)}" target="_blank" rel="noopener">${esc(p.photo_author)}</a>` +
     `${p.photo_licence && p.photo_licence !== 'Used with credit' ? `, ${lic}` : ''}${p.photo_via ? `, via ${esc(p.photo_via)}` : ''} (resized).</figcaption></figure>`;
 }
 
@@ -1210,12 +1231,12 @@ const VOLC_MAPPED = {
 };
 
 function placeBody(kind, p) {
-  if (kind === 'site' || kind === 'cap') return photoFigure(p) + `<p>${esc(p.description)}</p>`;
-  const facts = [p.type, p.rock, p.elev_m != null ? `summit ${fmt(p.elev_m)} m` : ''].filter(Boolean).map(esc).join(' · ');
-  return photoFigure(p) + `<p class="cap-facts"><b>Last eruption: ${esc(yearText(p.last_eruption))}</b><br>${facts}</p>` +
-    (p.note ? `<p>${esc(p.note)}</p>` : '') +
-    (VOLC_MAPPED[p.mapped] ? `<p class="cap-src">${esc(VOLC_MAPPED[p.mapped](p))}</p>` : '') +
-    `<p class="cap-src">Source: <a href="https://volcano.si.edu/volcano.cfm?vn=${esc(p.vnum)}" target="_blank" rel="noopener">Smithsonian GVP, volcano ${esc(p.vnum)}</a></p>`;
+  if (kind === 'site' || kind === 'cap') return photoFigure(p) + content('p', '', p.description);
+  const facts = [t(p.type), t(p.rock), p.elev_m != null ? t('summit {h} m', { h: fmt(p.elev_m) }) : ''].filter(Boolean).map(esc).join(' · ');
+  return photoFigure(p) + `<p class="cap-facts"><b>${t('Last eruption')}: ${esc(yearText(p.last_eruption))}</b><br>${facts}</p>` +
+    (p.note ? content('p', '', p.note) : '') +
+    (VOLC_MAPPED[p.mapped] ? content('p', 'cap-src', VOLC_MAPPED[p.mapped](p)) : '') +
+    `<p class="cap-src">${t('Source')}: <a href="https://volcano.si.edu/volcano.cfm?vn=${esc(p.vnum)}" target="_blank" rel="noopener"><bdi>Smithsonian GVP, volcano ${esc(p.vnum)}</bdi></a></p>`;
 }
 
 function showPlace(kind, p, coords) {
@@ -1225,10 +1246,10 @@ function showPlace(kind, p, coords) {
   current = -1;
   caption.classList.add('place');
   caption.querySelector('.cap-kicker').textContent = kind === 'site'
-    ? (p.kind === 'Geopark' ? `UNESCO Global Geopark${p.unesco_year ? ` · designated ${p.unesco_year}` : ''}` : 'Geoheritage site')
-    : kind === 'cap' ? `Capital · ${p.country}` : KIND_LABEL.volc;
+    ? (p.kind === 'Geopark' ? `${t('UNESCO Global Geopark')}${p.unesco_year ? ` · ${t('designated {y}', { y: p.unesco_year })}` : ''}` : t(KIND_LABEL.site))
+    : kind === 'cap' ? `${t(KIND_LABEL.cap)} · ${t(p.country)}` : t(KIND_LABEL.volc);
   caption.dataset.kind = kind;
-  caption.querySelector('h3').textContent = p.name;
+  caption.querySelector('h3').textContent = t(p.name);
   setCapBody(placeBody(kind, p));
   capOpener = null;
   caption.hidden = false;
@@ -1247,7 +1268,7 @@ function showPlace(kind, p, coords) {
     }
   }
   if (bbox) {
-    const padding = isPhone() ? { top: cardBottom() + 15, bottom: 30, left: cardRight() + 20, right: isSideways() ? 60 : 20 } : { top: 60, bottom: 60, left: 520, right: 80 };
+    const padding = mirrored(isPhone() ? { top: cardBottom() + 15, bottom: 30, left: cardRight() + 20, right: isSideways() ? 60 : 20 } : { top: 60, bottom: 60, left: 520, right: 80 });
     const fit = map.cameraForBounds([[bbox[0], bbox[1]], [bbox[2], bbox[3]]], { padding, maxZoom: 11 });
     flyToGround({ ...fit, pitch: 45, bearing: 0 });
     return;
@@ -1266,8 +1287,8 @@ function buildPlaceList(id, kind, feats) {
     b.type = 'button';
     b.dataset.kind = kind;
     b.dataset.name = p.name;
-    const tag = kind === 'cap' ? p.country : kind === 'site' ? (p.kind === 'Geopark' ? `UNESCO ${p.unesco_year || ''}`.trim() : '') : yearText(p.last_eruption).replace('Holocene, date unknown', 'date unknown');
-    b.innerHTML = `<span>${esc(p.name)}</span>${tag ? `<small>${esc(tag)}</small>` : ''}`;
+    const tag = kind === 'cap' ? t(p.country) : kind === 'site' ? (p.kind === 'Geopark' ? t('UNESCO {y}', { y: p.unesco_year || '' }).trim() : '') : p.last_eruption == null ? t('date unknown') : yearText(p.last_eruption);
+    b.innerHTML = `<span>${esc(t(p.name))}</span>${tag ? `<small>${esc(tag)}</small>` : ''}`;
     b.onclick = () => { showPlace(kind, p, f.geometry.coordinates); focusCaption(b); };
     box.appendChild(b);
   }
@@ -1288,10 +1309,10 @@ getJSON('data/photos.json').then((j) => { tourPhotos = j; if (current >= 0) show
 const PLATE_CLS = { spreading: 'Spreading ridge / rift', transform: 'Transform', convergent: 'Convergent (collision or subduction)' };
 function plateTip(p, lngLat) {
   lastPopup = new maplibregl.Popup({ maxWidth: '260px' }).setLngLat(lngLat).setHTML(
-    `<div class="pop"><h3>${esc(p.name)}</h3><table>` +
-    `<tr><th>Type</th><td>${esc(PLATE_CLS[p.cls] || p.cls)}</td></tr>` +
-    `<tr><th>Rate</th><td>${esc(p.v_mm)} mm/yr (relative, model)</td></tr></table>` +
-    `<div class="src">Bird (2003) PB2002 plate model.</div></div>`).addTo(map);
+    `<div class="pop"><h3>${esc(p.name.split(' – ').map((s) => t(s)).join(' – '))}</h3><table>` +
+    `<tr><th>${t('Type')}</th><td>${esc(t(PLATE_CLS[p.cls] || p.cls))}</td></tr>` +
+    `<tr><th>${t('Rate')}</th><td>${esc(t('{v} mm/yr (relative, model)', { v: p.v_mm }))}</td></tr></table>` +
+    `<div class="src" lang="en" dir="ltr">Bird (2003) PB2002 plate model.</div></div>`).addTo(map);
 }
 
 // ---- Overlay toggles ----
@@ -1323,17 +1344,17 @@ class ViewControl {
     const d = document.createElement('div');
     d.className = 'maplibregl-ctrl maplibregl-ctrl-group view-ctrl';
     d.innerHTML =
-      '<button type="button" id="tilt-btn" title="Tilt the view (3D) or look straight down (2D)" aria-label="Switch to 2D view">2D</button>' +
-      '<button type="button" id="orbit-btn" title="Orbit around the centre of the view" aria-label="Orbit around the centre of the view" aria-pressed="false">' +
+      `<button type="button" id="tilt-btn" title="${t('Tilt the view (3D) or look straight down (2D)')}" aria-label="${t('Switch to 2D view')}">2D</button>` +
+      `<button type="button" id="orbit-btn" title="${t('Orbit around the centre of the view')}" aria-label="${t('Orbit around the centre of the view')}" aria-pressed="false">` +
       '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
       '<path d="M21 3v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-      '<span>Orbit</span></button>';
+      `<span>${t('Orbit')}</span></button>`;
     this.el = d;
     return d;
   }
   onRemove() { this.el.remove(); }
 }
-map.addControl(new ViewControl(), 'top-right');
+map.addControl(new ViewControl(), `top-${END}`);
 const tiltBtn = document.getElementById('tilt-btn');
 const orbitBtn = document.getElementById('orbit-btn');
 
@@ -1371,7 +1392,7 @@ map.on('moveend', () => {
 const showTilt = () => {
   const to = map.getPitch() < 5 ? '3D' : '2D';
   tiltBtn.textContent = to;
-  tiltBtn.setAttribute('aria-label', `Switch to ${to} view`);
+  tiltBtn.setAttribute('aria-label', t(`Switch to ${to} view`));
 };
 tiltBtn.onclick = () => {
   stopTour();
@@ -1395,16 +1416,16 @@ class ProfileControl {
   onAdd() {
     const d = document.createElement('div');
     d.className = 'maplibregl-ctrl maplibregl-ctrl-group profile-ctrl';
-    d.innerHTML = '<button type="button" title="Elevation profile" aria-label="Elevation profile" aria-pressed="false">' +
+    d.innerHTML = `<button type="button" title="${t('Elevation profile')}" aria-label="${t('Elevation profile')}" aria-pressed="false">` +
       '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 19 L8 9 L12 14 L16 6 L22 19 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
-      '<span>Profile</span></button>';
+      `<span>${t('Profile')}</span></button>`;
     d.querySelector('button').onclick = (e) => (prof.on ? closeProfile() : openProfile(e.detail === 0));   // detail 0: pressed by key
     this.el = d;
     return d;
   }
   onRemove() { this.el.remove(); }
 }
-map.addControl(new ProfileControl(), 'top-right');
+map.addControl(new ProfileControl(), `top-${END}`);
 
 const haversineKm = (a, b) => {
   const r = Math.PI / 180, dLat = (b[1] - a[1]) * r, dLon = (b[0] - a[0]) * r;
@@ -1445,12 +1466,12 @@ function geologyAt(idx, x, y) {
 }
 
 // What to do next, for the way the map is being used.
-const pickHint = (which) => (onMapByKey() ? `Move the map so that the crosshair is on the ${which} point, then press Enter.`
+const pickHint = (which) => t(onMapByKey() ? `Move the map so that the crosshair is on the ${which} point, then press Enter.`
   : `${matchMedia('(hover: none)').matches ? 'Tap' : 'Click'} the ${which} point on the map.`);
-function setHint(t) {
+function setHint(text) {
   const h = document.getElementById('prof-hint');
-  h.textContent = t;
-  h.hidden = !t;
+  h.textContent = text;
+  h.hidden = !text;
 }
 // By key the focus goes to the map, where the points are picked at the crosshair; otherwise to the window.
 function openProfile(byKey = false) {
@@ -1467,7 +1488,7 @@ function openProfile(byKey = false) {
   prof.byKey = byKey;
   if (byKey) map.getCanvas().focus(); else profEl.focus({ preventScroll: true });
   resetProfile();
-  if (byKey) announce(`Elevation profile. ${pickHint('start')}`);
+  if (byKey) announce(`${t('Elevation profile')}. ${pickHint('start')}`);
 }
 function resetProfile() {
   prof.pts = [];
@@ -1512,7 +1533,7 @@ map.on('click', (e) => {
   prof.pts.push(p);
   prof.markers.push(new maplibregl.Marker({ element: endMarker(prof.pts.length === 1 ? 'A' : 'B'), opacityWhenCovered: '1' })
     .setLngLat(p).addTo(map));
-  if (prof.pts.length === 1) { setHint(pickHint('end')); if (onMapByKey()) announce(`Start point set. ${pickHint('end')}`); return; }
+  if (prof.pts.length === 1) { setHint(pickHint('end')); if (onMapByKey()) announce(`${t('Start point set.')} ${pickHint('end')}`); return; }
   map.getSource('profile').setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: prof.pts } });
   runProfile();
 });
@@ -1520,13 +1541,13 @@ map.on('click', (e) => {
 async function runProfile() {
   const [a, b] = prof.pts;
   const L = haversineKm(a, b);
-  if (L < 0.5) { resetProfile(); setHint(`Line too short. ${pickHint('start')}`); return; }
+  if (L < 0.5) { resetProfile(); setHint(`${t('Line too short.')} ${pickHint('start')}`); return; }
   const z = L < 25 ? 12 : L < 60 ? 11 : L < 150 ? 10 : L < 350 ? 9 : L < 800 ? 8 : 7;
-  setHint(`Sampling ${PROF_N} points…`);
+  setHint(t('Sampling {n} points…', { n: PROF_N }));
   document.getElementById('prof-new').hidden = false;
   const pts = Array.from({ length: PROF_N }, (_, i) => {
-    const t = i / (PROF_N - 1);
-    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, t * L];
+    const f = i / (PROF_N - 1);
+    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, f * L];
   });
   const [idx, hs] = await Promise.all([loadGeoIndex(), Promise.all(pts.map(([x, y]) => elevationAt(x, y, z)))]);
   if (prof.pts.length !== 2 || prof.pts[1] !== b) return;   // a new line was started meanwhile
@@ -1537,7 +1558,7 @@ async function runProfile() {
   });
   setHint('');
   drawProfile();
-  announce(`Elevation profile drawn: ${document.getElementById('prof-info').textContent}`);
+  announce(`${t('Elevation profile drawn')}: ${document.getElementById('prof-info').textContent}`);
 }
 
 function niceStep(range, n) {
@@ -1583,19 +1604,22 @@ function drawProfile() {
   }
   const sea = lo < 0 ? `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}" class="sea"/>` : '';
   box.innerHTML =
-    `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" class="prof-svg" role="slider" tabindex="0" aria-label="Position along the elevation profile" aria-valuemin="0" aria-valuemax="${+L.toFixed(1)}" aria-valuenow="0" aria-valuetext="Arrow keys read the profile">` +
+    `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" class="prof-svg" role="slider" tabindex="0" aria-label="${t('Position along the elevation profile')}" aria-valuemin="0" aria-valuemax="${+L.toFixed(1)}" aria-valuenow="0" aria-valuetext="${t('Arrow keys read the profile')}">` +
     `${grid}<g class="fill">${fills}</g>${sea}<path d="${line}" class="ln"/>` +
-    `<text x="${W - m.r}" y="${H - 6}" text-anchor="end" class="unit">km</text>` +
-    `<text x="${m.l - 5}" y="${m.t - 1}" text-anchor="end" class="unit">m</text>` +
+    `<text x="${W - m.r}" y="${H - 6}" text-anchor="end" class="unit">${t('km')}</text>` +
+    `<text x="${m.l - 5}" y="${m.t - 1}" text-anchor="end" class="unit">${t('m')}</text>` +
     `<g class="hover" visibility="hidden"><line class="hl" y1="${m.t}" y2="${m.t + ph}"/><circle r="4"/></g>` +
     `<rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="transparent" class="hit"/></svg>`;
   document.getElementById('prof-info').textContent =
-    `${fmt(+L.toFixed(1))} km · ${fmt(Math.round(Math.min(...D.map((p) => p.h))))} to ${fmt(Math.round(Math.max(...D.map((p) => p.h))))} m · vertical exaggeration ≈ ${ve >= 10 ? fmt(Math.round(ve)) : ve.toFixed(1)}×`;
+    t('{km} km · {lo} to {hi} m · vertical exaggeration ≈ {ve}', {
+      km: fmt(+L.toFixed(1)), lo: fmt(Math.round(Math.min(...D.map((p) => p.h)))), hi: fmt(Math.round(Math.max(...D.map((p) => p.h)))),
+      ve: times(ve >= 10 ? fmt(Math.round(ve)) : ve.toFixed(1)),
+    });
   // Legend: classes crossed, in order of first appearance, with their share of the line.
   const share = new Map();
   for (const p of D) if (p.cls) share.set(p.cls, { col: p.col, n: (share.get(p.cls)?.n || 0) + 1 });
   document.getElementById('prof-legend').innerHTML = [...share].map(([c, v]) =>
-    `<span><i style="background:${v.col}"></i>${esc(c)} <b>${Math.round(v.n / D.length * 100)}%</b></span>`).join('');
+    `<span><i style="background:${v.col}"></i>${esc(t(c))} <b>${Math.round(v.n / D.length * 100)}%</b></span>`).join('');
   // Hover / touch: crosshair on the chart, dot on the map.
   const svg = box.querySelector('svg'), hov = svg.querySelector('.hover');
   let at = 0;
@@ -1605,7 +1629,7 @@ function drawProfile() {
     hov.setAttribute('visibility', 'visible');
     hov.querySelector('line').setAttribute('x1', X(p.d)); hov.querySelector('line').setAttribute('x2', X(p.d));
     hov.querySelector('circle').setAttribute('cx', X(p.d)); hov.querySelector('circle').setAttribute('cy', Y(p.h));
-    const text = `${fmt(+p.d.toFixed(1))} km · ${fmt(Math.round(p.h))} m · ${p.cls || 'no geology mapped'}${p.gl?.level2_label ? ` (${p.gl.level2_label})` : ''}`;
+    const text = `${fmt(+p.d.toFixed(1))} ${t('km')} · ${fmt(Math.round(p.h))} ${t('m')} · ${t(p.cls || 'no geology mapped')}${p.gl?.level2_label ? ` (${t(p.gl.level2_label)})` : ''}`;
     setHint(text);
     svg.setAttribute('aria-valuenow', p.d.toFixed(1));
     svg.setAttribute('aria-valuetext', text);
@@ -1685,7 +1709,7 @@ function stratSVG() {
   const small = isPhone();
   const W = small ? 348 : 660, perX = 0, perW = small ? 24 : 118, colX = perW + (small ? 4 : 8), colW = small ? 84 : 130, txtX = colX + colW + 18;
   const hOf = (u) => (u.lith === 'base' ? (small ? 46 : 62) : Math.max(small ? (u.esc ? 46 : 32) : 26, Math.round(u.th * 0.11)));
-  const short = (t) => t.replace(/ \(.*\)$/, '');
+  const short = (text) => text.replace(/ \(.*\)$/, '');
   const widthOf = (u) => colW * (u.res === 3 ? 1 : u.res === 2 ? 0.8 : 0.6);
   let y = 8, body = '', per = '';
   for (const g of STRAT) {
@@ -1719,7 +1743,7 @@ function stratSVG() {
         (y - y0 >= 90 ? `<text transform="translate(${px + 4} ${py}) rotate(-90)" text-anchor="middle" class="per${DARK_FILL.has(g.cls) ? ' on-dark' : ''}">${esc(g.period)}</text>` : '');
     } else per += `<rect x="${perX}" y="${y0}" width="${perW}" height="${y - y0}" fill="${c}" stroke="rgba(0,0,0,.45)"/>` +
       `<text x="${perX + perW / 2}" y="${(y0 + y) / 2 + 4 - (lines.length - 1) * 6}" text-anchor="middle" class="per${DARK_FILL.has(g.cls) ? ' on-dark' : ''}">` +
-      lines.map((t, k) => `<tspan x="${perX + perW / 2}" dy="${k ? 12 : 0}">${esc(t)}</tspan>`).join('') + `</text>`;
+      lines.map((s, k) => `<tspan x="${perX + perW / 2}" dy="${k ? 12 : 0}">${esc(s)}</tspan>`).join('') + `</text>`;
   }
   const pat = `<defs>
     <pattern id="p-sand" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="rgba(0,0,0,.45)"/><circle cx="6" cy="6" r=".9" fill="rgba(0,0,0,.45)"/></pattern>
@@ -1729,10 +1753,10 @@ function stratSVG() {
     <pattern id="p-mixed" width="16" height="10" patternUnits="userSpaceOnUse"><path d="M0 0H16M4 0V5M0 5H16" stroke="rgba(0,0,0,.33)" stroke-width=".8"/><path d="M8 7.5H13" stroke="rgba(0,0,0,.4)" stroke-width=".9"/></pattern>
     <pattern id="p-base" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M3 3l3 6 3-6" fill="none" stroke="rgba(0,0,0,.4)" stroke-width=".9"/></pattern>
   </defs>`;
-  return `<svg viewBox="0 0 ${W} ${y + 10}" class="strat-svg" role="img" aria-label="Generalized stratigraphic column of the Arabian Platform">${pat}${per}${body}</svg>` +
-    `<div class="strat-key"><span><i class="k-sand"></i>Sandstone</span><span><i class="k-lime"></i>Limestone / dolomite</span><span><i class="k-shale"></i>Shale</span>` +
-    `<span><i class="k-anhy"></i>Anhydrite / gypsum</span><span><i class="k-mixed"></i>Mixed carbonate–clastic</span><span><i class="k-base"></i>Crystalline basement</span><span>▲ escarpment-former</span></div>` +
-    `<p class="strat-vol"><i style="background:${colour['Cenozoic igneous rocks'] || '#D9B400'}"></i><span><b>Cenozoic volcanics</b> are not part of the layered platform succession: the Yemen traps (flood basalts and silicic volcanics, c. 31–29 Ma) cap the Yemen highlands, and the harrats (alkali basalt fields, Miocene–Holocene) lie directly on the Shield.</span></p>`;
+  return `<svg viewBox="0 0 ${W} ${y + 10}" class="strat-svg"${AR ? ' lang="en"' : ''} role="img" aria-label="${t('Generalized stratigraphic column of the Arabian Platform')}">${pat}${per}${body}</svg>` +
+    `<div class="strat-key"><span><i class="k-sand"></i>${t('Sandstone')}</span><span><i class="k-lime"></i>${t('Limestone / dolomite')}</span><span><i class="k-shale"></i>${t('Shale')}</span>` +
+    `<span><i class="k-anhy"></i>${t('Anhydrite / gypsum')}</span><span><i class="k-mixed"></i>${t('Mixed carbonate–clastic')}</span><span><i class="k-base"></i>${t('Crystalline basement')}</span><span>${t('▲ escarpment-former')}</span></div>` +
+    `<p class="strat-vol"${AR ? ' lang="en" dir="ltr"' : ''}><i style="background:${colour['Cenozoic igneous rocks'] || '#D9B400'}"></i><span><b>Cenozoic volcanics</b> are not part of the layered platform succession: the Yemen traps (flood basalts and silicic volcanics, c. 31–29 Ma) cap the Yemen highlands, and the harrats (alkali basalt fields, Miocene–Holocene) lie directly on the Shield.</span></p>`;
 }
 document.querySelector('[data-open="strat-win"]').addEventListener('click', () => {
   const box = document.getElementById('strat-col');
@@ -1776,6 +1800,11 @@ document.getElementById('panel-close').onclick = closePanel;
 // Tabbing out of the open sheet folds it away, because it would cover what has the focus. Taps on the map do not.
 document.addEventListener('focusin', (e) => {
   if (isPhone() && !panel.contains(e.target) && e.target.matches(':focus-visible')) document.body.classList.remove('panel-visible');
+});
+
+document.querySelectorAll('[data-lang]').forEach((b) => {
+  b.hidden = b.dataset.lang === LANG;
+  b.onclick = () => setLanguage(b.dataset.lang);
 });
 
 // Keep the map sized to its container when the layout changes.
