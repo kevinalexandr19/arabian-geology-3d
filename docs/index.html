@@ -22,7 +22,8 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <aside id="panel" class="panel">
+  <button type="button" id="skip" class="skip">Skip to the map</button>
+  <aside id="panel" class="panel" aria-label="Legend and controls">
     <header class="panel-head">
       <h1>Arabia 3D</h1>
       <p class="subtitle">Geology × topography of the Arabian Peninsula</p>
@@ -30,7 +31,7 @@
     </header>
 
     <nav class="tools" aria-label="Analysis windows">
-      <button type="button" class="tool" data-open="stats-win" title="Elevation statistics by geological class">
+      <button type="button" class="tool" data-open="stats-win" aria-haspopup="dialog" title="Elevation statistics by geological class">
         <svg viewBox="0 0 32 32" aria-hidden="true">
           <rect x="3" y="20" width="4" height="8" rx=".8"/><rect x="8.5" y="14" width="4" height="14" rx=".8"/>
           <rect x="14" y="7" width="4" height="21" rx=".8"/><rect x="19.5" y="12" width="4" height="16" rx=".8"/>
@@ -39,7 +40,7 @@
         </svg>
         <span>Elevation statistics</span>
       </button>
-      <button type="button" class="tool" data-open="strat-win" title="Generalized stratigraphic column">
+      <button type="button" class="tool" data-open="strat-win" aria-haspopup="dialog" title="Generalized stratigraphic column">
         <svg viewBox="0 0 32 32" aria-hidden="true">
           <rect x="7" y="3" width="15" height="5" rx=".6" class="l1"/><rect x="7" y="8" width="19" height="5" rx=".6" class="l2"/>
           <rect x="7" y="13" width="13" height="5" rx=".6" class="l3"/><rect x="7" y="18" width="18" height="5" rx=".6" class="l4"/>
@@ -115,13 +116,21 @@
       <p class="hint">Click a polygon for unit details, or a plate boundary for its relative velocity. Right-drag (or two-finger drag) to tilt and rotate; the 2D / 3D and Orbit buttons on the map do it for you.</p>
     </details>
 
-    <button type="button" class="launch" data-open="about-win">
+    <button type="button" class="launch launch-keys" data-open="keys-win" aria-haspopup="dialog">
+      <span>Keyboard shortcuts</span><span class="launch-ico" aria-hidden="true">↗</span>
+    </button>
+    <button type="button" class="launch" data-open="about-win" aria-haspopup="dialog">
       <span>About the project</span><span class="launch-ico" aria-hidden="true">↗</span>
     </button>
   </aside>
 
-  <button id="panel-open" class="panel-open" aria-label="Show legend">Legend</button>
-  <div id="map"></div>
+  <div class="pills">
+    <button type="button" id="panel-open" class="panel-open" aria-label="Show legend">Legend</button>
+    <button type="button" id="explore-open" class="panel-open" aria-label="Explore: tour, sites, capitals and volcanoes">Explore</button>
+  </div>
+  <main id="map"></main>
+  <p id="map-help" class="sr-only">Arrow keys pan, plus and minus zoom, Shift with the arrow keys rotates and tilts. Enter shows what is at the crosshair in the centre of the map.</p>
+  <p id="live" class="sr-only" role="status"></p>
 
   <div id="intro" class="intro">
     <button type="button" class="intro-close" aria-label="Hide introduction">×</button>
@@ -129,16 +138,17 @@
     <button type="button" id="intro-tour" class="intro-tour">▶ Take the tour</button>
   </div>
 
-  <div id="caption" class="caption" hidden>
+  <div id="caption" class="caption" role="region" aria-labelledby="cap-title" tabindex="-1" hidden>
     <button type="button" class="caption-close" aria-label="Hide caption">×</button>
     <p class="cap-kicker"></p>
-    <h3></h3>
-    <div class="cap-body"></div>
+    <h3 id="cap-title"></h3>
+    <div id="cap-body" class="cap-body"></div>
     <div class="caption-actions">
       <button type="button" id="cap-prev" class="tour-only" aria-label="Previous stop">◀<span class="w"> Prev</span></button>
       <span id="cap-count" class="cap-count tour-only"></span>
       <button type="button" id="cap-next" class="tour-only" aria-label="Next stop"><span class="w">Next </span>▶</button>
       <span class="cap-gap tour-only"></span>
+      <button type="button" id="cap-more" aria-expanded="false" aria-controls="cap-body">Details</button>
       <button type="button" id="cap-stop" hidden>■ Stop</button>
       <button type="button" id="cap-home">⌂ Home</button>
     </div>
@@ -152,7 +162,7 @@
       <header class="win-head">
         <p class="win-kicker">Arabian Platform</p>
         <h2 id="strat-title">Generalized stratigraphic column</h2>
-        <p class="win-sub">Outcrop succession of central and northern Arabia, coloured by the map's Level 1 classes. Column width shows resistance to erosion: wide, resistant units hold up the cuesta escarpments (▲). Bar heights follow approximate outcrop thickness (minimum height for thin units).</p>
+        <details class="win-how" open><summary>How to read this</summary><p class="win-sub">Outcrop succession of central and northern Arabia, coloured by the map's Level 1 classes. Column width shows resistance to erosion: wide, resistant units hold up the cuesta escarpments (▲). Bar heights follow approximate outcrop thickness (minimum height for thin units).</p></details>
       </header>
       <div id="strat-col" class="strat"></div>
       <p class="win-foot">Generalized after Powers et al. (1966, USGS Professional Paper 560-D), Le Nindre et al. (1990) and Sharland et al. (2001). Thicknesses are approximate type-area outcrop values; subsurface thicknesses toward the Gulf are much greater. Ages are simplified to the period or epoch.</p>
@@ -160,7 +170,7 @@
   </div>
 
   <!-- Elevation profile window (non-modal: the map stays usable) -->
-  <section id="profile" class="profile" hidden aria-label="Elevation profile">
+  <section id="profile" class="profile" hidden tabindex="-1" aria-label="Elevation profile">
     <header class="prof-head">
       <h2>Elevation profile</h2>
       <span id="prof-info" class="prof-info"></span>
@@ -180,7 +190,7 @@
       <header class="win-head">
         <p class="win-kicker">Geology × topography</p>
         <h2 id="stats-title">Elevation by geological class</h2>
-        <p class="win-sub">How high does each kind of rock stand today? The dark tick marks the typical elevation (the median): half of that rock's area is higher, half is lower. The coloured box holds the middle 80% of it, and the thin line runs from its lowest to its highest point.</p>
+        <details class="win-how" open><summary>How to read this</summary><p class="win-sub">How high does each kind of rock stand today? The dark tick marks the typical elevation (the median): half of that rock's area is higher, half is lower. The coloured box holds the middle 80% of it, and the thin line runs from its lowest to its highest point.</p></details>
       </header>
       <div id="stats-chart" class="schart"></div>
       <h3 class="win-h3">A closer look: lavas, sand and salt flats</h3>
@@ -189,9 +199,42 @@
       <ul id="stats-notes" class="snotes"></ul>
       <details class="stable-wrap">
         <summary>Table of values (m)</summary>
-        <div class="stable-scroll"><table id="stats-table" class="stable"></table></div>
+        <div class="stable-scroll" role="region" aria-label="Table of values"><table id="stats-table" class="stable"></table></div>
       </details>
       <p class="win-foot">These figures describe where each rock lies today; on their own they do not prove that the rock type set the height. Elevations are read from AWS Terrain Tiles (zoom 7) in cells about 1.2 km wide, each counted once, so sharp summits read a little low. Values below 0 m are coastal cells over the sea floor and are cut at 0 in the bars. The geology is generalized at 1:2,000,000, so boundaries are approximate at the kilometre scale.</p>
+    </section>
+  </div>
+
+  <!-- Keyboard shortcuts window -->
+  <div id="keys-win" class="win-backdrop" hidden>
+    <section class="win win-keys" role="dialog" aria-modal="true" aria-labelledby="keys-title">
+      <button type="button" class="win-close" aria-label="Close">×</button>
+      <header class="win-head">
+        <p class="win-kicker">Help</p>
+        <h2 id="keys-title">Keyboard shortcuts</h2>
+      </header>
+      <table class="keys">
+        <tbody>
+          <tr><th scope="rowgroup" colspan="2">Everywhere</th></tr>
+          <tr><td><kbd>Tab</kbd> <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Next or previous control</td></tr>
+          <tr><td><kbd>Enter</kbd> <kbd>Space</kbd></td><td>Press the button, switch the class or overlay</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Close the window, popup, card or tool on top</td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="2">On the map</th></tr>
+          <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>Pan</td></tr>
+          <tr><td><kbd>+</kbd> <kbd>−</kbd></td><td>Zoom</td></tr>
+          <tr><td><kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd></td><td>Rotate</td></tr>
+          <tr><td><kbd>Shift</kbd>+<kbd>↑</kbd> <kbd>↓</kbd></td><td>Tilt</td></tr>
+          <tr><td><kbd>Enter</kbd></td><td>Show what is at the crosshair; with the profile tool open, set the start and end points</td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="2">On the profile chart</th></tr>
+          <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Move along the line</td></tr>
+          <tr><td><kbd>Page Up</kbd> <kbd>Page Down</kbd></td><td>Move in larger steps</td></tr>
+          <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>Go to the start or the end</td></tr>
+        </tbody>
+      </table>
     </section>
   </div>
 

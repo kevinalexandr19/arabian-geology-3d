@@ -3,7 +3,7 @@
 Serve the site first:  python -m http.server -d docs 8000
 Then:                  python notebooks/ui_check.py            (or only one half: ... ui_check.py desktop | phone)
 Prints one PASS/FAIL line per check, with the measured values, writes the screenshots listed below to notebooks/
-and exits with status 1 if a check failed. With software rendering the run takes six to eight minutes (every
+and exits with status 1 if a check failed. With software rendering the run takes about seven minutes for each half (every
 frame of the terrain takes more than a second). The 3D view itself (exaggeration, shading, Orbit, popups against point-in-polygon) is
 checked by view3d_check.py.
 
@@ -11,14 +11,16 @@ Checked: loading message, intro card, sources and attribution, cursor readout ag
 and at 1.5x), legend toggles, the three windows (elevation statistics against data/elev_stats.json, stratigraphic
 column, about), overlay toggles, popup, Explore lists and cards, tour (start, automatic advance, stop,
 Prev / Next, bookmarks, Home), profile tool, and the same interface at phone width, where a place must end in the
-middle of the map below its card.
+middle of the map below its card. Keyboard alone, at both widths: tab order, names and focus rings, windows, cards,
+tour, map buttons, popup and profile at the crosshair, and MapLibre's own arrow keys. Share of the screen that the
+panel, windows and cards take on phones (two upright sizes and sideways).
 
 Expected values that do not come from the viewer are written out here: the eight Level 1 classes and colours
 (CLAUDE.md), the Terrarium decoding (TERRARIUM), the profile sampling zoom and two published elevations.
 
 Screenshots: ui_loading, ui_first_view, ui_panel_open, ui_stats_window, ui_strat_column, ui_about_window,
 ui_overlays_home, ui_tour_shield, ui_tour_platform, ui_explore_volcano, ui_profile_asir, ui_phone_first_view,
-ui_phone_panel, ui_phone_about, ui_phone_tour_prevnext, ui_phone_place_*, ui_phone_profile_hajar.
+ui_phone_panel, ui_phone_about, ui_phone_tour_prevnext, ui_phone_place_*, ui_phone_profile_hajar, ui_phone_sideways.
 """
 
 import json
@@ -694,6 +696,264 @@ def profile(page):
     check("'New line' clears the profile; Esc closes the tool", cleared and not s["on"] and not s["shown"] and not s["button"], cleared=cleared, open=s["on"])
 
 
+# ---------------------------------------------------------------- keyboard
+KEYFOCUS = """() => { const e = document.activeElement; if (!e || e === document.body) return null;
+  const b = e.getBoundingClientRect(), s = getComputedStyle(e), at = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+  return { id: e.id || e.dataset.open || e.dataset.name || (e.getAttribute('class') || '').split(' ')[0] || e.tagName.toLowerCase(),
+    name: (e.getAttribute('aria-label') || (e.getAttribute('aria-labelledby') && document.getElementById(e.getAttribute('aria-labelledby')).textContent) || e.labels?.[0]?.textContent || e.textContent || e.querySelector('img')?.alt || '').trim().replace(/\\s+/g, ' ').slice(0, 60),
+    ring: (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2) || (!!e.closest('.maplibregl-ctrl') && s.boxShadow !== 'none'),
+    seen: b.width > 0 && b.bottom > 0 && b.top < innerHeight && !!at && (e.contains(at) || at.contains(e)),
+    where: ['panel', 'map', 'intro', 'caption', 'profile', 'stats-win', 'strat-win', 'keys-win', 'about-win'].find((i) => document.getElementById(i).contains(e)) ?? 'page' }; }"""
+
+
+def focus(page):
+    return page.evaluate(KEYFOCUS) or {"id": None, "name": "", "ring": False, "seen": False, "where": None}
+
+
+def press(page, selector, key="Enter"):
+    """Focus a control and work it with the keyboard. Returns what has the focus afterwards."""
+    page.locator(selector).first.focus()
+    page.keyboard.press(key)
+    page.wait_for_timeout(100)
+    return focus(page)
+
+
+def tab_round(page, start=None, limit=90):
+    """Press Tab from the start of the page (or from an element) until the focus leaves the page. Returns the stops."""
+    if start:
+        page.locator(start).focus()
+    else:
+        # The browser starts from the last focused or clicked place: put that at the top of the page.
+        page.evaluate("() => { const t = document.createElement('i'); t.tabIndex = -1; document.body.prepend(t); t.focus(); t.remove(); }")
+    stops = []
+    for _ in range(limit):
+        page.keyboard.press("Tab")
+        f = page.evaluate(KEYFOCUS)
+        if f is None:
+            break
+        stops.append(f)
+    return stops
+
+
+def bad_stops(stops):
+    """Stops without a name or a visible ring, or that are hidden, off the screen or covered."""
+    return [s for s in stops if not (s["name"] and s["ring"] and s["seen"])]
+
+
+def key_windows(page, opener_back):
+    """Each window by keyboard: focus moves in, Tab stays in, Esc closes, focus goes to opener_back(window)."""
+    got = {}
+    for win in ("stats-win", "strat-win", "about-win") if opener_back("") == "panel-open" else ("stats-win", "strat-win", "keys-win", "about-win"):
+        if opener_back(win) == "panel-open":
+            press(page, "#panel-open")
+            at_rest(page, "#panel")
+        page.locator(f'[data-open="{win}"]').focus()
+        page.keyboard.press("Enter")
+        at_rest(page, f"#{win} .win")
+        first = focus(page)
+        stops = [first]
+        for _ in range(16):
+            page.keyboard.press("Tab")
+            stops.append(page.evaluate(KEYFOCUS))
+        inside = [s for s in stops if s]      # None: the focus is in the browser's own controls, between two rounds
+        page.keyboard.press("Escape")
+        back = focus(page)
+        got[win] = {"first": first["id"], "stops": len({s["name"] for s in inside}), "outside": [s["id"] for s in inside if s["where"] != win],
+                    "bad": bad_stops(inside), "closed": page.locator(f"#{win}").is_hidden(), "back": back["id"], "back_ok": back["id"] == opener_back(win) and back["ring"]}
+    ok = all(g["first"] == "win-close" and not g["outside"] and not g["bad"] and g["closed"] and g["back_ok"] for g in got.values())
+    return ok, got
+
+
+def key_card(page, selector, back_to):
+    """A card opened from a list button by keyboard: focus moves in, Tab reaches its buttons, Esc closes it, focus goes back."""
+    opened = press(page, selector)
+    stops = [opened]
+    for _ in range(12):
+        if stops[-1]["id"] == "cap-home" or stops[-1]["where"] != "caption":
+            break
+        page.keyboard.press("Tab")
+        stops.append(focus(page))
+    page.keyboard.press("Escape")
+    back = focus(page)
+    ok = (opened["id"] == "caption" and len(opened["name"]) > 3 and all(s["where"] == "caption" for s in stops) and stops[-1]["id"] == "cap-home"
+          and not bad_stops(stops) and page.locator("#caption").is_hidden() and back["id"] == back_to)
+    return ok, {"card": opened["name"], "stops": [s["id"] for s in stops], "bad": bad_stops(stops), "back": back["id"]}
+
+
+def key_tour(page, stops):
+    """Tour by keyboard, started from the intro card: Stop, Next, Prev at the ends, Home; the focus is never lost."""
+    started = press(page, "#intro-tour")
+    running = page.evaluate(TOUR)["capStop"]
+    after = {"start": started["id"], "stop": press(page, "#cap-stop")["id"]}
+    stopped = not page.evaluate(TOUR)["capStop"]
+    page.evaluate("goTo(1)")
+    after["prev to 1"] = press(page, "#cap-prev")["id"]
+    after["next to 2"] = press(page, "#cap-next")["id"]
+    page.evaluate("(i) => goTo(i)", stops - 2)
+    after["next to last"] = press(page, "#cap-next", "Space")["id"]
+    after["home"] = press(page, "#cap-home")["id"]
+    want = {"start": "caption", "stop": "cap-next", "prev to 1": "cap-next", "next to 2": "cap-next", "next to last": "cap-prev", "home": "intro-tour"}
+    return running and stopped and after == want, {"running": running, "stopped": stopped, "focus_after": after}
+
+
+def key_popup(page):
+    """Enter on the map opens the popup of the polygon at the crosshair; Esc closes it and returns to the map."""
+    page.evaluate("map.jumpTo({ center: [43.6, 23.6], zoom: 7.5, pitch: 0, bearing: 0 })")      # inside the Shield
+    idle(page, "keyboard popup")
+    page.locator(".maplibregl-canvas").focus()
+    page.keyboard.press("Shift")
+    cross = page.locator(".crosshair").is_visible()
+    want = page.evaluate("async () => { const c = map.unproject([map.getCanvas().clientWidth / 2, map.getCanvas().clientHeight / 2]); return geologyAt(await loadGeoIndex(), c.lng, c.lat); }")
+    opened = press(page, ".maplibregl-canvas")
+    pid = page.evaluate("document.querySelector('.maplibregl-popup:not(.road-tip) .pid')?.textContent ?? null")
+    page.keyboard.press("Escape")
+    back = focus(page)
+    ok = cross and pid == want["pid"] and opened["name"] == want["level1_class"] and opened["ring"] and page.evaluate(POPUPS) == 0 and back["id"] == "maplibregl-canvas"
+    return ok, {"crosshair": cross, "pid": pid, "expected_pid": want["pid"], "popup": opened["name"], "back": back["id"]}
+
+
+def key_profile_line(page):
+    """A whole profile by keyboard: Profile button, Enter for each end, arrow keys on the chart, Esc back to the button."""
+    page.evaluate("map.jumpTo({ center: [41.5, 19.0], zoom: 8, pitch: 0, bearing: 0 })")
+    idle(page, "keyboard profile")
+    at = press(page, ".profile-ctrl button")["id"]
+    hint = page.evaluate(PROFILE)["hint"]
+    page.keyboard.press("Enter")
+    page.keyboard.press("ArrowRight")
+    page.wait_for_timeout(300)
+    still(page)
+    page.keyboard.press("Enter")
+    page.wait_for_function("prof.data && prof.data.length > 0", timeout=180_000, polling=500)
+    s = page.evaluate(PROFILE)
+    spoken = page.locator("#live").text_content()
+    km = km_between(*s["pts"])
+    end = press(page, "#prof-chart svg", "End")
+    page.keyboard.press("ArrowLeft")
+    text = page.locator("#prof-chart svg").get_attribute("aria-valuetext")
+    q = page.evaluate("(() => { const p = prof.data[prof.data.length - 5]; return [p.d, p.h]; })()")
+    dot = page.evaluate(PROFILE)["dot"]
+    page.locator(".maplibregl-canvas").focus()
+    page.keyboard.press("Escape")
+    back = focus(page)
+    read = re.match(r"^([\d,.]+) km · (−?[\d,]+) m · ", text or "")
+    ok = (at == "maplibregl-canvas" and "press Enter" in hint and s["pins"] == ["A", "B"] and s["chart"] and km > 20 and s["info"] in spoken and end["ring"] and end["name"]
+          and read is not None and near(float(read.group(1).replace(",", "")), q[0], 0.06) and num(read.group(2)) == js_round(q[1]) and dot == 1
+          and page.locator("#profile").is_hidden() and back["name"] == "Elevation profile")
+    return ok, {"focus_after_button": at, "hint": hint, "km": round(km, 1), "heading": s["info"], "chart_reads": text, "sample": [round(v, 2) for v in q], "back": back["name"]}
+
+
+def key_profile(page):
+    """Profile window: does not hold the focus, which starts on the map; Esc closes it and returns to its button."""
+    opened = press(page, ".profile-ctrl button")
+    pressed = page.locator(".profile-ctrl button").get_attribute("aria-pressed")
+    limit = 40
+    stops = tab_round(page, ".profile-ctrl button", limit)      # through the window and out of it
+    page.locator("#prof-close").focus()
+    page.keyboard.press("Escape")
+    back = focus(page)
+    ok = (opened["id"] == "maplibregl-canvas" and pressed == "true" and stops[-1]["id"] == "prof-close" and len(stops) < limit and not bad_stops(stops)
+          and page.locator("#profile").is_hidden() and back["name"] == "Elevation profile" and back["ring"]
+          and page.locator(".profile-ctrl button").get_attribute("aria-pressed") == "false")
+    return ok, {"opened": opened["id"], "stops_after_button": [s["id"] for s in stops], "bad": bad_stops(stops), "back": back["name"]}
+
+
+def key_map(page):
+    """MapLibre's own keys: the arrow keys pan the map and + zooms in when the map has the focus."""
+    page.locator(".maplibregl-canvas").focus()
+    ring = focus(page)["ring"]
+    a = page.evaluate("({ c: map.getCenter().toArray(), z: map.getZoom() })")
+    page.keyboard.press("ArrowRight")
+    page.wait_for_timeout(300)
+    still(page)
+    b = page.evaluate("({ c: map.getCenter().toArray(), z: map.getZoom() })")
+    page.keyboard.press("Equal")
+    page.wait_for_timeout(300)
+    still(page)
+    z = page.evaluate("map.getZoom()")
+    return ring and b["c"][0] > a["c"][0] + 0.1 and z > b["z"] + 0.5, {"ring": ring, "lon": [round(a["c"][0], 2), round(b["c"][0], 2)], "zoom": [round(b["z"], 2), round(z, 2)]}
+
+
+def keyboard(page):
+    page.evaluate("() => { goHome(); document.querySelectorAll('details').forEach((d) => { d.open = true; }); document.querySelector('.panel').scrollTop = 0; }")
+    still(page)
+    stops = tab_round(page, limit=200)
+    ids, order = [s["id"] for s in stops], [k for k, prev in zip([s["where"] for s in stops], [None, *[s["where"] for s in stops]]) if k != prev]
+    want = page.evaluate("""() => ['#legend input', '#bookmarks button', '.placelist button', '#panel input[type=range]', '.toggles input', '#panel summary', '[data-open]'].map((s) => document.querySelectorAll(s).length)""")
+    n_panel = sum(s["where"] == "panel" for s in stops)
+    check("keyboard: Tab goes through the skip button, panel, map, map buttons and intro card in that order; every stop has a name and a focus ring and is in view",
+          order == ["page", "panel", "map", "intro"] and ids[0] == "skip" and not bad_stops(stops) and all(want) and n_panel == sum(want) + 5      # + All on, All off, Play tour, Home, Auto
+          and {"exag", "exag-auto", "shade", "light", "opacity", "tour-play", "tour-home", "all-on", "all-off", "tilt-btn", "orbit-btn", "ve-chip"} <= set(ids),
+          stops=len(stops), in_panel=n_panel, expected_in_panel=sum(want) + 5, order=order, bad=bad_stops(stops))
+
+    press(page, "#legend input", "Space")
+    off = page.evaluate(LEGEND)["items"][0][2:]
+    press(page, "#legend input", "Space")
+    on = page.evaluate(LEGEND)["items"][0][2:]
+    press(page, "#opacity", "ArrowLeft")
+    opacity = page.locator("#opacity-val").text_content()
+    press(page, "#opacity", "ArrowRight")
+    press(page, 'input[data-layer="plates"]', "Space")
+    plates = page.evaluate(VISIBILITY, OVERLAYS["plates"])
+    press(page, 'input[data-layer="plates"]', "Space")
+    press(page, "details.explore > summary")
+    folded = page.evaluate("document.querySelector('details.explore').open")
+    hidden = [s["id"] for s in tab_round(page, "details.explore > summary", 3)]
+    press(page, "details.explore > summary")
+    check("keyboard: Space switches a class and an overlay, arrows move a slider, Enter folds Explore and its lists leave the tab order",
+          off == [False, True] and on == [True, False] and opacity == "0.70" and set(plates) == {"none"} and not folded and hidden[1] == "exag",
+          class_off=off, class_on=on, opacity=opacity, plates=plates, stops_after_folded_explore=hidden)
+
+    ok, got = key_windows(page, lambda win: win)
+    check("keyboard: windows take the focus, keep Tab inside, close with Esc and return the focus to their button", ok, **got)
+
+    page.evaluate("document.querySelectorAll('.stable-wrap').forEach((d) => { d.open = false; })")
+    cards = {}
+    for sel in ("#bookmarks button", "#sites button", "#caps button", "#volcs button"):
+        ok, got = key_card(page, sel, page.locator(sel).first.get_attribute("data-name") or "button")      # bookmarks have no name attribute
+        cards[sel] = (ok and page.evaluate("(s) => document.activeElement === document.querySelector(s)", sel), got)
+    current_of = "[...document.querySelectorAll('#panel [aria-current]')].map((b) => b.textContent)"
+    page.locator("#bookmarks button").nth(2).press("Enter")
+    marked = page.evaluate(current_of)
+    page.keyboard.press("Escape")
+    check("keyboard: tour stop, geosite, capital and volcano cards take the focus, close with Esc and return it to their list entry; the open entry is aria-current",
+          all(ok for ok, _ in cards.values()) and len(marked) == 1 and marked[0].startswith("3. ") and not page.evaluate(current_of), marked=marked, **{k: v for k, (_, v) in cards.items()})
+
+    page.evaluate("goHome()")
+    ok, got = key_tour(page, len(page.evaluate(STOPS)))
+    check("keyboard: tour started from the intro card; Stop, Prev, Next and Home never lose the focus", ok, **got)
+
+    states = []
+    for _ in range(2):
+        press(page, "#orbit-btn")
+        states.append(page.locator("#orbit-btn").get_attribute("aria-pressed"))
+    before = page.locator("#tilt-btn").get_attribute("aria-label")
+    press(page, "#tilt-btn")
+    page.wait_for_function("map.getPitch() < 5 && !map.isMoving()", timeout=60_000, polling=200)
+    after = page.locator("#tilt-btn").get_attribute("aria-label")
+    chip = press(page, "#ve-chip")
+    check("keyboard: Orbit reports pressed, 2D / 3D names the view it switches to, the exaggeration chip moves the focus to Display",
+          states == ["true", "false"] and before == "Switch to 2D view" and after == "Switch to 3D view" and chip["name"].startswith("Display") and chip["seen"],
+          orbit=states, tilt=[before, after], chip_focus=chip["name"][:20])
+    ok, got = key_profile(page)
+    check("keyboard: the Profile button sends the focus to the map, the window does not trap it; Esc closes it and returns to the Profile button", ok, **got)
+    ok, got = key_map(page)
+    check("keyboard: arrow keys and + still move the map when it has the focus", ok, **got)
+    skip = press(page, "#skip")
+    check("keyboard: 'Skip to the map' puts the focus on the map", skip["id"] == "maplibregl-canvas" and skip["ring"], focus=skip["id"])
+    ok, got = key_popup(page)
+    check("keyboard: Enter on the map opens the popup of the polygon at the crosshair; Esc returns to the map", ok, **got)
+    ok, got = key_profile_line(page)
+    check("keyboard: a profile can be drawn and read without a mouse", ok, **got)
+
+    page.emulate_media(reduced_motion="reduce")
+    page.evaluate("() => { window.__moves = 0; map.on('move', () => { window.__moves++; }); }")
+    press(page, "#bookmarks button")
+    still(page)
+    r = page.evaluate("({ moves: window.__moves, pitch: map.getPitch(), want: STOPS[0].pitch ?? STOPS[0].camera.pitch })")
+    page.emulate_media(reduced_motion="no-preference")
+    check("with the system's 'reduce motion' setting a tour stop is reached without a flight", 1 <= r["moves"] <= 4 and near(r["pitch"], r["want"], 0.5), **r)
+
+
 # ---------------------------------------------------------------- phone
 def phone_first_view(phone):
     load(phone, "phone first view")
@@ -748,6 +1008,8 @@ def phone_tour(phone):
     s = phone.evaluate(TOUR)
     check("phone: 'Take the tour' starts the tour and Stop in the caption stops it",
           running and not s["capStop"] and not s["playOff"] and s["stopOff"] and s["caption"], running=running, stop_in_caption=s["capStop"])
+    if not s["count"].startswith("1 /"):      # a tap can take longer than a stop in software rendering: the tour had moved on
+        phone.evaluate("goTo(0)")
     still(phone)
     idle(phone, "phone tour stop 1")
     phone.wait_for_function(PHOTO_LOADED, timeout=30_000)
@@ -816,6 +1078,110 @@ def phone_profile(phone):
     check("phone: × closes the profile tool", not phone.evaluate(PROFILE)["shown"])
 
 
+def phone_keyboard(phone):
+    phone.evaluate("() => { goHome(); document.body.classList.remove('panel-visible'); }")
+    still(phone)
+    at_rest(phone, "#panel")
+    folded = tab_round(phone)
+    check("phone, keyboard: the folded panel takes no focus: Tab goes from the skip button to Legend and Explore; every stop is named, ringed and in view",
+          len(folded) > 2 and [s["id"] for s in folded[:3]] == ["skip", "panel-open", "explore-open"] and not any(s["where"] == "panel" for s in folded) and not bad_stops(folded),
+          stops=[s["id"] for s in folded], bad=bad_stops(folded))
+
+    phone.evaluate("document.getElementById('panel').scrollTop = 300")      # left scrolled down, as after a visit to its last sections
+    press(phone, "#panel-open")
+    at_rest(phone, "#panel")      # the sheet slides in: measure where the focus is once it is up
+    first = focus(phone)
+    stops = [first, *tab_round(phone, "#panel-close")]
+    in_panel = [s for s in stops if s["where"] == "panel"]
+    left = phone.evaluate("document.body.classList.contains('panel-visible')")
+    press(phone, "#panel-open")
+    at_rest(phone, "#panel")
+    phone.keyboard.press("Escape")
+    back = focus(phone)
+    check("phone, keyboard: Legend moves the focus into the panel; tabbing out or Esc folds it away, Esc returns the focus to Legend",
+          first["id"] == "panel-close" and len(in_panel) >= 18 and not bad_stops(in_panel) and not left and back["id"] == "panel-open" and not phone.evaluate("document.body.classList.contains('panel-visible')"),
+          first=first["id"], in_panel=len(in_panel), bad=bad_stops(in_panel), open_after_tabbing_out=left, back=back["id"])
+    at_rest(phone, "#panel")
+
+    ok, got = key_windows(phone, lambda win: "panel-open")
+    check("phone, keyboard: windows take the focus, keep Tab inside, close with Esc; the focus goes to Legend (their button is in the folded panel)", ok, **got)
+
+    summary = press(phone, "#explore-open")
+    at_rest(phone, "#panel")
+    ok, got = key_card(phone, "#bookmarks button", "explore-open")
+    check("phone, keyboard: Explore opens the panel at that section; a tour stop's card takes the focus, closes with Esc and hands the focus to Explore",
+          ok and summary["name"] == "Explore", section=summary["name"], **got)
+    phone.evaluate("goHome()")
+    ok, got = key_tour(phone, len(phone.evaluate(STOPS)))
+    check("phone, keyboard: tour started from the intro card; Stop, Prev, Next and Home never lose the focus", ok, **got)
+    ok, got = key_profile(phone)
+    check("phone, keyboard: the Profile button sends the focus to the map, the window does not trap it; Esc returns to the Profile button", ok, **got)
+    ok, got = key_map(phone)
+    check("phone, keyboard: arrow keys and + still move the map", ok, **got)
+
+
+SHARE = """(s) => { const e = document.querySelector(s), b = e.getBoundingClientRect(); return {
+  share: Math.round(100 * (Math.min(innerWidth, b.right) - Math.max(0, b.left)) * (Math.min(innerHeight, b.bottom) - Math.max(0, b.top)) / innerWidth / innerHeight),
+  inView: b.left >= -1 && b.top >= -1 && b.right <= innerWidth + 1 && b.bottom <= innerHeight + 1, noSideScroll: e.scrollWidth <= e.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth }; }"""
+OVER_BUTTONS = """(s) => { const a = document.querySelector(s).getBoundingClientRect(); return [...document.querySelectorAll('.maplibregl-ctrl-top-right button, .pills button')].filter((e) => {
+  const b = e.getBoundingClientRect(); return b.width && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; }).length; }"""
+
+
+def phone_space(phone):
+    """The map keeps most of the screen: share of the screen taken by each thing, upright, small and sideways."""
+    limits = {"panel": 51, "win": 73, "card": 23, "details": 51}      # per cent
+    for w, h in ((390, 844), (360, 640), (844, 390)):
+        phone.set_viewport_size({"width": w, "height": h})
+        phone.evaluate("() => { goHome(); }")
+        still(phone)
+        got = {}
+        phone.locator("#panel-open").tap()
+        at_rest(phone, "#panel")
+        got["panel"] = phone.evaluate(SHARE, "#panel")
+        one = phone.evaluate("[...document.querySelectorAll('.sec')].filter((s) => s.open).length")
+        phone.locator("details.key > summary").tap()
+        settle(phone, "document.querySelector('details.key').open")
+        two = phone.evaluate("[...document.querySelectorAll('.sec')].filter((s) => s.open).map((s) => s.className)")
+        phone.evaluate("document.getElementById('panel').scrollTop = 9999")
+        x_panel = phone.evaluate("(() => { const b = document.getElementById('panel-close').getBoundingClientRect(); return document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)?.id; })()")
+        phone.locator("#panel-close").tap()
+        at_rest(phone, "#panel")
+        x_win = []
+        for win in ("stats-win", "strat-win", "about-win"):
+            phone.evaluate("(w) => document.querySelector(`[data-open=\"${w}\"]`).click()", win)
+            at_rest(phone, f"#{win} .win")
+            got[win] = phone.evaluate(SHARE, f"#{win} .win")
+            x_win.append(phone.evaluate("""(w) => { const x = document.querySelector(`#${w} .win`); x.scrollTop = 9999; const b = x.querySelector('.win-close').getBoundingClientRect();
+              return document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) === x.querySelector('.win-close') && b.width >= 40; }""", win))
+            phone.locator(f"#{win} .win-close").tap()
+        phone.evaluate("document.querySelector('#sites button').click()")
+        got["card"], over = phone.evaluate(SHARE, "#caption"), phone.evaluate(OVER_BUTTONS, "#caption")
+        still(phone)
+        phone.locator("#cap-more").tap()
+        got["details"], over2 = phone.evaluate(SHARE, "#caption"), phone.evaluate(OVER_BUTTONS, "#caption")
+        photo = phone.locator("#caption .cap-photo img").is_visible()
+        phone.locator("#cap-more").tap()
+        folded = not phone.locator("#caption .cap-photo").is_visible() and phone.locator("#cap-more").get_attribute("aria-expanded") == "false"
+        phone.locator("#cap-home").tap()
+        phone.evaluate("startTour()")      # most buttons at once: Prev, Next, Details, Stop
+        rows = phone.evaluate("new Set([...document.querySelectorAll('.caption-actions button')].filter((e) => e.offsetWidth).map((e) => e.offsetTop)).size")
+        phone.evaluate("stopTour()")
+        rows = max(rows, phone.evaluate("new Set([...document.querySelectorAll('.caption-actions button')].filter((e) => e.offsetWidth).map((e) => e.offsetTop)).size"))
+        phone.evaluate("goHome()")
+        fits = rows == 1 and all(g["inView"] and g["noSideScroll"] and g["share"] <= limits.get(k, limits["win"]) for k, g in got.items())
+        check(f"phone {w} x {h}: panel, windows and cards leave the map in view; × always in reach; one panel section open at a time; Details unfolds the card",
+              fits and one == 1 and two == ["sec key"] and x_panel == "panel-close" and all(x_win) and not over and not over2 and photo and folded,
+              share_percent={k: g["share"] for k, g in got.items()}, not_fitting=[k for k, g in got.items() if not (g["inView"] and g["noSideScroll"])], sections=[one, two],
+              close_in_reach=[x_panel, *x_win], map_buttons_covered=[over, over2], photo_in_details=photo, folded_again=folded, button_rows=rows)
+        if w == 844:
+            phone.evaluate("document.querySelector('#bookmarks button').click()")
+            still(phone)
+            idle(phone, "phone sideways tour stop 1")
+            shot(phone, "ui_phone_sideways")
+            phone.locator("#cap-home").tap()
+    phone.set_viewport_size({"width": 390, "height": 844})
+
+
 HALF = sys.argv[1] if len(sys.argv) > 1 else "all"   # the halves share nothing, so they can run side by side
 
 with sync_playwright() as p:
@@ -824,14 +1190,14 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={"width": 1400, "height": 900})
     watch(page)
     for name, part in [("first view", first_view), ("legend", legend), ("windows", windows), ("overlays, popup and symbols", overlays),
-                       ("tour", tour), ("Explore", explore), ("profile", profile)] if HALF != "phone" else []:
+                       ("tour", tour), ("Explore", explore), ("profile", profile), ("keyboard", keyboard)] if HALF != "phone" else []:
         run(name, part, page)
     page.close()
 
     phone = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
     watch(phone)
     for name, part in [("phone first view", phone_first_view), ("phone panel and windows", phone_panel), ("phone tour", phone_tour), ("phone places", phone_places),
-                       ("phone profile", phone_profile)] if HALF != "desktop" else []:
+                       ("phone profile", phone_profile), ("phone keyboard", phone_keyboard), ("phone space", phone_space)] if HALF != "desktop" else []:
         run(name, part, phone)
     phone.close()
     browser.close()
