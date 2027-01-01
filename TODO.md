@@ -7,11 +7,10 @@ Condensed from the review brief; § numbers are its sections. Its claims were ch
 Tags: **confirmed** = the problem is in the current code; **to check** = not verified yet; no tag = a proposal.
 One package (R1, R2, …) per session, in this order. R1–R4 come before any new feature.
 
-### R1 — Missing elevations in the profile (P0, §1.1)
-- [ ] **Confirmed:** `runProfile()` in `docs/app.js` uses `hs[i] ?? 0`, so a failed terrain tile is drawn as 0 m. Keep `null`, draw a gap, and leave those samples out of the min/max.
-- [ ] **Confirmed:** `getTile()` caches a failed tile as `null`, so it is not fetched again while it stays in the cache. Drop failures from the cache and retry a limited number of times.
-- [ ] Show the share of valid samples, a warning with a Retry button when it is incomplete, and a clear message when no terrain loads (English and Arabic).
-- [ ] Tests: all tiles, some, none, intermittent failures, true 0 m, true negative elevations, several lines drawn quickly. (A newer line already cancels an older one in `runProfile()`; the test should keep it so.)
+### R1 — Missing elevations in the profile (P0, §1.1): done 2027-01-01
+- [x] Failed terrain tiles leave a gap instead of 0 m, and stay out of the height range. They are tried three times and not cached.
+- [x] Warning with the share of valid samples and a Retry button; messages when no terrain or no geology loads. English and Arabic (the new Arabic wording needs the same expert review as the rest).
+- [x] Tests with made-up tiles: `notebooks/profile_check.py`, also in CI.
 
 ### R2 — Elevation statistics (P0, §1.2, §1.3, §2.3)
 - [ ] **Confirmed:** 3,877 of 2,207,081 classified pixels (0.176 %) are below 0 m, 2,809 of them in the surficial class, whose minimum is −3,740 m (`docs/data/elev_stats.json`). Mask the sea with an independent land-water dataset, documented with licence, scale and limits. Keep real land below sea level: do not drop or zero all negatives.

@@ -527,7 +527,10 @@ body { display: flex; }
 .prof-x { border: 0; background: none; font-size: 20px; line-height: 1; padding: 2px 6px; cursor: pointer; color: var(--muted); }
 .prof-hint { margin: 4px 0 0; font-size: 12px; color: var(--muted); min-height: 16px; font-variant-numeric: tabular-nums; }
 .prof-hint[hidden] { visibility: hidden; display: block; }
+.prof-warn { margin: 4px 0 0; padding: 4px 8px; font-size: 12px; color: #6b3d00; background: #fff4dc; border: 1px solid #e8c98a; border-radius: 4px; }
+.prof-warn[hidden] { display: none; }
 .prof-chart { margin-top: 2px; }
+.prof-svg .gap { fill: #c9ced4; opacity: .35; }
 .prof-svg { display: block; touch-action: none; }
 .prof-svg text { font: 10.5px system-ui, sans-serif; fill: var(--muted); }
 .prof-svg text.unit { font-weight: 600; }

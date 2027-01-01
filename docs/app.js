@@ -1155,26 +1155,43 @@ map.on('error', (e) => {
 const readout = document.getElementById('readout');
 const tileCache = new Map();   // "z/x/y" -> Promise<ImageData|null>
 const TILE_CACHE_MAX = 160;   // the profile tool can touch a few dozen tiles per line
+const TILE_RETRY_MS = [500, 1500];   // waits before the 2nd and 3rd (last) attempt at a tile
+const TILE_TIMEOUT_MS = 20_000;
 
-function getTile(z, x, y) {
-  const key = `${z}/${x}/${y}`;
-  if (tileCache.has(key)) return tileCache.get(key);
-  const p = fetch(TERRAIN_TILES.replace('{z}', z).replace('{x}', x).replace('{y}', y))
-    .then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
-    .then((b) => createImageBitmap(b))
-    .then((img) => {
+/** Decoded pixels of a terrain tile, or null when it cannot be loaded. Tries again unless the server says the tile is not there. */
+async function fetchTile(z, x, y) {
+  for (let n = 0; ; n++) {
+    let final = false;
+    try {
+      const r = await fetch(TERRAIN_TILES.replace('{z}', z).replace('{x}', x).replace('{y}', y), { signal: AbortSignal.timeout?.(TILE_TIMEOUT_MS) });
+      if (!r.ok) {
+        final = r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429;
+        throw new Error(`terrain tile: HTTP ${r.status}`);
+      }
+      const img = await createImageBitmap(await r.blob());
       const c = document.createElement('canvas');
       c.width = img.width; c.height = img.height;
       const ctx = c.getContext('2d', { willReadFrequently: true });
       ctx.drawImage(img, 0, 0);
       return ctx.getImageData(0, 0, c.width, c.height);
-    })
-    .catch(() => null);
+    } catch {
+      if (final || n >= TILE_RETRY_MS.length) return null;
+      await new Promise((res) => setTimeout(res, TILE_RETRY_MS[n]));
+    }
+  }
+}
+
+function getTile(z, x, y) {
+  const key = `${z}/${x}/${y}`;
+  if (tileCache.has(key)) return tileCache.get(key);
+  const p = fetchTile(z, x, y);
   tileCache.set(key, p);
+  p.then((img) => { if (!img && tileCache.get(key) === p) tileCache.delete(key); });   // a failure is not kept: the next request tries again
   if (tileCache.size > TILE_CACHE_MAX) tileCache.delete(tileCache.keys().next().value);
   return p;
 }
 
+/** Elevation in metres (0 and negative values are real), or null when the terrain tile is missing. */
 async function elevationAt(lng, lat, zoom) {
   const z = zoom ?? Math.max(7, Math.min(12, Math.floor(map.getZoom()) + 2));
   const n = 2 ** z;
@@ -1417,11 +1434,12 @@ map.once('load', showTilt);
 // ---- Elevation profile tool ----
 // A map button opens a non-modal window at the bottom; click two points to draw a line. The profile is sampled
 // from the Terrarium tiles (true metres) and filled with the Level 1 colour of the polygon under each sample.
-const prof = { on: false, pts: [], markers: [], hover: null, data: null };
+const prof = { on: false, pts: [], markers: [], hover: null, data: null, run: 0, busy: false };
 const profEl = document.getElementById('profile');
 const PROF_N = 400;
 const SEA_COLOUR = '#9cc7e6';
 const NODATA_COLOUR = '#c9ced4';
+const NO_ELEVATION = 'No elevation data';
 
 class ProfileControl {
   onAdd() {
@@ -1453,7 +1471,7 @@ function loadGeoIndex() {
       let x0 = 180, y0 = 90, x1 = -180, y1 = -90;
       for (const pl of polys) for (const [x, y] of pl[0]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
       return { p: f.properties, polys, bb: [x0, y0, x1, y1] };
-    }));
+    })).catch((e) => { geoIndex = null; throw e; });   // not kept, so that Retry loads it again
   }
   return geoIndex;
 }
@@ -1484,6 +1502,13 @@ function setHint(text) {
   h.textContent = text;
   h.hidden = !text;
 }
+/** Warning line with the Retry button; an empty text hides it, and a focus on the button moves to the window. */
+function setProfileWarning(text) {
+  const w = document.getElementById('prof-warn'), had = w.contains(document.activeElement);
+  document.getElementById('prof-warn-text').textContent = text;
+  w.hidden = !text;
+  if (had && !text) profEl.focus({ preventScroll: true });
+}
 // By key the focus goes to the map, where the points are picked at the crosshair; otherwise to the window.
 function openProfile(byKey = false) {
   closeWins();
@@ -1502,6 +1527,9 @@ function openProfile(byKey = false) {
   if (byKey) announce(`${t('Elevation profile')}. ${pickHint('start')}`);
 }
 function resetProfile() {
+  prof.run++;   // a profile still being sampled is dropped
+  prof.busy = false;
+  setProfileWarning('');
   prof.pts = [];
   prof.data = null;
   prof.markers.forEach((m) => m.remove());
@@ -1530,6 +1558,7 @@ function closeProfile() {
 }
 document.getElementById('prof-close').onclick = closeProfile;
 document.getElementById('prof-new').onclick = resetProfile;
+document.getElementById('prof-retry').onclick = () => { if (!prof.busy) runProfile(); };   // loaded tiles are cached: only the missing ones are fetched
 
 function endMarker(label) {
   const el = document.createElement('div');
@@ -1553,6 +1582,8 @@ async function runProfile() {
   const [a, b] = prof.pts;
   const L = haversineKm(a, b);
   if (L < 0.5) { resetProfile(); setHint(`${t('Line too short.')} ${pickHint('start')}`); return; }
+  const run = ++prof.run;
+  prof.busy = true;
   const z = L < 25 ? 12 : L < 60 ? 11 : L < 150 ? 10 : L < 350 ? 9 : L < 800 ? 8 : 7;
   setHint(t('Sampling {n} points…', { n: PROF_N }));
   document.getElementById('prof-new').hidden = false;
@@ -1560,16 +1591,28 @@ async function runProfile() {
     const f = i / (PROF_N - 1);
     return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, f * L];
   });
-  const [idx, hs] = await Promise.all([loadGeoIndex(), Promise.all(pts.map(([x, y]) => elevationAt(x, y, z)))]);
-  if (prof.pts.length !== 2 || prof.pts[1] !== b) return;   // a new line was started meanwhile
+  const [idx, hs] = await Promise.all([loadGeoIndex().catch(() => null), Promise.all(pts.map(([x, y]) => elevationAt(x, y, z)))]);
+  if (run !== prof.run) return;   // a new line was started meanwhile
+  prof.busy = false;
+  const valid = hs.filter((h) => h != null).length;
+  if (!idx || !valid) {
+    const text = t(idx ? 'No terrain data could be loaded for this line. Check the connection and try again.' : 'The geology layer could not be loaded. Check the connection and try again.');
+    setHint('');
+    setProfileWarning(text);
+    announce(text);
+    return;
+  }
   prof.data = pts.map(([x, y, d], i) => {
     const g = geologyAt(idx, x, y);
-    const h = hs[i] ?? 0;
-    return { x, y, d, h, cls: g ? g.level1_class : h < 0 ? 'Sea' : '', col: g ? g.level1_colour : h < 0 ? SEA_COLOUR : NODATA_COLOUR, gl: g };
+    const h = hs[i];   // null = no terrain tile; never replaced by 0, which is a real elevation
+    const sea = h != null && h < 0;
+    return { x, y, d, h, cls: g ? g.level1_class : h == null ? NO_ELEVATION : sea ? 'Sea' : '', col: g ? g.level1_colour : sea ? SEA_COLOUR : NODATA_COLOUR, gl: g };
   });
+  const warning = valid === PROF_N ? '' : t('Terrain data loaded for only {pct}% of the line. The gaps are not drawn, and the heights given leave them out.', { pct: Math.max(1, Math.floor(valid / PROF_N * 100)) });
   setHint('');
+  setProfileWarning(warning);
   drawProfile();
-  announce(`${t('Elevation profile drawn')}: ${document.getElementById('prof-info').textContent}`);
+  announce(`${t('Elevation profile drawn')}: ${document.getElementById('prof-info').textContent} ${warning}`.trim());
 }
 
 function niceStep(range, n) {
@@ -1585,24 +1628,33 @@ function drawProfile() {
   const m = { l: 46, r: 10, t: 10, b: 24 };
   const pw = W - m.l - m.r, ph = H - m.t - m.b;
   const L = D[D.length - 1].d;
-  let lo = Math.min(...D.map((p) => p.h)), hi = Math.max(...D.map((p) => p.h));
+  const heights = D.filter((p) => p.h != null).map((p) => p.h);
+  const hMin = Math.min(...heights), hMax = Math.max(...heights);
+  let lo = hMin, hi = hMax;
   const pad = Math.max(20, (hi - lo) * 0.08);
   lo = lo < 0 ? lo - pad : Math.max(0, lo - pad);
   hi += pad;
   const X = (d) => m.l + d / L * pw, Y = (h) => m.t + (hi - h) / (hi - lo) * ph;
   const ve = (L * 1000 / pw) / ((hi - lo) / ph);
-  // Coloured fill: one polygon per run of samples with the same colour.
+  // Coloured fill: one polygon per run of samples with the same colour. Samples without elevation leave a gap.
+  const missing = (i) => D[i].h == null;
   let fills = '';
   let start = 0;
   for (let i = 1; i <= D.length; i++) {
-    if (i === D.length || D[i].col !== D[start].col) {
-      const seg = D.slice(start, Math.min(i + 1, D.length));
+    if (i === D.length || missing(i) !== missing(start) || (!missing(i) && D[i].col !== D[start].col)) {
+      if (missing(start)) {
+        const x0 = X(D[Math.max(0, start - 1)].d), x1 = X(D[Math.min(i, D.length - 1)].d);
+        fills += `<rect class="gap" x="${x0.toFixed(1)}" y="${m.t}" width="${(x1 - x0).toFixed(1)}" height="${ph}"/>`;
+        start = i;
+        continue;
+      }
+      const seg = D.slice(start, i < D.length && !missing(i) ? i + 1 : i);
       const top = seg.map((p) => `${X(p.d).toFixed(1)},${Y(p.h).toFixed(1)}`).join(' ');
       fills += `<polygon fill="${D[start].col}" points="${X(seg[0].d).toFixed(1)},${Y(lo).toFixed(1)} ${top} ${X(seg[seg.length - 1].d).toFixed(1)},${Y(lo).toFixed(1)}"/>`;
       start = i;
     }
   }
-  const line = D.map((p, i) => `${i ? 'L' : 'M'}${X(p.d).toFixed(1)},${Y(p.h).toFixed(1)}`).join('');
+  const line = D.map((p, i) => (missing(i) ? '' : `${i && !missing(i - 1) ? 'L' : 'M'}${X(p.d).toFixed(1)},${Y(p.h).toFixed(1)}`)).join('');
   let grid = '';
   const ys = niceStep(hi - lo, 4);
   for (let v = Math.ceil(lo / ys) * ys; v <= hi; v += ys) {
@@ -1623,7 +1675,7 @@ function drawProfile() {
     `<rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="transparent" class="hit"/></svg>`;
   document.getElementById('prof-info').textContent =
     t('{km} km · {lo} to {hi} m · vertical exaggeration ≈ {ve}', {
-      km: fmt(+L.toFixed(1)), lo: fmt(Math.round(Math.min(...D.map((p) => p.h)))), hi: fmt(Math.round(Math.max(...D.map((p) => p.h)))),
+      km: fmt(+L.toFixed(1)), lo: fmt(Math.round(hMin)), hi: fmt(Math.round(hMax)),
       ve: times(ve >= 10 ? fmt(Math.round(ve)) : ve.toFixed(1)),
     });
   // Legend: classes crossed, in order of first appearance, with their share of the line.
@@ -1639,8 +1691,11 @@ function drawProfile() {
     const p = D[at];
     hov.setAttribute('visibility', 'visible');
     hov.querySelector('line').setAttribute('x1', X(p.d)); hov.querySelector('line').setAttribute('x2', X(p.d));
-    hov.querySelector('circle').setAttribute('cx', X(p.d)); hov.querySelector('circle').setAttribute('cy', Y(p.h));
-    const text = `${fmt(+p.d.toFixed(1))} ${t('km')} · ${fmt(Math.round(p.h))} ${t('m')} · ${t(p.cls || 'no geology mapped')}${p.gl?.level2_label ? ` (${t(p.gl.level2_label)})` : ''}`;
+    const dot = hov.querySelector('circle');
+    dot.setAttribute('visibility', p.h == null ? 'hidden' : 'inherit');
+    if (p.h != null) { dot.setAttribute('cx', X(p.d)); dot.setAttribute('cy', Y(p.h)); }
+    const height = p.h == null ? t(NO_ELEVATION) : `${fmt(Math.round(p.h))} ${t('m')}`;
+    const text = `${fmt(+p.d.toFixed(1))} ${t('km')} · ${height}${p.cls === NO_ELEVATION ? '' : ` · ${t(p.cls || 'no geology mapped')}`}${p.gl?.level2_label ? ` (${t(p.gl.level2_label)})` : ''}`;
     setHint(text);
     svg.setAttribute('aria-valuenow', p.d.toFixed(1));
     svg.setAttribute('aria-valuetext', text);
