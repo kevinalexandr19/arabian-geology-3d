@@ -4,6 +4,15 @@ Versions follow [semantic versioning](https://semver.org/): major for a change i
 
 ## [Unreleased]
 
+Elevation statistics, corrected (the eight classes and the geology are unchanged):
+
+- Coastal cells that mix in the sea floor are left out, using ESA WorldCover as an independent water mask. Land below sea level stays in. The lowest value of the surficial deposits is now −43 m instead of −3,740 m.
+- Each cell counts by its true ground area. Class medians change by up to 11 m (Cenozoic igneous rocks, 1,053 → 1,064 m); the largest change is the 90th percentile of the same class (1,834 → 1,962 m). The order of the classes is unchanged.
+- Two short rows of wrong values in the terrain tiles are left out.
+- The same two strips are repaired on the map. They stood out as a dark wall with false peaks in north-west Saudi Arabia (29.03°N, 36–37°E) and on the Hadramawt coast (14.98°N, 50.05–50.4°E), and also gave wrong heights in the cursor readout and the elevation profile. Heights there are now interpolated across about 250–350 m.
+- The table of values shows the area of each class instead of the number of pixels.
+- `notebooks/elev_method.py` compares the methods and uses the Copernicus DEM as a control: class medians agree within 1 m. First unit tests, in `tests/`, also run in CI.
+
 Elevation profile, fixed:
 
 - Where a terrain tile failed to load, the profile was drawn at 0 m. It now leaves a gap, keeps those points out of the height range, and shows how much of the line has data, with a Retry button.

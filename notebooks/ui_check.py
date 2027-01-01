@@ -440,7 +440,7 @@ def windows(page):
     w, t = window_state(page, "stats-win"), page.evaluate(STATS)
     e = page.evaluate("async () => (await fetch('data/elev_stats.json')).json()")
     L1, L2 = e["level1"], e["level2"]
-    want = [[L1[n][k] for k in ("min", "p10", "median", "p90", "max", "n_px")] for n, _ in CLASSES]
+    want = [[L1[n][k] for k in ("min", "p10", "median", "p90", "max", "area_km2")] for n, _ in CLASSES]
     table = [[num(c) for c in row[1:]] for row in t["table"]]
     named = len(t["table"]) == 8 and all(n.startswith(row[0]) for (n, _), row in zip(CLASSES, t["table"]))
     check("statistics window opens with the keyboard focus on its close button; table = elev_stats.json",

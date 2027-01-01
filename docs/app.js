@@ -300,7 +300,53 @@ function cityLayers() {
   return layers;
 }
 
+// Two strips of the terrain tiles, about 250-350 m from north to south, hold wrong values on dry land (errors of hundreds to
+// thousands of metres). Per zoom: first and last bad pixel row, counted from the top of the world; no strip crosses a
+// tile edge, and below zoom 7 they do not show. Found against the Copernicus DEM (README, "Terrain defects").
+const TERRAIN_DEFECTS = [
+  { lon: [36.0, 37.0], rows: { 7: [13620, 13620], 8: [27240, 27242], 9: [54481, 54484], 10: [108959, 108970],   // north-west Saudi Arabia, 29.03° N
+    11: [217922, 217937], 12: [435850, 435868], 13: [871708, 871725], 14: [1743416, 1743452], 15: [3486830, 3486912] } },
+  { lon: [50.048, 50.42], rows: { 7: [15004, 15004], 8: [30007, 30008], 9: [60014, 60018], 10: [120027, 120038],   // Hadramawt coast, 14.98° N
+    11: [240058, 240072], 12: [480123, 480139], 13: [960257, 960269], 14: [1920513, 1920539], 15: [3841025, 3841077] } },
+];
+
+/** Bad pixels of a terrain tile: [first column, last column, first row, last row] per strip that touches it. */
+function terrainDefects(z, x, y) {
+  const col = (lon) => (lon + 180) / 360 * 2 ** z * 256 - x * 256;
+  return TERRAIN_DEFECTS.filter((d) => d.rows[z]).map((d) =>
+    [Math.max(0, Math.floor(col(d.lon[0]))), Math.min(255, Math.floor(col(d.lon[1]))), d.rows[z][0] - y * 256, d.rows[z][1] - y * 256])
+    .filter(([c0, c1, r0, r1]) => c0 <= c1 && r0 > 0 && r1 < 255);
+}
+
+/** Replace the bad rows of a decoded tile with a straight line between the good rows above and below them. */
+function repairTerrain(img, z, x, y) {
+  const d = img.data, at = (c, r) => (r * img.width + c) * 4;
+  for (const [c0, c1, r0, r1] of terrainDefects(z, x, y)) {
+    for (let c = c0; c <= c1; c++) {
+      const h = (r) => { const i = at(c, r); return d[i] * 65536 + d[i + 1] * 256 + d[i + 2]; };
+      const top = h(r0 - 1), bottom = h(r1 + 1);
+      for (let r = r0; r <= r1; r++) {
+        const v = Math.round(top + (bottom - top) * (r - r0 + 1) / (r1 - r0 + 2)), i = at(c, r);
+        d[i] = v >> 16; d[i + 1] = v >> 8 & 255; d[i + 2] = v & 255;
+      }
+    }
+  }
+  return img;
+}
+
+// The few tiles with a bad strip reach the map through getTile, which repairs them; all others load directly.
+maplibregl.addProtocol('repaired', async ({ url }) => {
+  const img = await getTile(...url.split('://')[1].split('/').map(Number));
+  if (!img) throw new Error(`terrain tile not loaded: ${url}`);
+  return { data: await createImageBitmap(img) };
+});
+function repairedTileRequest(url) {
+  const m = /\/terrarium\/(\d+)\/(\d+)\/(\d+)\.png$/.exec(url);
+  return m && terrainDefects(+m[1], +m[2], +m[3]).length ? { url: `repaired://${m[1]}/${m[2]}/${m[3]}` } : undefined;
+}
+
 const map = new maplibregl.Map({
+  transformRequest: repairedTileRequest,
   container: 'map',
   style,
   bounds: PENINSULA,
@@ -421,7 +467,7 @@ const unitsReady = Promise.all([
 Promise.all([unitsReady, new Promise((res) => map.once('load', res))]).then(applyClassFilter);
 
 // ---- Elevation statistics window ----
-// Box plots on a shared 0..ELEV_MAX m axis; values below 0 (coastal pixels on bathymetry) clip to 0.
+// Box plots on a shared 0..ELEV_MAX m axis; values below 0 (low land) clip to 0.
 const ELEV_MAX = 3700;
 const BASEMENT = 'Precambrian basement';
 const L2_FEATURES = [  // [L2 label in elev_stats.json, short name, parent L1 class]
@@ -493,11 +539,11 @@ function buildStats(classes, e) {
   document.getElementById('stats-notes').innerHTML = notes.map(([cls, title, text, vars]) =>
     `<li><h4><span class="note-sw" aria-hidden="true">${cls.map((c) => `<span class="sw" style="background:${colour[c]}"></span>`).join('')}</span>${t(title)}</h4><p>${t(text, vars)}</p></li>`).join('');
 
-  const head = `<tr>${['Class', 'min', 'p10', 'median', 'p90', 'max', 'pixels'].map((h) => `<th>${t(h)}</th>`).join('')}</tr>`;
+  const head = `<tr>${['Class', 'min', 'p10', 'median', 'p90', 'max', 'area (km²)'].map((h) => `<th>${t(h)}</th>`).join('')}</tr>`;
   const body = classes.filter((c) => L1[c.name]).map((c) => {
     const st = L1[c.name];
     return `<tr><td><span class="sw" style="background:${c.colour}"></span>${esc(t(c.name))}</td>` +
-      [st.min, st.p10, st.median, st.p90, st.max, st.n_px].map((v) => `<td>${fmt(v)}</td>`).join('') + '</tr>';
+      [st.min, st.p10, st.median, st.p90, st.max, st.area_km2].map((v) => `<td>${fmt(v)}</td>`).join('') + '</tr>';
   }).join('');
   document.getElementById('stats-table').innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
 }
@@ -1173,7 +1219,7 @@ async function fetchTile(z, x, y) {
       c.width = img.width; c.height = img.height;
       const ctx = c.getContext('2d', { willReadFrequently: true });
       ctx.drawImage(img, 0, 0);
-      return ctx.getImageData(0, 0, c.width, c.height);
+      return repairTerrain(ctx.getImageData(0, 0, c.width, c.height), z, x, y);
     } catch {
       if (final || n >= TILE_RETRY_MS.length) return null;
       await new Promise((res) => setTimeout(res, TILE_RETRY_MS[n]));

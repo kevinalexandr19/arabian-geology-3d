@@ -1,7 +1,7 @@
 name: Viewer checks
 
-# Runs the four Playwright check scripts on every pull request, in six parallel jobs.
-# They need no secrets, but they do load live terrain tiles, MapLibre and label glyphs.
+# Runs the unit tests and the four Playwright check scripts on every pull request, in seven parallel jobs.
+# They need no secrets. The Playwright scripts load live terrain tiles, MapLibre and label glyphs; the unit tests load nothing.
 on:
   pull_request:
   workflow_dispatch:
@@ -14,6 +14,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  unit:
+    name: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pytest geopandas rasterio pyproj requests numpy
+      - run: python -m pytest tests
+
   check:
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
