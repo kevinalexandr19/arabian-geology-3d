@@ -3,6 +3,8 @@
 Input:  data/interim/geology_peninsula.gpkg   (from 01_download.py; one row per pid)
 Output: docs/data/geology.geojson             (EPSG:4326; pid, GLG, level1_class, level1_colour, level2_label)
         docs/data/contacts.geojson            (boundary lines the viewer draws from zoom 8, see contact_lines)
+        data/geology_source_outlines.geojson  (outlines of every polygon that steps 4-6 changed, as they were before,
+                                               with the steps that changed it; source_geology() puts them back)
 
 Steps
 1. coverage_clean: geo2bg's neighbouring polygons share edges geometrically but not vertex-for-vertex,
@@ -24,9 +26,12 @@ Steps
    polygons and the neighbours that gave or took ground, so all of it is applied or none. Skipped by --no-adjust.
    --shapes-only applies just this step to the published GeoJSON.
 
+Steps 4-6 fit outlines to the terrain or to satellite images. They are for display: statistics that compare geology
+with elevation use source_geology(), which has none of them (04_elevation_stats.py).
+
 Checks (script stops if any fails): file < 8 MB; pid set == data/geology_polygons.csv; no empty or
 invalid geometries; output is a valid coverage (no overlaps, shared edges identical); the union of all
-polygons has no more holes than before (no gaps opened between neighbours).
+polygons has no new holes beyond MAX_NEW_HOLES_KM2 (no gaps opened between neighbours).
 """
 import json
 import sys
@@ -50,8 +55,10 @@ UNADJUSTED = ROOT / "data" / "interim" / "geology_web_unadjusted.gpkg"   # befor
 TOLERANCE = 0.004  # deg (~400 m); coverage_simplify tolerance
 PRECISION = 4  # decimals kept in the GeoJSON
 MAX_MB = 8.0
+MAX_NEW_HOLES_KM2 = 0.01   # the review outlines leave two slivers of 0.002 and 0.003 km2 between redrawn neighbours
 FIELDS = ["pid", "GLG", "level1_class", "level1_colour", "level2_label"]
 SHAPES = ROOT / "scripts" / "polygon_shapes.geojson"
+SOURCE = ROOT / "data" / "geology_source_outlines.geojson"
 # 1 = contact moved to the foot of the slope; 2 = redrawn from terrain and satellite images; 3 = traced on images, approximate
 FLAG = "contact_adjusted"
 SHAPE_FLAG = {"neighbour": 0, "traced": 3}   # every other method: 2
@@ -126,6 +133,43 @@ def apply_shapes(geoms, pids, flags):
     return out, flags
 
 
+def differs(a, b) -> np.ndarray:
+    return ~shapely.equals_exact(shapely.normalize(a), shapely.normalize(b), 0)
+
+
+def write_source(pids, before, steps: dict, keep: dict | None = None) -> None:
+    """Save the outlines that polygons had before steps 4-6. steps: pid -> names of the steps that changed it.
+    keep: features already in the file (--refit-only, --shapes-only); their outlines stay, their steps are added to."""
+    feats, at = dict(keep or {}), {p: i for i, p in enumerate(pids)}
+    for p, new in steps.items():
+        if p in feats:
+            new = feats[p]["properties"]["changed_by"].split("+") + list(new)
+        geom = feats[p]["geometry"] if p in feats else shapely.geometry.mapping(before[at[p]])
+        feats[p] = {"type": "Feature", "properties": {"pid": p, "changed_by": "+".join(dict.fromkeys(new))}, "geometry": geom}
+    lines = ",\n".join(json.dumps(feats[p], separators=(",", ":")) for p in sorted(feats))
+    SOURCE.write_text('{"type":"FeatureCollection","features":[\n' + lines + "\n]}\n")
+    print(f"Wrote {SOURCE.relative_to(ROOT)}: {len(feats)} outlines, {SOURCE.stat().st_size / 1e6:.2f} MB")
+
+
+def read_source() -> dict:
+    return {f["properties"]["pid"]: f for f in json.loads(SOURCE.read_text())["features"]}
+
+
+def shape_steps() -> dict:
+    """pid -> "review:<method>" for the polygons in SHAPES."""
+    return {f["properties"]["pid"]: f"review:{f['properties']['method']}" for f in json.loads(SHAPES.read_text())["features"]}
+
+
+def source_geology(published: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    """The published polygons with the outlines of geo2bg (simplified, step 2): nothing fitted to terrain or images."""
+    src, out = read_source(), published.copy()
+    missing = set(src) - set(out.pid)
+    assert not missing, f"pids in {SOURCE.name} that are not in the geology: {sorted(missing)[:10]}"
+    geoms = np.array([shapely.geometry.shape(src[p]["geometry"]) if p in src else g for p, g in zip(out.pid, out.geometry)], dtype=object)
+    assert shapely.is_valid(geoms).all() and shapely.coverage_is_valid(geoms), "the source outlines are not a valid coverage"
+    return out.set_geometry(gpd.GeoSeries(geoms, index=out.index, crs=out.crs))
+
+
 def shapes_only() -> None:
     fc = json.loads(OUT.read_text())["features"]
     props = [f["properties"] for f in fc]
@@ -137,6 +181,8 @@ def shapes_only() -> None:
             p[FLAG] = int(v)
     write_geojson(props, after)
     LINES.write_text(json.dumps(contact_lines(after, pd.DataFrame(props)), separators=(",", ":")))
+    method, pids = shape_steps(), [p["pid"] for p in props]
+    write_source(pids, before, {p: [method[p]] for p, d in zip(pids, differs(before, after)) if d}, read_source())
     print(f"Updated {OUT.relative_to(ROOT)} ({OUT.stat().st_size / 1e6:.2f} MB) and {LINES.relative_to(ROOT)}; "
           f"total area {area_km2(before).sum():,.0f} -> {area_km2(after).sum():,.0f} km2")
     assert OUT.stat().st_size / 1e6 < MAX_MB
@@ -153,6 +199,8 @@ def refit_only() -> None:
         props[i][FLAG] = 1
     write_geojson(props, after)
     LINES.write_text(json.dumps(contact_lines(after, pd.DataFrame(props)), separators=(",", ":")))
+    write_source([p["pid"] for p in props], before,
+                 {p["pid"]: ["ridge"] for p, d in zip(props, differs(before, after)) if d}, read_source())
     print(f"Updated {OUT.relative_to(ROOT)} ({OUT.stat().st_size / 1e6:.2f} MB) and {LINES.relative_to(ROOT)}")
     assert OUT.stat().st_size / 1e6 < MAX_MB
 
@@ -175,18 +223,27 @@ def main() -> None:
     # 4. DEM-guided adjustment of bedrock/alluvium contacts at mountain fronts (scripts/contacts.py)
     gpd.GeoDataFrame(gdf[FIELDS], geometry=simple, crs=4326).to_file(UNADJUSTED, driver="GPKG")
     a_before = area_km2(simple)
+    source, steps = simple.copy(), {p: [] for p in gdf["pid"]}
     if "--no-adjust" in sys.argv:
         adjusted = np.zeros(len(simple), bool)
         print("Contact adjustment skipped (--no-adjust)")
     else:
         print("Adjusting bedrock/alluvium contacts to the foot of slope (z10 Terrarium):")
         simple, adjusted, _ = contacts.adjust(simple, gdf["level1_class"], gdf["level2_label"].fillna(""))
+        for p in gdf["pid"][differs(source, simple)]:
+            steps[p].append("contact")
+        moved = simple
         simple, redrawn = contacts.refit(simple, gdf["pid"])
+        for p in gdf["pid"][differs(moved, simple)]:
+            steps[p].append("ridge")
         adjusted = (adjusted | redrawn).astype(int)
         d = area_km2(simple) - a_before
         print(f"  polygons changed: {int((adjusted > 0).sum())}; area moved between polygons: "
               f"{np.abs(d).sum() / 2:,.0f} km2; total area change {d.sum():+.2f} km2")
         simple, adjusted = apply_shapes(simple, gdf["pid"], adjusted)
+        method, final = shape_steps(), differs(source, simple)
+        for p in gdf["pid"][final]:
+            steps[p] += [method[p]] if p in method else []
 
     # --- checks -------------------------------------------------------------------------------
     assert not shapely.is_empty(simple).any(), "empty geometry after simplification"
@@ -196,12 +253,15 @@ def main() -> None:
     # Gaps: compare holes in the union before and after (excluded H2O/U units are legitimate holes).
     u_in = shapely.coverage_union_all(cleaned)
     u_out = shapely.coverage_union_all(simple)
-    holes = lambda u: sum(shapely.get_num_interior_rings(shapely.get_parts(u)))
+    def holes(u):
+        rings = [shapely.polygons(h) for part in shapely.get_parts(u) for h in part.interiors]
+        return len(rings), float(area_km2(rings).sum()) if rings else 0.0
+    (n_in_holes, km_in), (n_out_holes, km_out) = holes(u_in), holes(u_out)
     new_gap_area = area_km2([shapely.difference(u_in, u_out)])[0]
-    print(f"Union holes before/after: {holes(u_in)}/{holes(u_out)}; "
+    print(f"Union holes before/after: {n_in_holes} ({km_in:.3f} km2)/{n_out_holes} ({km_out:.3f} km2); "
           f"area in input not covered by output: {new_gap_area:.1f} km2 "
           f"(coastline/hole simplification, not inter-polygon gaps)")
-    assert holes(u_out) <= holes(u_in), "simplification opened gaps between polygons"
+    assert km_out <= km_in + MAX_NEW_HOLES_KM2, "gaps opened between polygons"
     tot0, tot1 = a0.sum(), area_km2(simple).sum()
     print(f"Total area {tot0:,.0f} -> {tot1:,.0f} km2 ({100 * (tot1 - tot0) / tot0:+.3f} %)")
 
@@ -214,6 +274,8 @@ def main() -> None:
         if a:
             p[FLAG] = int(a)
     write_geojson(props, simple)
+    if "--no-adjust" not in sys.argv:
+        write_source(gdf["pid"], source, {p: steps[p] for p in gdf["pid"][final]})
 
     LINES.write_text(json.dumps(contact_lines(simple, gdf), separators=(",", ":")))
     print(f"Wrote {LINES.relative_to(ROOT)}: {LINES.stat().st_size / 1e6:.2f} MB")

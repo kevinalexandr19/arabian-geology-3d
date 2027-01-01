@@ -100,7 +100,7 @@ Run the scripts in order from the repository root:
 | Step | Command | Output |
 |---|---|---|
 | 1 | `python scripts/01_download.py` | Natural Earth layers, peninsula clip, pids, `data/geology_polygons.csv`, `data/interim/*` |
-| 2 | `python scripts/02_geology.py` | coverage clean + simplify + contact adjustment (`scripts/contacts.py`) → `docs/data/geology.geojson` |
+| 2 | `python scripts/02_geology.py` | coverage clean + simplify + contact adjustment (`scripts/contacts.py`) → `docs/data/geology.geojson`, `data/geology_source_outlines.geojson` |
 | 3 | `python scripts/03_overlays.py` | `docs/data/cities.geojson`, `docs/data/roads.geojson` |
 | 4 | `python scripts/04_elevation_stats.py` | `docs/data/elev_stats.json` (elevation statistics window) |
 | 5 | `python scripts/05_units.py` | `docs/data/units.json` (legend classes, popup ages and lithology notes) |
@@ -115,7 +115,8 @@ Screenshots written by `ui_check.py`, `view3d_check.py`, `m4_screenshots.py` and
 | `python notebooks/contacts_before_after.py` | before/after maps of the contact adjustment → `notebooks/contacts/*.png` |
 | `python notebooks/make_preview.py` | renders the 1200×630 link-preview card → `docs/preview.png` |
 | `python notebooks/ui_check.py` | interface check, desktop and phone: loading message, cursor readout against the terrain tile, legend toggles, the three windows (statistics against `elev_stats.json`), overlay toggles, popup, Explore cards, tour and profile tool → PASS/FAIL lines and `notebooks/ui_*.png` |
-| `python -m pytest tests` | unit tests of the elevation statistics on made-up grids with known answers (needs `pytest`) |
+| `python -m pytest tests` | unit tests of the elevation statistics on made-up grids with known answers, and of the source outlines they use (needs `pytest`) |
+| `python notebooks/elev_geology.py` | elevation statistics from the source geology against the published map, for each kind of edit → `notebooks/elev_geology.csv`, `elev_geology_areas.csv`, `elev_geology.png` |
 | `python notebooks/elev_method.py` | elevation statistics: old against new method, other water limits, Copernicus DEM as a control, search for defective tile rows → `notebooks/elev_method.csv` |
 | `python notebooks/terrain_defects.py` | the two repaired terrain strips against the Copernicus DEM, zoom 7–15 → `notebooks/terrain_defects.csv` |
 | `python notebooks/elev_sensitivity.py` | elevation statistics at zoom 6, 7 and 8 |
@@ -208,14 +209,23 @@ The OSM data are Geofabrik extracts (`gcc-states`, `yemen`, 2026-11-03) filtered
 
 `05_units.py` writes `docs/data/units.json` from `scripts/geology_classes.csv`: the legend classes (order, colours, codes) and, per `GLG` code, the age range and a short generalized lithology note shown in the popups. geo2bg has no lithology attribute, so these notes are a regional summary kept in the script.
 
-`04_elevation_stats.py` downloads the 90 AWS Terrarium tiles at zoom 7 that cover the geology (cached in `data/interim/terrarium/`), decodes elevation as R×256 + G + B/256 − 32768 and mosaics them on their native EPSG:3857 grid (~1.22 km/px). It rasterizes `docs/data/geology.geojson` onto the same grid and computes min, p10, median, mean, p90, max, standard deviation, area, and the numbers of cells used, left out and below 0 m, per Level 1 class and per Level 2 label:
+`04_elevation_stats.py` downloads the 90 AWS Terrarium tiles at zoom 7 that cover the geology (cached in `data/interim/terrarium/`), decodes elevation as R×256 + G + B/256 − 32768 and mosaics them on their native EPSG:3857 grid (~1.22 km/px). It rasterizes the source geology (see below) onto the same grid and computes min, p10, median, mean, p90, max, standard deviation, area, and the numbers of cells used, left out and below 0 m, per Level 1 class and per Level 2 label:
 
+- **Geology:** the outlines of geo2bg as digitized and simplified, without the contacts and outlines later fitted to the terrain or to satellite images. Comparing terrain-fitted outlines with elevation would be partly circular. `data/geology_source_outlines.geojson`, written by `02_geology.py`, holds the earlier outline of each of the 232 changed polygons and the steps that changed it (`changed_by`); the script puts them back into `docs/data/geology.geojson`. Class and label corrections are kept: they rest on maps and images, not on elevation values. The 1963 mappers could see the relief themselves, so the source is independent of this project's terrain model, not of landforms.
 - **Weights:** a Web-Mercator cell covers less ground towards the north, so each cell counts by its true area on the WGS84 ellipsoid (close to cos² of the latitude).
 - **Water:** cells with more than 10 % water are left out, because their elevation mixes in the sea floor. Water is the permanent-water class of [ESA WorldCover](https://esa-worldcover.org/) 10 m 2021 v200, read at ~80 m, plus its no-data area over the open sea. It comes from satellite images, not from the elevations, so land below sea level stays in. Limits: it shows the coast of 2021, large inland reservoirs are left out too, and tidal flats may count as land or water.
 - **Terrain defects:** short pieces of two zoom-7 tile rows (29.03°N, 36.0–37.0°E and 14.98°N, 50.05–50.40°E) are far too low on dry land, so they are left out (`DEM_DEFECTS`). The viewer repairs them instead (see Viewer).
 - **Checks:** the script stops on a wrong CRS or axis order, missing or duplicate pids, misaligned rasters, or a class whose cells do not add up to its polygons within 2 %.
 
 `notebooks/elev_method.py` compares the old and new method, other water limits and the Copernicus DEM on the same cells; the numbers are in `notebooks/elev_method.csv`. The minimum and maximum are single cells and less certain than the percentiles.
+
+**Effect of the adjusted outlines** (`notebooks/elev_geology.py`; numbers in `notebooks/elev_geology.csv` and `elev_geology_areas.csv`, map in `notebooks/elev_geology.png`):
+
+- *Fitted to the terrain* (contacts, ridges, hills): negligible. At zoom 7 no class median changes, and p10, p90, mean and standard deviation change by 4 m or less. The one large change is a single-cell value, the maximum of the surficial deposits (91 m lower on the map). In the four adjusted areas, the difference between the bedrock and surficial medians changes by 4 m or less. Zoom 8 gives the same picture (class medians within 1 m).
+- *Traced on satellite images* (Jabal Akhdar and Saih Hatat): this matters for the Triassic, the smallest class. With the map's outlines its median is 688 m instead of 685 m, its mean 738 m instead of 713 m, its p90 902 m instead of 794 m and its maximum 2,444 m instead of 2,802 m. Both versions are approximate there, so read the upper end of the Triassic with care.
+- *Class corrections and removed polygons:* no class statistic changes.
+
+These results hold for whole classes and large areas in 1.2 km cells. They do not show that the adjustment is harmless for slopes or elevations close to a mountain front.
 
 The **Elevation statistics** window draws the result as box plots on a shared 0–3,700 m scale, with observations whose numbers are read from the JSON. The Sabkha sanity check (median near 0 m) fails because the inland sabkhas (Umm as Samim, Rub' al Khali interdune flats, Al Jafr) lift the median to 57 m; coastal sabkhas sit at 0–10 m.
 

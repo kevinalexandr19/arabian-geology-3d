@@ -9,5 +9,6 @@ notebooks/*.png
 !notebooks/view3d_before_after.png
 !notebooks/alignment_vectors.png
 !notebooks/front_offsets.png
+!notebooks/elev_geology.png
 !notebooks/colour_blind_check.png
 notebooks/review_tool/build/

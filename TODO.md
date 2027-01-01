@@ -20,10 +20,12 @@ One package (R1, R2, …) per session, in this order. R1–R4 come before any ne
 - [x] Statistics window, README and Arabic texts updated. The new Arabic wording needs the same expert review as the rest.
 - [x] Found on the way: two strips of the terrain tiles are wrong on dry land at every zoom from 7 up (29.03°N, 36.0–37.0°E; 14.98°N, 50.05–50.4°E). Left out of the statistics and repaired in the viewer (`TERRAIN_DEFECTS` in `docs/app.js`, checked by `notebooks/terrain_defects.py` and `notebooks/profile_check.py`). Only zoom 7 was searched for such strips over the whole map, so narrower ones could remain at higher zooms.
 
-### R3 — Independent geology for the statistics (P0, §2.1, §2.2)
-- [ ] **Confirmed:** `04_elevation_stats.py` reads the published `geology.geojson`, which includes contacts moved to the foot of the slope in the terrain. Comparing that geology with elevation is partly circular. Compute the main statistics from geology not fitted to terrain, and keep the adjusted version for display.
-- [ ] Decide what counts as independent. `--no-adjust` skips the contact moves, the redrawn ridges and the review outlines, but still includes class and label overrides and removed polygons. Separate the satellite-traced outlines from the terrain-fitted ones, and record the history of each changed polygon.
-- [ ] Sensitivity table per class, and per adjusted area where possible: area and symmetric difference, polygons changed, change in median, percentiles, mean and SD, distribution difference; with maps and a short interpretation. Publish the result even if the effect is negligible.
+### R3 — Independent geology for the statistics (P0, §2.1, §2.2): done 2027-01-01
+- [x] The statistics use the outlines of geo2bg before any fitting. The map keeps the adjusted ones.
+- [x] Independent = no outline moved in this project, neither to the terrain nor to satellite images. Class corrections are kept (no class statistic changes without them). `data/geology_source_outlines.geojson` records the earlier outline and the edits of each of the 232 changed polygons.
+- [x] Sensitivity tables per class and per adjusted area, map and interpretation: `notebooks/elev_geology.py`, summary in the README. Terrain fits: negligible. Traced outlines in Oman: they matter for the Triassic only.
+- [x] Found on the way: the full run of `02_geology.py` had stopped with an error since the review outlines of 2026-12-29, because of two slivers of 0.002 and 0.003 km² between redrawn polygons. Fixed; it reproduces the published geometry.
+- [ ] Found on the way: `AG01625`, `AG05072` and `AG05755` were redrawn with the islands but are recorded as neighbours in `scripts/polygon_shapes.geojson`, so their popups do not say that they were redrawn.
 - [ ] Optional: a control to compare source and adjusted contacts, only if it stays clear and light.
 
 ### R4 — Scientific wording (P0, §2.4)

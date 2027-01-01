@@ -23,7 +23,7 @@ def ext_stats(v, area, valid):
     q = es.quantiles(v[valid], area[valid], [0.25, 0.75]); s["iqr"] = round(float(q[1] - q[0]))
     return s
 
-geo0 = gpd.read_file(es.GEOLOGY)
+geo0 = es.source_geology(gpd.read_file(es.GEOLOGY))
 geo = geo0.to_crs(3857)
 geo["area_km2"] = geo0.to_crs(6933).area / 1e6
 classes = [c["name"] for c in json.loads(es.UNITS.read_text())["classes"]]

@@ -69,7 +69,7 @@ def line_errors(err, land, along, across, name):
                       f"{len(run)} cells, median error {np.median(e[i, run]):.0f} m")
 
 
-geo = gpd.read_file(es.GEOLOGY)
+geo = es.source_geology(gpd.read_file(es.GEOLOGY))
 classes = [c["name"] for c in json.loads(es.UNITS.read_text())["classes"]]
 dem, transform = es.mosaic(geo.total_bounds)
 water = es.water_share(transform, dem.shape)
