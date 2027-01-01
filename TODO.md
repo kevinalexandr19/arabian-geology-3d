@@ -12,12 +12,13 @@ One package (R1, R2, …) per session, in this order. R1–R4 come before any ne
 - [x] Warning with the share of valid samples and a Retry button; messages when no terrain or no geology loads. English and Arabic (the new Arabic wording needs the same expert review as the rest).
 - [x] Tests with made-up tiles: `notebooks/profile_check.py`, also in CI.
 
-### R2 — Elevation statistics (P0, §1.2, §1.3, §2.3)
-- [ ] **Confirmed:** 3,877 of 2,207,081 classified pixels (0.176 %) are below 0 m, 2,809 of them in the surficial class, whose minimum is −3,740 m (`docs/data/elev_stats.json`). Mask the sea with an independent land-water dataset, documented with licence, scale and limits. Keep real land below sea level: do not drop or zero all negatives.
-- [ ] **Confirmed:** pixels are unweighted on the EPSG:3857 grid (documented in the README as ignored). Weight by true cell area (cos² lat) without resampling the geology, for means, quantiles, standard deviations and area shares. Test on synthetic grids with known answers.
-- [ ] Before/after table per class: min, p10, median, mean, p90, max, SD, valid and excluded pixels, % excluded, valid area in km²; weighted against unweighted.
-- [ ] Data checks with clear messages: raster alignment and pixel centres, CRS and axis order, duplicate or missing pids, area conservation. (`02_geology.py` already checks validity, coverage, gaps and the pid set.)
-- [ ] Update the notes and the "How to read this" and footer texts in the statistics window, the README and `docs/ar.js`.
+### R2 — Elevation statistics (P0, §1.2, §1.3, §2.3): done 2027-01-01
+- [x] Sea masked with ESA WorldCover (independent of the elevations); land below sea level kept. Licence, scale and limits are in the README.
+- [x] Cells weighted by true area on the ellipsoid, without resampling the geology.
+- [x] Before/after table per class, other water limits, and the Copernicus DEM as a control: `notebooks/elev_method.py` → `notebooks/elev_method.csv`.
+- [x] Data checks that stop the script, and unit tests on made-up grids (`tests/test_elevation_stats.py`, also in CI).
+- [x] Statistics window, README and Arabic texts updated. The new Arabic wording needs the same expert review as the rest.
+- [ ] Found on the way: two zoom-7 rows of the terrain tiles are wrong on dry land (29.03°N, 36.0–37.0°E; 14.98°N, 50.05–50.40°E). They are left out of the statistics, but the 3D terrain, the cursor readout and the profile still use the tiles. Not checked at other zooms.
 
 ### R3 — Independent geology for the statistics (P0, §2.1, §2.2)
 - [ ] **Confirmed:** `04_elevation_stats.py` reads the published `geology.geojson`, which includes contacts moved to the foot of the slope in the terrain. Comparing that geology with elevation is partly circular. Compute the main statistics from geology not fitted to terrain, and keep the adjusted version for display.
@@ -37,7 +38,7 @@ One package (R1, R2, …) per session, in this order. R1–R4 come before any ne
 - [ ] Export as CSV (one row per sample, with sources, version and method) and PNG or SVG. GeoJSON line optional.
 
 ### R6 — Tests, environment and code structure (P1, §4, §9)
-- [ ] Python unit tests (`pytest`) on small synthetic data, JavaScript unit tests for the profile and elevation functions, and both in CI. No unit tests exist today; CI runs the Playwright checks only. `pytest` is a new development dependency.
+- [ ] Python unit tests (`pytest`) on small synthetic data, JavaScript unit tests for the profile and elevation functions, and both in CI. The elevation statistics have unit tests since R2 (`tests/`); the profile has none.
 - [ ] `requirements.txt` or `pyproject.toml`, tested in a clean environment. Neither exists.
 - [ ] Split `docs/app.js` (1,824 lines) into ES modules, no build step, one piece at a time with the checks run after each. Do it after the R1 and R5 tests exist.
 - [ ] Share repeated Python code (paths, tiles, statistics) where it removes real duplication; keep the numbered scripts as entry points.
@@ -76,10 +77,9 @@ Out of scope in the review as well: an ophiolite module, mineral prospectivity, 
 - [x] Other islands and reefs with the same offset (2026-12-30): 66 redrawn, not the "about 20" first estimated.
 - [x] Eight offshore polygons with no clear island or reef nearby removed (owner decision, 2026-12-30): `AG02339`, `AG02403`, `AG02865`, `AG02872`, `AG04760`, `AG05010`, `AG05439`, `AG05942`.
 - [ ] Islands left alone because the offset is small, the land has been reclaimed, or several polygons share the island: Tiran and Sanafir, Abu Ali, Bubiyan and Warba, Bahrain main island, the Abu Dhabi sabkha islands, Musandam, Kamaran and Jabal Zuqar.
-- [x] Sensitivity of the elevation stats to sampling (2026-12-17, `notebooks/elev_sensitivity.py`). z6, z7 and z8 compared; z7 kept.
-  Across all eight L1 classes and the Harrats and Sabkha labels, the median moves by at most 13 m (Harrats (Quaternary), z6) and the IQR by at most 14 m (Jurassic, z6).
-  Only Sabkha at z6 passes a flag threshold (IQR +9 m, +13.8 % of 65 m); at z8 no median moves by more than 7 m and no IQR by more than 1 m. The observation notes hold at z6 and z8.
-  Single-pixel min and max are not robust (the max drops by up to 287 m at z6; a 6,803 m spike in the surficial class at z8), so the notes cite medians and percentiles.
+- [x] Sensitivity of the elevation stats to sampling (`notebooks/elev_sensitivity.py`; rerun 2027-01-01 with the new method). z6, z7 and z8 compared; z7 kept.
+  Between zooms the class medians move by at most 1 m and the class IQRs by at most 5 m. Only Sabkha at z6 passes a flag threshold (IQR +8 m, +13.1 %).
+  Single-cell min and max are not robust (the max drops by up to 272 m at z6, the surficial min is −239 m at z8), so the notes cite medians and percentiles, and a maximum only for named summits.
 - [x] Observations in the Elevation statistics window (2026-12-24): rewritten in plain language, descriptive, with medians and ranges and no significance claims (neighbouring pixels are spatially autocorrelated). Keep it that way.
 - [x] Colour-blind check of the eight L1 colours (2026-12-24, `notebooks/colour_blind_check.py`). The worst pair is Cretaceous / Paleogene-Neogene sedimentary, not Paleozoic / Cretaceous.
 - [x] Cretaceous changed from `#6DBE45` to `#097F08` (owner decision, 2026-12-24).

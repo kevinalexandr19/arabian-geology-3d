@@ -421,7 +421,7 @@ const unitsReady = Promise.all([
 Promise.all([unitsReady, new Promise((res) => map.once('load', res))]).then(applyClassFilter);
 
 // ---- Elevation statistics window ----
-// Box plots on a shared 0..ELEV_MAX m axis; values below 0 (coastal pixels on bathymetry) clip to 0.
+// Box plots on a shared 0..ELEV_MAX m axis; values below 0 (low land) clip to 0.
 const ELEV_MAX = 3700;
 const BASEMENT = 'Precambrian basement';
 const L2_FEATURES = [  // [L2 label in elev_stats.json, short name, parent L1 class]
@@ -493,11 +493,11 @@ function buildStats(classes, e) {
   document.getElementById('stats-notes').innerHTML = notes.map(([cls, title, text, vars]) =>
     `<li><h4><span class="note-sw" aria-hidden="true">${cls.map((c) => `<span class="sw" style="background:${colour[c]}"></span>`).join('')}</span>${t(title)}</h4><p>${t(text, vars)}</p></li>`).join('');
 
-  const head = `<tr>${['Class', 'min', 'p10', 'median', 'p90', 'max', 'pixels'].map((h) => `<th>${t(h)}</th>`).join('')}</tr>`;
+  const head = `<tr>${['Class', 'min', 'p10', 'median', 'p90', 'max', 'area (km²)'].map((h) => `<th>${t(h)}</th>`).join('')}</tr>`;
   const body = classes.filter((c) => L1[c.name]).map((c) => {
     const st = L1[c.name];
     return `<tr><td><span class="sw" style="background:${c.colour}"></span>${esc(t(c.name))}</td>` +
-      [st.min, st.p10, st.median, st.p90, st.max, st.n_px].map((v) => `<td>${fmt(v)}</td>`).join('') + '</tr>';
+      [st.min, st.p10, st.median, st.p90, st.max, st.area_km2].map((v) => `<td>${fmt(v)}</td>`).join('') + '</tr>';
   }).join('');
   document.getElementById('stats-table').innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
 }

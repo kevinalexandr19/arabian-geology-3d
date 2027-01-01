@@ -33,6 +33,7 @@ data/interim/   clipped layers (gitignored)
 data/geology_polygons.csv   per-polygon table: pid + labels (committed)
 docs/           the published site (GitHub Pages serves /docs from main)
   index.html  app.js  style.css  data/*.geojson
+tests/          pytest unit tests (run in CI)
 notebooks/      optional exploration and check scripts (their screenshots are gitignored; do not commit them)
 README.md       what it is, the live link, how to rebuild, sources and licences
 ```
@@ -78,7 +79,7 @@ Simplify the geometry so that `docs/data/geology.geojson` is **under 8 MB**. Use
 
 ## "Geology × topography" features
 - **Bookmarks / tour:** camera presets (11 since 2026-11-06, incl. Highway 10 and overview stops for the whole Arabian Shield and the Arabian Platform; ◀ Prev / Next ▶ in the caption) with flyTo, pitch and bearing, each with a two-sentence caption. Suggested stops: the Hijaz–Asir escarpment and the Shield; Harrat Rahat / Harrat Khaybar; the Tuwaiq escarpment; the Rub' al Khali; the Hajar Mountains; the Yemen highlands and traps; Dhofar; the UAE coastal sabkhas and Musandam.
-- **Elevation stats per class:** precompute the min, median and max elevation per L1 class (optionally also per L2 label), from Terrarium tiles sampled at a low zoom (z6–7). Show them in a separate **Elevation statistics** window opened from the side panel (box plots, table, observations), not in the legend (owner decision, 2026-11-05). This makes the correlation quantitative.
+- **Elevation stats per class:** precompute the min, median and max elevation per L1 class (optionally also per L2 label), from Terrarium tiles sampled at a low zoom (z6–7). Cells are weighted by true area; cells with more than 10 % water (ESA WorldCover, never the elevation itself) and the `DEM_DEFECTS` rows are left out (2027-01-01; checked by `notebooks/elev_method.py` and `tests/`). Show them in a separate **Elevation statistics** window opened from the side panel (box plots, table, observations), not in the legend (owner decision, 2026-11-05). This makes the correlation quantitative.
 
 - **Panel layout (2026-11-06):** Elevation statistics and Stratigraphic column are icon buttons at the top of the panel; the Tour is a sub-section of Explore.
 - **Explore (added 2026-11-05):** Tour, geoheritage sites and geoparks (curated `scripts/geoheritage.csv`, incl. the Dammam Dome), capitals (`scripts/capitals.csv`, general description + local geology) and Holocene volcanoes (Smithsonian GVP), as sub-sections of one collapsible "Explore" section; a click flies there and shows a card outside the tour. Cards and tour stops carry a photo listed in `scripts/photos.csv`: Wikimedia Commons (freely licensed, credited) or, where the owner supplied one, the owner's image with the credit given (owner decision, 2026-11-06). Volcano points sit at the centre of their mapped lava-field polygon (Kishb: owner point 23.1415°N, 41.3340°E), and opening a volcano outlines and frames the field. Tour stop 7 is Highway 10 (Guinness longest straight road, 240 km); geosites include Al Naslaa. Geoparks show the UNESCO designation year (Salma and North Riyadh UNESCO Global Geoparks, 2025).

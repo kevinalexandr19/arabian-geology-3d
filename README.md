@@ -115,6 +115,9 @@ Screenshots written by `ui_check.py`, `view3d_check.py`, `m4_screenshots.py` and
 | `python notebooks/contacts_before_after.py` | before/after maps of the contact adjustment → `notebooks/contacts/*.png` |
 | `python notebooks/make_preview.py` | renders the 1200×630 link-preview card → `docs/preview.png` |
 | `python notebooks/ui_check.py` | interface check, desktop and phone: loading message, cursor readout against the terrain tile, legend toggles, the three windows (statistics against `elev_stats.json`), overlay toggles, popup, Explore cards, tour and profile tool → PASS/FAIL lines and `notebooks/ui_*.png` |
+| `python -m pytest tests` | unit tests of the elevation statistics on made-up grids with known answers (needs `pytest`) |
+| `python notebooks/elev_method.py` | elevation statistics: old against new method, other water limits, Copernicus DEM as a control, search for defective tile rows → `notebooks/elev_method.csv` |
+| `python notebooks/elev_sensitivity.py` | elevation statistics at zoom 6, 7 and 8 |
 | `python notebooks/profile_check.py` | elevation profile with made-up terrain tiles: missing tiles, real 0 m and negative heights, retries, a new line while the old one loads → PASS/FAIL lines and `notebooks/ui_profile_gap*.png` |
 | `python notebooks/ar_check.py` | Arabic interface, desktop and phone: no missing or unmarked English text, same numbers as the English, mirrored layout, language button → PASS/FAIL lines and `notebooks/ar_review.csv` (terms and texts for review) |
 | `python notebooks/colour_blind_check.py` | the eight class colours under protanopia, deuteranopia and tritanopia → `notebooks/colour_blind_check.csv` and `.png` |
@@ -124,7 +127,7 @@ Screenshots written by `ui_check.py`, `view3d_check.py`, `m4_screenshots.py` and
 | `python notebooks/m4_screenshots.py` | one screenshot per tour stop → `notebooks/m4_*.png` |
 | `python notebooks/live_check.py` | the same kind of check against the live Pages URL → `notebooks/m5_*.png` |
 
-GitHub Actions runs `ui_check.py` and `ar_check.py` (desktop and phone) and `view3d_check.py` on every pull request ([`checks.yml`](.github/workflows/checks.yml)); the screenshots are attached to the run for seven days.
+GitHub Actions runs the unit tests, `ui_check.py` and `ar_check.py` (desktop and phone), `view3d_check.py` and `profile_check.py` on every pull request ([`checks.yml`](.github/workflows/checks.yml)); the screenshots are attached to the run for seven days.
 
 When you publish changes, update the version and the "Last updated" date in `docs/index.html` by hand, add an entry to [`CHANGELOG.md`](CHANGELOG.md), update `version` and `date-released` in [`CITATION.cff`](CITATION.cff), and tag the release (`vMAJOR.MINOR.PATCH`). Versions follow semantic versioning: major for a change in the classification or extent, minor for new features, patch for fixes.
 
@@ -151,6 +154,7 @@ The **code** in this repository (scripts, viewer, notebooks) is released under t
 
 - **Geology:** Pollastro, R.M., 1998, *Bedrock geology of the Arabian Peninsula and selected adjacent areas (geo2bg)*, digital dataset in Pollastro, R.M., Karshbaum, A.S., and Viger, R.J., 1999, *Map showing geology, oil and gas fields and geologic provinces of the Arabian Peninsula*, USGS Open-File Report 97-470-B, https://doi.org/10.3133/ofr97470B. Public domain. Derived from the USGS–ARAMCO 1:2,000,000 geologic map (1963).
 - **Terrain:** [AWS Open Data Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen, Terrarium encoding), built from SRTM, GMTED2010, ETOPO1 and other sources listed in the [dataset attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+- **Water mask of the elevation statistics:** [ESA WorldCover](https://esa-worldcover.org/) 10 m 2021 v200 (CC BY 4.0; full credit under the redrawn outlines below).
 - **Roads:** © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Geofabrik extracts of 2026-11-03. `docs/data/roads.geojson` and `data/raw/osm/*.osm.pbf` are licensed under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/): you may copy, share and adapt them if you credit "© OpenStreetMap contributors" and share any public adapted database under the ODbL.
 - **Holocene volcanoes:** Global Volcanism Program, *Volcanoes of the World* (v. 5), Smithsonian Institution, https://doi.org/10.5479/si.GVP.VOTW5, read from the GVP web service. Free to use with citation. The short notes in the volcano cards are written for this map.
 - **Plate boundaries:** Bird, P., 2003, An updated digital model of plate boundaries, *Geochemistry, Geophysics, Geosystems* 4(3), 1027, https://doi.org/10.1029/2001GC000252; GeoJSON by Hugo Ahlenius, Nordpil ([fraxen/tectonicplates](https://github.com/fraxen/tectonicplates)), ODC-BY 1.0.
@@ -203,7 +207,16 @@ The OSM data are Geofabrik extracts (`gcc-states`, `yemen`, 2026-11-03) filtered
 
 `05_units.py` writes `docs/data/units.json` from `scripts/geology_classes.csv`: the legend classes (order, colours, codes) and, per `GLG` code, the age range and a short generalized lithology note shown in the popups. geo2bg has no lithology attribute, so these notes are a regional summary kept in the script.
 
-`04_elevation_stats.py` downloads the 90 AWS Terrarium tiles at zoom 7 that cover the geology (cached in `data/interim/terrarium/`), decodes elevation as R×256 + G + B/256 − 32768 and mosaics them on their native EPSG:3857 grid (~1.22 km/px). It rasterizes `docs/data/geology.geojson` onto the same grid and computes min, p10, median, p90, max, pixel count and pixels below 0 m, per Level 1 class and per Level 2 label. Each pixel counts once. Negative values (coastal pixels on bathymetry) are kept. Web-Mercator pixel area shrinks northwards (cos lat); this is ignored. The **Elevation statistics** window draws the result as box plots on a shared 0–3,700 m scale, with observations whose numbers are read from the JSON. The Sabkha sanity check (median near 0 m) fails because the inland sabkhas (Umm as Samim, Rub' al Khali interdune flats, Al Jafr) lift the median to ~56 m; coastal sabkhas sit at 0–10 m.
+`04_elevation_stats.py` downloads the 90 AWS Terrarium tiles at zoom 7 that cover the geology (cached in `data/interim/terrarium/`), decodes elevation as R×256 + G + B/256 − 32768 and mosaics them on their native EPSG:3857 grid (~1.22 km/px). It rasterizes `docs/data/geology.geojson` onto the same grid and computes min, p10, median, mean, p90, max, standard deviation, area, and the numbers of cells used, left out and below 0 m, per Level 1 class and per Level 2 label:
+
+- **Weights:** a Web-Mercator cell covers less ground towards the north, so each cell counts by its true area on the WGS84 ellipsoid (close to cos² of the latitude).
+- **Water:** cells with more than 10 % water are left out, because their elevation mixes in the sea floor. Water is the permanent-water class of [ESA WorldCover](https://esa-worldcover.org/) 10 m 2021 v200, read at ~80 m, plus its no-data area over the open sea. It comes from satellite images, not from the elevations, so land below sea level stays in. Limits: it shows the coast of 2021, large inland reservoirs are left out too, and tidal flats may count as land or water.
+- **Terrain defects:** short pieces of two zoom-7 tile rows (29.03°N, 36.0–37.0°E and 14.98°N, 50.05–50.40°E) are far too low on dry land, so they are left out (`DEM_DEFECTS`). The map itself still shows them.
+- **Checks:** the script stops on a wrong CRS or axis order, missing or duplicate pids, misaligned rasters, or a class whose cells do not add up to its polygons within 2 %.
+
+`notebooks/elev_method.py` compares the old and new method, other water limits and the Copernicus DEM on the same cells; the numbers are in `notebooks/elev_method.csv`. The minimum and maximum are single cells and less certain than the percentiles.
+
+The **Elevation statistics** window draws the result as box plots on a shared 0–3,700 m scale, with observations whose numbers are read from the JSON. The Sabkha sanity check (median near 0 m) fails because the inland sabkhas (Umm as Samim, Rub' al Khali interdune flats, Al Jafr) lift the median to 57 m; coastal sabkhas sit at 0–10 m.
 
 ### Viewer
 
