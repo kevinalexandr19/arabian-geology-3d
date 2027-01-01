@@ -1,6 +1,6 @@
 name: Viewer checks
 
-# Runs the three Playwright check scripts on every pull request, in five parallel jobs.
+# Runs the four Playwright check scripts on every pull request, in six parallel jobs.
 # They need no secrets, but they do load live terrain tiles, MapLibre and label glyphs.
 on:
   pull_request:
@@ -27,6 +27,7 @@ jobs:
           - { name: ar-desktop, command: notebooks/ar_check.py desktop }
           - { name: ar-phone, command: notebooks/ar_check.py phone }
           - { name: view3d, command: notebooks/view3d_check.py }
+          - { name: profile, command: notebooks/profile_check.py }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

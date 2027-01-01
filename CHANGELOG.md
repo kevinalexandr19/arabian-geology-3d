@@ -4,6 +4,12 @@ Versions follow [semantic versioning](https://semver.org/): major for a change i
 
 ## [Unreleased]
 
+Elevation profile, fixed:
+
+- Where a terrain tile failed to load, the profile was drawn at 0 m. It now leaves a gap, keeps those points out of the height range, and shows how much of the line has data, with a Retry button.
+- A failed tile is tried three times and is no longer remembered as missing, which also helps the cursor readout.
+- If no terrain or no geology loads, the window says so instead of staying on "Sampling".
+
 Arabic interface (wording checked against Arabic sources, see `notebooks/ar_sources.md`; not yet reviewed by an Arabic-speaking geologist):
 
 - A language button (العربية / English) in the panel, or beside Legend and Explore on phones. The choice is remembered; `?lang=ar` opens the site in Arabic.
