@@ -3,6 +3,7 @@
 Run from the repo root:  python -m pytest tests
 """
 import importlib.util
+import re
 from pathlib import Path
 
 import geopandas as gpd
@@ -32,7 +33,7 @@ def all_true(v):
 def test_cell_centres_match_pyproj():
     t = grid(45, 30)
     lon, lat = es.cell_centres(t, (1500, 40))
-    x, y = t * (39.5, 1499.5)
+    x, y = t.c + 39.5 * t.a, t.f + 1499.5 * t.e
     want = Transformer.from_crs(3857, 4326, always_xy=True).transform(x, y)
     assert (lon[39], lat[1499]) == pytest.approx(want, abs=1e-9)
 
@@ -42,7 +43,7 @@ def test_cell_area_matches_geodesic_area(latitude):
     t = grid(45, latitude)
     _, lat = es.cell_centres(t, (1, 1))
     to_lonlat = Transformer.from_crs(3857, 4326, always_xy=True)
-    lons, lats = zip(*(to_lonlat.transform(*(t * c)) for c in ((0, 0), (0, 1), (1, 1), (1, 0))))
+    lons, lats = zip(*(to_lonlat.transform(t.c + i * t.a, t.f + j * t.e) for i, j in ((0, 0), (0, 1), (1, 1), (1, 0))))
     want = abs(Geod(ellps="WGS84").polygon_area_perimeter(lons, lats)[0]) / 1e6
     assert es.cell_area(lat, RES)[0] == pytest.approx(want, rel=1e-4)
 
@@ -108,6 +109,18 @@ def test_known_defects_are_marked():
     rows = np.nonzero(bad.any(1))[0]
     assert len(rows) == 1 and lat[rows[0]] == pytest.approx(29.032, abs=0.001)
     assert lon[bad[rows[0]]].min() > 36 and lon[bad[rows[0]]].max() < 37
+
+
+def test_defects_match_the_rows_the_viewer_repairs():
+    """docs/app.js repairs the same zoom-7 rows that the statistics leave out."""
+    js = (Path(es.ROOT) / "docs/app.js").read_text(encoding="utf-8")
+    found = re.findall(r"lon: \[([\d.]+), ([\d.]+)\], rows: \{ 7: \[(\d+), (\d+)\]", js)
+    assert len(found) == len(es.DEM_DEFECTS)
+    for (west, east, first, last), (a, south, c, north) in zip(found, es.DEM_DEFECTS):
+        y = es.HALF - (np.arange(int(first) - 2, int(last) + 3) + 0.5) * RES
+        lat = np.degrees(np.arctan(np.sinh(y / es.HALF * np.pi)))
+        assert ((lat >= south) & (lat <= north)).tolist() == [False] * 2 + [True] * (len(lat) - 4) + [False] * 2
+        assert (float(west), float(east)) == pytest.approx((a, c), abs=0.02)
 
 
 def test_misaligned_rasters_stop():

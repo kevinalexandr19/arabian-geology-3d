@@ -6,7 +6,7 @@ Prints one PASS/FAIL line per check and exits with status 1 if one failed. Takes
 
 Every Terrarium request is answered here: each tile is flat, at a height set per test, or fails. Covered: all tiles,
 some, none; real 0 m and negative heights (on land and at sea); tiles that fail at first and then load; a tile that
-does not exist; Retry; a new line while an old one is loading; a geology file that fails; the warning in Arabic on a phone.
+does not exist; the repair of the two bad strips of the real tiles; Retry; a new line while an old one is loading; a geology file that fails; the warning in Arabic on a phone.
 Screenshots: ui_profile_gap, ui_profile_gap_ar_phone.
 """
 import json
@@ -43,11 +43,13 @@ def check(name, ok, **info):
 
 
 def png(height):
-    """A flat 256 x 256 Terrarium tile: height = R * 256 + G + B / 256 - 32768."""
-    v = round((height + 32768) * 256)
-    row = b"\0" + bytes((v >> 16, v >> 8 & 255, v & 255)) * 256
+    """A 256 x 256 Terrarium tile, flat or with one height per row: height = R * 256 + G + B / 256 - 32768."""
+    def row(h):
+        v = round((h + 32768) * 256)
+        return b"\0" + bytes((v >> 16, v >> 8 & 255, v & 255)) * 256
+    rows = b"".join(map(row, height)) if isinstance(height, list) else row(height) * 256
     part = lambda k, d: struct.pack(">I", len(d)) + k + d + struct.pack(">I", zlib.crc32(k + d))
-    return b"\x89PNG\r\n\x1a\n" + part(b"IHDR", struct.pack(">2I5B", 256, 256, 8, 2, 0, 0, 0)) + part(b"IDAT", zlib.compress(row * 256)) + part(b"IEND", b"")
+    return b"\x89PNG\r\n\x1a\n" + part(b"IHDR", struct.pack(">2I5B", 256, 256, 8, 2, 0, 0, 0)) + part(b"IDAT", zlib.compress(rows)) + part(b"IEND", b"")
 
 
 class Tiles:
@@ -122,6 +124,39 @@ def open_site(browser, url=URL, **kw):
     page.wait_for_function("typeof map !== 'undefined' && map.getSource('profile') && map.isSourceLoaded('geology')", timeout=120_000)
     page.evaluate("openProfile()")
     return page, tiles
+
+
+def repair(page, tiles):
+    """Made-up slope of 1 m per pixel row, with -5,000 m in the bad strips: the strips must be back on the slope."""
+    strips = page.evaluate("TERRAIN_DEFECTS")
+    wrong, unmapped = [], []
+    for s in strips:
+        lon = sum(s["lon"]) / 2
+        for z, (a, b) in ((int(z), r) for z, r in s["rows"].items()):
+            x, y = math.floor((lon + 180) / 360 * 2**z), a // 256
+            slope = [1000 + r - (6000 + r if a <= y * 256 + r <= b else 0) for r in range(256)]
+            tiles.use(page, lambda *k, want=(z, x, y), h=slope: h if k[:3] == want else 100)
+            got = page.evaluate("""async ([z, x, y]) => { const d = (await getTile(z, x, y)).data, [c0, c1] = terrainDefects(z, x, y)[0], c = c0 + c1 >> 1;
+              return Array.from({ length: 256 }, (_, r) => { const i = (r * 256 + c) * 4; return d[i] * 256 + d[i + 1] + d[i + 2] / 256 - 32768; }); }""", [z, x, y])
+            if any(abs(h - 1000 - r) > 0.01 for r, h in enumerate(got)):
+                wrong.append([z, x, y])
+            url = f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
+            if page.evaluate("(u) => repairedTileRequest(u)?.url", url) != f"repaired://{z}/{x}/{y}":
+                unmapped.append([z, x, y])
+    other = page.evaluate("(u) => repairedTileRequest(u) ?? null", "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/318/225.png")
+    check("bad strips of the terrain tiles are interpolated at zoom 7-15; only those tiles take the detour",
+          len(strips) == 2 and not wrong and not unmapped and other is None, wrong=wrong, unmapped=unmapped)
+
+    # The 3D terrain itself, not only the readout: real request path of the map, over the north-west strip.
+    bad = {int(z): r for z, r in strips[0]["rows"].items()}
+    tiles.use(page, lambda z, x, y, n: [-5000 if z in bad and bad[z][0] <= y * 256 + r <= bad[z][1] else 800 for r in range(256)])
+    page.evaluate("map.jumpTo({ center: [36.5, 29.031], zoom: 9.2, pitch: 0, bearing: 0 })")
+    page.wait_for_function("map.loaded() && map.areTilesLoaded()", timeout=60_000)
+    got = page.evaluate("""() => { const e = map.terrain.exaggeration, out = [];
+      for (let la = 29.02; la < 29.045; la += .001) out.push(map.terrain.getElevationForLngLatZoom(new maplibregl.LngLat(36.5, la), 9) / e);
+      return out; }""")
+    check("the 3D terrain is drawn from the repaired tile", all(abs(h - 800) < 1 for h in got) and any(z in bad and y == bad[z][0] // 256 for z, _, y in tiles.seen),
+          lowest=min(got), highest=max(got))
 
 
 PART = {317: 500, 318: "HTTP 503", 319: 300}   # the middle column fails
@@ -222,6 +257,7 @@ def desktop(browser):
     after = page.evaluate(STATE)
     check("a new line drawn while the first is loading is not overwritten by it", held > 0 and set(s["h"]) == {250} and after["h"] == s["h"] and after["x"] == s["x"]
           and after["info"] == s["info"], held_tiles=held)
+    repair(page, tiles)
     page.close()
 
 

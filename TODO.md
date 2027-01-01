@@ -18,7 +18,7 @@ One package (R1, R2, …) per session, in this order. R1–R4 come before any ne
 - [x] Before/after table per class, other water limits, and the Copernicus DEM as a control: `notebooks/elev_method.py` → `notebooks/elev_method.csv`.
 - [x] Data checks that stop the script, and unit tests on made-up grids (`tests/test_elevation_stats.py`, also in CI).
 - [x] Statistics window, README and Arabic texts updated. The new Arabic wording needs the same expert review as the rest.
-- [ ] Found on the way: two zoom-7 rows of the terrain tiles are wrong on dry land (29.03°N, 36.0–37.0°E; 14.98°N, 50.05–50.40°E). They are left out of the statistics, but the 3D terrain, the cursor readout and the profile still use the tiles. Not checked at other zooms.
+- [x] Found on the way: two strips of the terrain tiles are wrong on dry land at every zoom from 7 up (29.03°N, 36.0–37.0°E; 14.98°N, 50.05–50.4°E). Left out of the statistics and repaired in the viewer (`TERRAIN_DEFECTS` in `docs/app.js`, checked by `notebooks/terrain_defects.py` and `notebooks/profile_check.py`). Only zoom 7 was searched for such strips over the whole map, so narrower ones could remain at higher zooms.
 
 ### R3 — Independent geology for the statistics (P0, §2.1, §2.2)
 - [ ] **Confirmed:** `04_elevation_stats.py` reads the published `geology.geojson`, which includes contacts moved to the foot of the slope in the terrain. Comparing that geology with elevation is partly circular. Compute the main statistics from geology not fitted to terrain, and keep the adjusted version for display.
