@@ -10,6 +10,7 @@ Elevation statistics, corrected (the eight classes and the geology are unchanged
 - Each cell counts by its true ground area. Class medians change by up to 11 m (Cenozoic igneous rocks, 1,053 → 1,064 m); the largest change is the 90th percentile of the same class (1,834 → 1,962 m). The order of the classes is unchanged.
 - Two short rows of wrong values in the terrain tiles are left out.
 - The same two strips are repaired on the map. They stood out as a dark wall with false peaks in north-west Saudi Arabia (29.03°N, 36–37°E) and on the Hadramawt coast (14.98°N, 50.05–50.4°E), and also gave wrong heights in the cursor readout and the elevation profile. Heights there are now interpolated across about 250–350 m.
+- The statistics use the source outlines of geo2bg, not those later moved to fit the terrain or satellite images, which would make the comparison partly circular. The terrain-fitted outlines turn out to have almost no effect (class medians unchanged, other statistics within 4 m apart from single-cell extremes). The outlines of Jabal Akhdar and Saih Hatat, traced on satellite images, do affect the Triassic: its 90th percentile is now 794 m instead of 902 m. The map itself is unchanged. See `notebooks/elev_geology.py`.
 - The table of values shows the area of each class instead of the number of pixels.
 - `notebooks/elev_method.py` compares the methods and uses the Copernicus DEM as a control: class medians agree within 1 m. First unit tests, in `tests/`, also run in CI.
 

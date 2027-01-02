@@ -4,6 +4,11 @@ Downloads the z7 Terrarium tiles covering docs/data/geology.geojson (cached in d
 them on their native EPSG:3857 grid, rasterizes the geology polygons onto the same grid and computes statistics per
 Level 1 class and per Level 2 label. Writes docs/data/elev_stats.json.
 
+Which geology: the outlines of geo2bg as digitized and simplified (source_geology() in 02_geology.py), not the published
+ones. Some published contacts were moved to the foot of the slope, and comparing those with elevation would partly
+measure the adjustment itself. Classes and labels, with the corrections in polygon_overrides.csv, are the published ones;
+none of them was set from elevation. notebooks/elev_geology.py compares the two.
+
 Which cells count (a cell belongs to the polygon that holds its centre):
 - Cells with more than WATER_MAX water are left out, because their elevation mixes in the sea floor. Water comes from
   ESA WorldCover 10 m 2021 v200 (permanent water, plus its "no data" over the open sea), not from the elevations.
@@ -20,6 +25,7 @@ Checks that stop the script: CRS and axis order, missing or duplicate pids, alig
 area of the cells of each class against the area of its polygons.
 """
 
+import importlib.util
 import json
 import math
 import sys
@@ -75,6 +81,14 @@ REGIONAL = [  # (level, class or label, regions to split off)
     ("level1", "Cretaceous", ("southwest", "hajar")),
     ("level2", "Eolian sand", ("nafud",)),
 ]
+
+
+def source_geology(published):
+    spec = importlib.util.spec_from_file_location("geology", ROOT / "scripts/02_geology.py")
+    sys.path.insert(0, str(ROOT / "scripts"))   # 02_geology.py imports contacts.py
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.source_geology(published)
 
 
 def lonlat_to_tile(lon, lat, z):
@@ -249,6 +263,7 @@ def main():
     geo = gpd.read_file(GEOLOGY)
     classes = [c["name"] for c in json.loads(UNITS.read_text())["classes"]]
     check_geology(geo, classes)
+    geo = source_geology(geo)
     labels = sorted(l for l in geo.level2_label.fillna("").unique() if l)
     polygon_area = (geo.to_crs(6933).area / 1e6).groupby(geo.level1_class).sum().to_dict()
 
@@ -273,6 +288,7 @@ def main():
 
     out = {
         "source": "AWS Terrain Tiles (Terrarium), z7, EPSG:3857 grid, ~1.2 km/px; water: ESA WorldCover 10 m 2021 v200",
+        "geology": "geo2bg outlines, simplified; without the contacts and outlines later fitted to terrain or images",
         "method": "statistics of the cells whose centre falls inside the polygons, weighted by true cell area; cells "
                   f"with more than {100 * WATER_MAX:.0f} % water and known terrain-tile defects are left out",
         "level1": {c: cells(r1 == i) for i, c in enumerate(classes, 1)},
