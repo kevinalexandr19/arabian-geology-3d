@@ -1,6 +1,6 @@
 # TODO
 
-Status (2027-01-01): milestones M1–M5 are done. Open items, grouped by area; the external review comes first.
+Status (2027-01-02): milestones M1–M5 are done. Open items, grouped by area; the external review comes first.
 
 ## External review (ChatGPT Astra 6.3, received 2027-01-01)
 Condensed from the review brief; § numbers are its sections. Its claims were checked against the code by reading it, not by running the app.
@@ -25,12 +25,15 @@ One package (R1, R2, …) per session, in this order. R1–R4 come before any ne
 - [x] Independent = no outline moved in this project, neither to the terrain nor to satellite images. Class corrections are kept (no class statistic changes without them). `data/geology_source_outlines.geojson` records the earlier outline and the edits of each of the 232 changed polygons.
 - [x] Sensitivity tables per class and per adjusted area, map and interpretation: `notebooks/elev_geology.py`, summary in the README. Terrain fits: negligible. Traced outlines in Oman: they matter for the Triassic only.
 - [x] Found on the way: the full run of `02_geology.py` had stopped with an error since the review outlines of 2026-12-29, because of two slivers of 0.002 and 0.003 km² between redrawn polygons. Fixed; it reproduces the published geometry.
-- [ ] Found on the way: `AG01625`, `AG05072` and `AG05755` were redrawn with the islands but are recorded as neighbours in `scripts/polygon_shapes.geojson`, so their popups do not say that they were redrawn.
+- [x] Found on the way: `AG01625`, `AG05072` and `AG05755` were redrawn but recorded as neighbours. Fixed 2027-01-02: their popups now say so.
 - [ ] Optional: a control to compare source and adjusted contacts, only if it stays clear and light.
 
-### R4 — Scientific wording (P0, §2.4)
-- [ ] **Confirmed:** the Jurassic note in the statistics window says it "is younger than the Triassic, so it should sit lower". Age alone does not set elevation. Reword it, and check the "walk downhill through time" note for the same implication.
-- [ ] Review the README, tour, popups, stratigraphic column and About texts in both languages: separate description from cause, and name uplift, erosion, rock resistance, structure, map generalization and terrain resolution as factors.
+### R4 — Scientific wording (P0, §2.4): done 2027-01-02
+- [x] The Jurassic note no longer says that a younger rock "should sit lower". The "downhill through time" note now names the gentle dip, erosion and the slope of the land.
+- [x] README, tour, place cards, popups, stratigraphic column and About texts reviewed in both languages. Causes are named only where the literature supports them, and hedged where it is divided (Hajar uplift, Bahrain dome, Farasan). The popups needed no change.
+- [x] Found on the way: the Edge of the World card called the Tuwaiq Mountain Limestone Upper Jurassic; it is Middle Jurassic (Callovian), as in the stratigraphic column.
+- [ ] The changed Arabic texts need the same expert review as the rest.
+- [ ] Found on the way: some polygons recorded as neighbours changed a lot because a traced outline beside them moved, and their popups do not say so (`AG03057`, `AG03097`, `AG03108` around Jabal Akhdar and Saih Hatat). Decide whether they should.
 
 ### R5 — Elevation profile (P1, §3)
 - [ ] **Confirmed:** sampling is fixed at 400 points (`PROF_N`). Set the number from line length and tile resolution, with lower and upper limits.

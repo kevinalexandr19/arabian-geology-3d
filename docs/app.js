@@ -515,22 +515,22 @@ function buildStats(classes, e) {
   const traps = L2['Yemen traps (Oligocene-Miocene)'], sab = L2.Sabkha, sand = L2['Eolian sand'], nafud = e.regional['Eolian sand'].nafud;
   const notes = [
     [[BASEMENT, V], 'The oldest rocks and the youngest lavas share the high ground',
-      'The Precambrian basement (typically {base}) and the Cenozoic igneous rocks ({ign}), nearly all of them lava, are more than half a billion years apart in age, yet they have the two highest typical elevations on the map. They are neighbours: most of both lies along the western side of Arabia, which was pushed up as the Red Sea opened over roughly the last 30 million years.',
+      'The Precambrian basement (typically {base}) and the Cenozoic igneous rocks ({ign}), nearly all of them lava, are more than half a billion years apart in age, yet they have the two highest typical elevations on the map. So age alone does not set elevation. What they share is location: most of both lies in western Arabia, which was uplifted in connection with the opening of the Red Sea. Rifting began about 30 million years ago, and much of the uplift came later.',
       { base: m(L1[BASEMENT]), ign: m(L1[V]) }],
-    [[V], 'Yemen is the roof of Arabia, and it is built of lava',
-      "About 30 million years ago, huge eruptions stacked lava flow upon lava flow across Yemen. What is left of that pile, the Yemen traps, typically stands at {traps}. Its highest point here, {top} m, is on Jabal an-Nabi Shu'ayb, the highest mountain of the Arabian Peninsula.",
+    [[V], 'Yemen is the roof of Arabia, and lava caps much of it',
+      "About 30 million years ago, huge eruptions stacked lava flow upon lava flow across Yemen. What is left of that pile, the Yemen traps, typically stands at {traps}. Its highest point here, {top} m, is on Jabal an-Nabi Shu'ayb, the highest mountain of the Arabian Peninsula. The lavas are thick, but the land beneath them was also uplifted, so the height is not due to lava alone.",
       { traps: m(traps), top: fmt(traps.max) }],
     [[BASEMENT], 'The Shield is a tilted tabletop',
-      'Come from the Red Sea and the Hijaz–Asir escarpment is a wall, with a crest near 3,000 m in Asir. Come from the east and you barely notice the climb, because the top slopes gently down towards the interior until younger layers cover it. That tilt is why the Shield has such a long bar: the middle 80% of it lies anywhere from {lo} to {hi} m.',
+      'Come from the Red Sea and the Hijaz–Asir escarpment is a wall, with a crest near 3,000 m in Asir. Come from the east and you barely notice the climb, because the top slopes gently down towards the interior until younger layers cover it. This slope goes with the Shield\'s long bar: the middle 80% of its area lies anywhere from {lo} to {hi} m. Uplift along the Red Sea margin and long erosion both shaped this surface.',
       { lo: fmt(L1[BASEMENT].p10), hi: fmt(L1[BASEMENT].p90) }],
-    [['Paleozoic', 'Cretaceous', PG, SURF], 'Walk east towards the Gulf and you walk downhill through time',
-      'The layers beside the Shield lie like a stack of slightly tilted pages. Heading east, each page you step onto is younger, and usually lower: Paleozoic ({pz}), Cretaceous ({k}), Paleogene–Neogene ({pg}), and finally the loose sand and gravel on top ({surf}).',
+    [['Paleozoic', 'Cretaceous', PG, SURF], 'Walk east towards the Gulf: younger rocks, mostly lower ground',
+      'The layers beside the Shield lie like a stack of slightly tilted pages. Heading east, each page you step onto is younger, and usually lower: Paleozoic ({pz}), Cretaceous ({k}), Paleogene–Neogene ({pg}), and finally the loose sand and gravel on top ({surf}). The rocks are not lower because they are younger: the layers dip gently east, erosion has cut across them, and the land surface slopes the same way.',
       { pz: m(L1.Paleozoic), k: m(L1.Cretaceous), pg: m(L1[PG]), surf: m(L1[SURF]) }],
-    [['Jurassic', 'Triassic'], 'The Jurassic breaks the pattern',
-      'It is younger than the Triassic, so it should sit lower. Instead it is higher: {j} against {tr}. Part of the answer is Yemen, where Jurassic rocks are carried up into the highlands ({jsw}). Leave out the south-west and the Hajar Mountains and the gap shrinks to {gap} m, but it is still there. In central Arabia, hard Jurassic limestone forms the Tuwaiq escarpment, the long cliff west of Riyadh.',
+    [['Jurassic', 'Triassic'], 'The Jurassic stands higher than the older Triassic',
+      'Typical elevations are {j} for the Jurassic and {tr} for the Triassic: another sign that age alone does not set elevation. Location explains part of the gap, because many Jurassic outcrops are in the Yemen highlands ({jsw}). Leave out the south-west and the Hajar Mountains and the gap shrinks to {gap} m. In central Arabia, resistant Jurassic limestone caps the Tuwaiq escarpment, the long cliff west of Riyadh, which may account for some of the rest. So may the generalized map: the Triassic is the smallest class, and its outlines are approximate.',
       { j: m(L1.Jurassic), tr: m(L1.Triassic), jsw: m(J.southwest), gap: fmt(J.rest.median - TR.rest.median) }],
     [['Cretaceous'], 'The Cretaceous leads a double life',
-      'Most of it is modest, open country, typically {k}. But it also climbs to {ksw} m in the Yemen highlands and {khaj} m in the Hajar Mountains. In the Hajar, this class includes a slab of ancient ocean floor, the Semail ophiolite, that was pushed up onto Arabia in the Late Cretaceous.',
+      'Most of it is modest, open country, typically {k}. But it also climbs to {ksw} m in the Yemen highlands and {khaj} m in the Hajar Mountains. In the Hajar, this class includes a slab of ancient ocean floor, the Semail ophiolite, that was thrust onto Arabia in the Late Cretaceous. The mountains owe their present height to later uplift and erosion.',
       { k: m(L1.Cretaceous), ksw: fmt(K.southwest.max), khaj: fmt(K.hajar.max) }],
     [[SURF], 'Salt flats hug sea level, but sand climbs',
       'Sabkhas, the salt flats of the coast and of closed inland basins, are the lowest ground here: half of their area lies below {sab}. Dune sand is less predictable. Its typical elevation is {sand}, but the sands of the An Nafud area in the north lie on a plateau at about {nafud}.',
@@ -822,7 +822,7 @@ const STOPS = [
       dim: ['Precambrian basement'],
     },
     caption: 'The Arabian Shield is the exposed Neoproterozoic basement of the Arabian Plate: island arcs, ophiolite belts and granites accreted during the East African Orogeny and stabilized by about 550 Ma, now cropping out over some 500,000 km² along the Red Sea. ' +
-      'It is a block tilted to the east, highest on the uplifted rift shoulder of the Hijaz and Asir (2,000–3,000 m) and descending eastward to a few hundred metres, where it passes beneath the sedimentary cover.',
+      'Its surface slopes to the east, highest on the uplifted rift shoulder of the Hijaz and Asir (2,000–3,000 m) and descending eastward to a few hundred metres, where it passes beneath the sedimentary cover.',
   },
   {
     title: 'Hijaz–Asir escarpment',
@@ -833,7 +833,7 @@ const STOPS = [
       areas: [['Arabian Shield', 43.0, 19.35], ['Tihamah', 41.3, 19.0]],
       lines: [['Asir escarpment', [[42.71, 18.0], [42.31, 18.25], [42.21, 18.5], [42.21, 18.75], [42.06, 19.0], [42.04, 19.25], [41.86, 19.5], [41.85, 19.75], [41.38, 20.0], [41.19, 20.25]]]],
     },
-    caption: 'The Arabian Shield is Neoproterozoic crystalline basement (island-arc volcanics, metasediments and granites accreted c. 870–550 Ma), exposed where the Red Sea rift flank was uplifted. ' +
+    caption: 'The Arabian Shield is Neoproterozoic crystalline basement (island-arc volcanics, metasediments and granites accreted c. 870–550 Ma), exposed by uplift and erosion, with the highest ground along the Red Sea rift flank. ' +
       'The Asir highlands reach nearly 3,000 m and fall in a steep west-facing escarpment to the Tihamah coastal plain, while the Shield surface slopes gently east beneath the sedimentary cover.',
   },
   {
@@ -857,7 +857,7 @@ const STOPS = [
       dim: PLATFORM,
     },
     caption: 'The Arabian Platform is the Phanerozoic sedimentary cover that laps onto the Shield: Paleozoic to Neogene sandstones, shales and carbonates thickening to about 10 km toward the Gulf, host to the giant oil and gas fields of the region. ' +
-      'The layers dip gently east and north-east, so successively younger units crop out eastward in a belt of west-facing cuestas while the land surface falls from about 1,000 m to sea level at the Gulf.',
+      'The layers dip gently east and north-east and erosion has bevelled them, so successively younger units crop out eastward; the more resistant beds stand out as west-facing cuestas, and the land surface falls from about 1,000 m to sea level at the Gulf.',
   },
   {
     title: 'Tuwaiq escarpment',
@@ -868,7 +868,7 @@ const STOPS = [
       lines: [['Tuwaiq escarpment', TUWAIQ]],
       focus: ['in', ['get', 'GLG'], ['literal', ['J', 'JTr']]],
     },
-    caption: 'The Tuwaiq escarpment is held up by resistant Middle–Upper Jurassic limestones (Tuwaiq Mountain and Jubaila formations) that dip gently east off the Shield. ' +
+    caption: 'The Tuwaiq escarpment is capped by resistant Middle–Upper Jurassic limestones (Tuwaiq Mountain and Jubaila formations) that dip gently east off the Shield; erosion of the weaker beds beneath them keeps the cliff steep. ' +
       'It is the largest of the central Arabian cuestas: a west-facing cliff several hundred metres high that arcs for about 1,000 km past Riyadh.',
   },
   {
@@ -891,7 +891,7 @@ const STOPS = [
       lines: [['Highway 10 · 240 km straight', [[49.0688, 24.1375], [49.2037, 24.1365], [49.2508, 24.1367], [49.6039, 24.1405], [50.2377, 24.1423], [50.2701, 24.1417], [50.9992, 24.1407], [51.3762, 24.1379]]]],
     },
     caption: 'Between Haradh and Al Batha, Highway 10 runs about 240 km without a bend or an appreciable gradient, recognized by Guinness World Records as the longest straight road in the world. ' +
-      'It crosses the northern margin of the Rub\' al Khali, where Quaternary eolian sand and gravel plains (about nine-tenths of the straight section on this map) blanket flat-lying Paleogene–Neogene strata, so there is no relief to steer around.',
+      'It crosses the northern margin of the Rub\' al Khali, where Quaternary eolian sand and gravel plains (about nine-tenths of the straight section on this map) blanket nearly flat-lying Paleogene–Neogene strata, and the ground along the route has very little relief.',
   },
   {
     title: 'Hajar Mountains',
@@ -905,7 +905,7 @@ const STOPS = [
         ['within', { type: 'Polygon', coordinates: [[[56.5, 22.4], [59.5, 22.4], [59.5, 24.2], [56.5, 24.2], [56.5, 22.4]]] }]],
     },
     caption: 'The Hajar Mountains expose the Semail ophiolite and Hawasina deep-water sediments thrust onto the Arabian margin in the Late Cretaceous (both kept within the Cretaceous class here), with the underlying Paleozoic–Mesozoic shelf succession exposed in the Jabal Akhdar and Saih Hatat windows. ' +
-      'Neogene uplift raised the Jabal Akhdar dome to about 3,000 m, and the range rises abruptly above the Batinah gravel plain and the interior foreland.',
+      'Cenozoic uplift, mainly from the late Eocene onward, and erosion shaped the Jabal Akhdar dome, now about 3,000 m high, and the range rises abruptly above the Batinah gravel plain and the interior foreland.',
   },
   {
     title: 'Yemen highlands and traps',
@@ -917,7 +917,7 @@ const STOPS = [
       focus: ['==', ['slice', ['get', 'level2_label'], 0, 11], 'Yemen traps'],
     },
     caption: 'The Yemen highlands are capped by the Oligocene–Miocene Yemen traps, flood basalts and silicic volcanics erupted c. 31–29 Ma over Jurassic–Cretaceous sediments and Precambrian basement. ' +
-      'The traps build a plateau at 2,000–3,000 m, cut by deep wadis and topped by Jabal an-Nabi Shu\'ayb (c. 3,660 m, the highest point of the peninsula), which drops steeply west to the Tihamah.',
+      'The traps cap a plateau at 2,000–3,000 m, which owes its height to regional uplift as well as to thick lavas; it is cut by deep wadis and topped by Jabal an-Nabi Shu\'ayb (c. 3,660 m, the highest point of the peninsula), which drops steeply west to the Tihamah.',
   },
   {
     title: 'Dhofar',
