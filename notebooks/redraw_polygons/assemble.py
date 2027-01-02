@@ -73,6 +73,7 @@ pickle.dump({p:new[p] for p in ch},open(S+'/F.pkl','wb'));
 print('total',round(sum(km(G.loc[p].geometry) for p in ch)),round(sum(km(R[p]) for p in ch)),'verts',sum(shapely.get_num_coordinates(G.loc[p].geometry) for p in ch),sum(shapely.get_num_coordinates(R[p]) for p in ch))
 REEF={'AG01489','AG01808','AG02277','AG04775'};TRACED={'AG03076','AG03178','AG03203','AG03222'};COAST={'AG05793','AG05801','AG05820','AG05828','AG05440'}
 TERRAIN={'AG06149','AG06315','AG06424','AG06546','AG05993','AG01838','AG01877','AG03086','AG04197'}
-def method(p):return 'neighbour' if p not in CH else 'reef' if p in REEF else 'traced' if p in TRACED else 'coast' if p in COAST else 'terrain' if p in TERRAIN else 'island'
+OWN={'AG01625':'island','AG05072':'coast','AG05755':'coast'}   # not on the review list, but their own shore was redrawn
+def method(p):return OWN[p] if p in OWN else 'neighbour' if p not in CH else 'reef' if p in REEF else 'traced' if p in TRACED else 'coast' if p in COAST else 'terrain' if p in TERRAIN else 'island'
 rec=[json.dumps({'type':'Feature','properties':{'pid':p,'method':method(p)},'geometry':shapely.geometry.mapping(shapely.set_precision(new[p],1e-4,mode='pointwise'))},separators=(',',':')) for p in sorted(ch)]
 (ROOT/'scripts/polygon_shapes.geojson').write_text('{"type":"FeatureCollection","features":[\n'+',\n'.join(rec)+'\n]}\n')

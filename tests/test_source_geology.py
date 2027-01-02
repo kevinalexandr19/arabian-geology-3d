@@ -52,6 +52,16 @@ def test_every_review_outline_is_in_the_history(history):
         assert f"review:{p['method']}" in history[p["pid"]].split("+"), p["pid"]
 
 
+def test_every_redrawn_outline_says_so_in_the_popup(published):
+    """contact_adjusted drives the Outline line of the popup: 2 = redrawn, 3 = traced."""
+    flag = published.set_index("pid").contact_adjusted
+    method = {f["properties"]["pid"]: f["properties"]["method"] for f in features("scripts/polygon_shapes.geojson")}
+    assert {"AG01625", "AG05072", "AG05755"} <= {p for p, m in method.items() if m != "neighbour"}
+    for p, m in method.items():
+        if m != "neighbour":
+            assert flag[p] == (3 if m == "traced" else 2), p
+
+
 def test_redrawn_ridge_is_back_in_its_source_position(published, source):
     """Jebel Hafeet was moved 4.6 km onto its ridge; the statistics use the place where geo2bg has it."""
     a, b = (g.set_index("pid").to_crs(6933).geometry["AG02883"].centroid for g in (published, source))

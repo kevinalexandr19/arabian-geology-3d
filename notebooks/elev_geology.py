@@ -12,7 +12,6 @@ of edits at a time, cell by cell, so that each effect can be read on its own:
   +terrain   contact, ridge and hills together: everything that was fitted to elevation
   no-overrides   source outlines and source codes: no class corrections, removed polygons put back
 A cell belongs to the group of the polygons it left and joined; where two apply, the redrawn polygon's group counts.
-AG01625, AG05072 and AG05755 were redrawn with the islands but are recorded as neighbours; they count as islands here.
 
 Writes notebooks/elev_geology.csv (class statistics and differences from "source", at zoom 7 and 8),
 notebooks/elev_geology_areas.csv (bedrock against surficial deposits in each adjusted area) and notebooks/elev_geology.png.
@@ -39,7 +38,6 @@ es = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(es)
 NB = ROOT / "notebooks"
 SURF = "Neogene-Quaternary surficial deposits"
-ISLANDS_TOO = {"AG01625", "AG05072", "AG05755"}
 RIDGES = {"AG02883", "AG03597", "AG02575", "AG03994", "AG05848"}   # contacts.REFIT
 GROUPS = ["contact", "ridge", "hills", "islands", "traced"]
 OF_METHOD = {"terrain": "hills", "island": "islands", "reef": "islands", "coast": "islands", "traced": "traced"}
@@ -50,8 +48,6 @@ KEYS = ["min", "p10", "median", "mean", "p90", "max", "sd"]
 
 def groups_of(pid):
     """Groups of the edits that changed a polygon, the redrawn ones first."""
-    if pid in ISLANDS_TOO:
-        return ["islands"]
     steps = history.get(pid, "").split("+")
     review = [OF_METHOD[s.split(":")[1]] for s in steps if s.startswith("review:") and s != "review:neighbour"]
     if "ridge" in steps and (pid in RIDGES or "contact" not in steps):   # the alluvium around a ridge may have both

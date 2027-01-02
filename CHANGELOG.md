@@ -14,6 +14,12 @@ Elevation statistics, corrected (the eight classes and the geology are unchanged
 - The table of values shows the area of each class instead of the number of pixels.
 - `notebooks/elev_method.py` compares the methods and uses the Copernicus DEM as a control: class medians agree within 1 m. First unit tests, in `tests/`, also run in CI.
 
+Scientific wording, English and Arabic:
+
+- Texts no longer suggest that the age or type of a rock alone sets its height. The statistics notes, tour captions, place cards, stratigraphic column, introduction and About window separate what the map shows from why, and name uplift, erosion, rock resistance and structure.
+- Corrected: the Tuwaiq Mountain Limestone at the Edge of the World is Middle Jurassic, not Upper Jurassic; the uplift of the Hajar Mountains is dated mainly from the late Eocene onward, not to the Neogene.
+- The popups of `AG01625`, `AG05072` and `AG05755` now say that their outlines were redrawn.
+
 Elevation profile, fixed:
 
 - Where a terrain tile failed to load, the profile was drawn at 0 m. It now leaves a gap, keeps those points out of the height range, and shows how much of the line has data, with a Retry button.
